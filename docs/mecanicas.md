@@ -215,7 +215,7 @@
   fondo verde; `#team .slot.act`), sea cual sea su rareza o shiny: nada de naranja/dorado.
 
 ## Barra inferior y Mochila
-- Orden: ⚔ Combate · 🗺 Aventura · 🌾 Granja · 💻 PC · 🎒 Mochila · 📖 Dex · ⚙ Ajustes.
+- Orden: ⚔ Combate · 💻 PC · 🌾 Granja · 🗺 Aventura (en medio) · 🎒 Mochila · 📖 Dex · ⚙ Ajustes.
 - Mochila (`screens/bag.js`): lista caramelos raros (S/M/L/XL y ★ +1 nivel), mentas y, como
   «Próximamente», piedras de evolución, vallas y otros objetos. Solo consulta; se usan desde el
   detalle de la criatura. Para añadir un objeto nuevo: inventario en `S.farm.inv`, fila aquí.
