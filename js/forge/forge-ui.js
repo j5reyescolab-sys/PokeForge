@@ -9,7 +9,7 @@ function showUpgrade() {
   modal(`<h3>⚒ Forja Nv.${lv} → Nv.${lv + 1}</h3>
     <div class="cmp up" style="text-align:left;font-weight:500">
       IV mínimo de lo forjado: ${iv}<br>
-      Probabilidad de shiny: ${a.shiny.toFixed(2)}% → <b>${b.shiny.toFixed(2)}%</b>${st}</div>
+      ${st}</div>
     <div class="row"><button id="uy">Mejorar (${c} 💰)</button>
       <button class="sec" id="ux">Cerrar</button></div>`, true);
   $('#ux').onclick = closeModal;

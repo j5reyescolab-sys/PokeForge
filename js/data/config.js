@@ -16,7 +16,7 @@ const KEEP_LV_W = 0.25;   // peso del nivel al elegir a quién sustituir (puntos
 const ONLINE_URL = '';      // servidor que devuelve {"online": N}; vacío = solo cuenta a este jugador
 const ONLINE_POLL_MS = 60000;
 const NOTIFY_IV = 80;     // fichas de «mejor que tu mejor» solo desde este % de IVs (nueva especie y shiny: siempre)
-const SHINY_BASE = 1 / 1500; // prob. base de shiny por forja (x(1+0.25·nivel forja)); ~1-2 en toda la aventura
+const SHINY_BASE = 1 / 10000; // prob. de shiny por forja (fija: la forja ya no la sube); ~1-2 en toda la aventura. Vallas/huevos la multiplicarán
 const SHINY_MIN_IV = 0.95; // un shiny nace con al menos este % de IVs
 const BENCH_XP = 0.5;     // los que no están peleando ganan este % de la EXP
 const FORGE_LV = [0.6, 0.9]; // nivel forjado = nivel medio del equipo x este rango
