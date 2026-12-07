@@ -171,7 +171,7 @@
 ## Forja (`js/forge/`)
 - 1 💎 por forja. Pool = especies de zonas desbloqueadas (+ iniciales con forja Nv.3).
 - Nivel = nivel medio del equipo × 0.6-0.9 (`forgeLevel`, `FORGE_LV`), no el de la zona. IV mín = min(20, (forjaNv-1)·2).
-  Forja máx. Nv.`FORGE_MAX`=10. Por nivel: IV mín. +2 %, la rareza pesa menos (`1/r^(1.6-0.12·(Nv-1))`) y las especies que aún no tienes (Dex≠2) pesan x(1+0.3·(Nv-1)) (`forgeStats`). Shiny = SHINY_BASE (1/10000) hasta Nv.10, donde es x`SHINY_FORGE_MAX`=4 (late game). Mejora cuesta 50·1.6^(Nv-1) oro **y tiempo** (`FORGE_TIME`: 30s, 1m, 5m, 10m, 20m, 40m, 1h, 2h, 4h): se paga al empezar, `S.forgeUp={end}` (ms; cuenta también offline) y mientras tanto sigues forjando con el nivel actual; `forgeTick` (1 s y al cargar) la completa.
+  Forja máx. Nv.`FORGE_MAX`=10. Por nivel (`forgeStats`): IV mín. por stat `FORGE_IV` (%: 0, 25, 45, 62, 70, 76, 82, 88, 93, 97), la rareza pesa menos (`1/r^(1.6-0.12·(Nv-1))`) y las especies que aún no tienes (Dex≠2) pesan x(1+0.3·(Nv-1)). Shiny = SHINY_BASE (1/10000) hasta Nv.9; el Nv.10 lo hace x`SHINY_FORGE_MAX`=4. **Subir de nivel exige progreso** (`FORGE_REQ`: zona máx. alcanzada 0,1,3,6,9,12,15,18,22 → el Nv.10 solo en la Liga Valdora), **oro** (`FORGE_COST`: 50…300000) **y tiempo** (`FORGE_TIME`: 30s, 1m, 5m, 10m, 20m, 40m, 1h, 2h, 4h): se paga al empezar, `S.forgeUp={end}` (ms; cuenta también offline) y mientras tanto sigues forjando con el nivel actual; `forgeTick` (1 s y al cargar) la completa y baja la forja si supera `forgeAllowed()`.
 - Auto: guarda especies nuevas/shinies, guarda si IV ≥ `autoMin`,
   si no cabe captura la nueva y libera al peor no-shiny si la nueva es mejor; si no, vende.
 

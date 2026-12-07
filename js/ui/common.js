@@ -45,7 +45,7 @@ function bindNav(list, cur, go) {
 function renderForgeBtn() {
   $('#flv').textContent = S.forgeLv;
   $('#fsub').textContent = forgeMaxed() ? 'Nivel máx.' : S.forgeUp
-    ? '⏳ ' + fmtT((S.forgeUp.end - Date.now()) / 1000) : `Mejorar: ${forgeCost()}💰`;
+    ? '⏳ ' + fmtT((S.forgeUp.end - Date.now()) / 1000) : S.maxZone < forgeReq() ? '🔒 ' + ZONES[forgeReq()].n : `Mejorar: ${forgeCost()}💰`;
 }
 
 function renderTop() {

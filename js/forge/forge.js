@@ -1,6 +1,9 @@
 // Forja: crear criaturas con 💎, mejorar la forja, guardar o liberar
 
-function forgeCost() { return Math.floor(50 * 1.6 ** (S.forgeLv - 1)); }
+const forgeCost = () => FORGE_COST[S.forgeLv - 1];
+// Zona necesaria para mejorar desde el nivel actual; nivel más alto permitido según tu progreso
+const forgeReq = (lv = S.forgeLv) => FORGE_REQ[lv - 1];
+const forgeAllowed = () => 1 + FORGE_REQ.filter(z => S.maxZone >= z).length;
 const forgeMaxed = () => S.forgeLv >= FORGE_MAX;
 
 // Especies que puede dar la forja según el progreso
@@ -68,12 +71,12 @@ function autoCapture(m) {
 // especies que aún no tienes y shiny (%; solo mejora al nivel máximo)
 function forgeStats(lv) {
   lv = Math.min(lv, FORGE_MAX);
-  return { minIv: Math.min(20, (lv - 1) * 2), rarExp: 1.6 - 0.12 * (lv - 1),
+  return { ivPct: FORGE_IV[lv - 1], minIv: Math.ceil(FORGE_IV[lv - 1] * 31 / 100), rarExp: 1.6 - 0.12 * (lv - 1),
     newBoost: 1 + 0.3 * (lv - 1), shiny: SHINY_BASE * (lv >= FORGE_MAX ? SHINY_FORGE_MAX : 1) * 100 };
 }
 
 function upgradeForge() {
-  if (forgeMaxed()) return;
+  if (forgeMaxed() || S.maxZone < forgeReq()) return;
   const c = forgeCost();
   if (S.gold < c) return toast(`Necesitas ${c} oro`);
   if (S.forgeUp) return;
@@ -84,7 +87,7 @@ function upgradeForge() {
 
 // Cada segundo (y al cargar, también tras estar offline): acaba la mejora si ya pasó el tiempo
 function forgeTick() {
-  if (S.forgeLv > FORGE_MAX) S.forgeLv = FORGE_MAX;
+  if (S.forgeLv > forgeAllowed()) S.forgeLv = forgeAllowed(); // la forja sigue tu progreso
   if (S.forgeUp && Date.now() >= S.forgeUp.end) {
     S.forgeUp = null; S.forgeLv++;
     save(); toast(`¡Forja nivel ${S.forgeLv}!`);

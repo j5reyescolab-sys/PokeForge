@@ -19,6 +19,11 @@ const NOTIFY_IV = 80;     // fichas de «mejor que tu mejor» solo desde este % 
 const SHINY_BASE = 1 / 10000; // prob. de shiny por forja (fija: la forja ya no la sube); ~1-2 en toda la aventura. Vallas/huevos la multiplicarán
 const FORGE_MAX = 10;      // nivel máximo de la forja
 // Segundos que tarda mejorar la forja del Nv.n al n+1 (índice n-1)
+// Por mejora Nv.n → n+1 (índice n-1): zona máxima alcanzada necesaria (índice en ZONES), oro y %IV mín.
+// de lo forjado EN el nivel n (índice n-1). Nv.10 (shiny x4) solo al llegar a la Liga (zona 22).
+const FORGE_REQ = [0, 1, 3, 6, 9, 12, 15, 18, 22];
+const FORGE_COST = [50, 200, 800, 3000, 8000, 20000, 50000, 120000, 300000];
+const FORGE_IV = [0, 25, 45, 62, 70, 76, 82, 88, 93, 97];
 const FORGE_TIME = [30, 60, 300, 600, 1200, 2400, 3600, 7200, 14400];
 const SHINY_FORGE_MAX = 4; // al nivel máximo de forja el shiny es x4 (late game); antes, base fija
 const SHINY_MIN_IV = 0.95; // un shiny nace con al menos este % de IVs

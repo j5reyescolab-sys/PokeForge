@@ -11,9 +11,9 @@ function fmtT(sec) {
 function forgeRow(n) {
   const f = forgeStats(n), cur = n === S.forgeLv;
   const sh = n === FORGE_MAX ? ` · ✨x${SHINY_FORGE_MAX}` : '', ini = n === 3 ? ' · 🌟 iniciales' : '';
-  const t = n < FORGE_MAX ? ` <span class="small">(→ ${fmtT(FORGE_TIME[n - 1])})</span>` : '';
+  const t = n > 1 ? `<br><span class="small">&nbsp; 🗺 ${ZONES[FORGE_REQ[n - 2]].n} · 💰${FORGE_COST[n - 2]} · ⏱ ${fmtT(FORGE_TIME[n - 2])}</span>` : '';
   return `<div class="${cur ? 'on' : ''}" style="${cur ? 'color:#ffd84a;font-weight:700' : n > S.forgeLv ? 'opacity:.7' : ''}">
-    ${cur ? '▶' : '·'} Nv.${n}: IV ≥${f.minIv}% · raras/nuevas x${f.newBoost.toFixed(1)}${sh}${ini}${t}</div>`;
+    ${cur ? '▶' : '·'} Nv.${n}: IV ≥${f.ivPct}% · raras/nuevas x${f.newBoost.toFixed(1)}${sh}${ini}${t}</div>`;
 }
 
 // Panel de la forja: info de todos los niveles + mejorar (cuesta oro y TIEMPO)
@@ -23,6 +23,7 @@ function showUpgrade() {
   const rows = Array.from({ length: FORGE_MAX }, (_, i) => forgeRow(i + 1)).join('');
   const act = forgeMaxed() ? '<div class="small">Forja al máximo</div>'
     : S.forgeUp ? `<div>⏳ Mejorando a Nv.${lv + 1}: <b id="ftimer">${fmtT((S.forgeUp.end - Date.now()) / 1000)}</b></div>`
+    : S.maxZone < forgeReq() ? `<div class="small">🔒 Para Nv.${lv + 1}: llega a ${ZONES[forgeReq()].n}</div>`
     : `<button id="uy">Mejorar a Nv.${lv + 1} (${c} 💰 · ${fmtT(FORGE_TIME[lv - 1])})</button>`;
   modal(`<h3>⚒ Forja Nv.${lv}</h3>
     <div id="ftable" class="cmp up" style="text-align:left;font-weight:500;font-size:13px">${rows}</div>
