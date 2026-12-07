@@ -83,6 +83,19 @@ function syncDexShiny() {
   owned().forEach(m => { if (m.sh) S.dexS[m.s] = 2; });
 }
 
+// Al cargar: si una línea supera su máximo (1, 2 o 3 según etapas), sobran los peores del PC
+// (se venden por su oro). Nunca toca el equipo, shinys ni bloqueadas
+function fixLineCap() {
+  [...new Set(owned().map(m => lineRoot(m.s)))].forEach(r => {
+    let n;
+    while ((n = sameLine(r).length) > lineLen(r)) {
+      const w = worstOf(sameLine(r).filter(m => S.pc.includes(m)));
+      if (!w) break;
+      S.pc.splice(S.pc.indexOf(w), 1); S.gold += sellPrice(w);
+    }
+  });
+}
+
 // Progreso de EXP hacia el siguiente nivel: fracción 0-1 y EXP que falta
 const xpNeed = m => Math.max(0, (m.lv + 1) ** 3 - m.xp);
 const xpFrac = m => m.lv >= 100 ? 1

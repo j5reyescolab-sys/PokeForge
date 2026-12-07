@@ -59,7 +59,7 @@ function init() {
   window.visualViewport?.addEventListener('resize', fitHeight);
   [300, 1000, 2500].forEach(t => setTimeout(fitHeight, t)); // por si el sistema ajusta tras abrir
   S = load() || newState();
-  syncDexShiny(); fixShinyIv();
+  syncDexShiny(); fixShinyIv(); fixLineCap();
   bindEvents();
   renderAuto();
   modeInit(); forgeTick();

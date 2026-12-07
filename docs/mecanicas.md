@@ -88,7 +88,8 @@
 - **Dos Dex** (pestañas «Normal» y «✨ Shiny» en `screens/dex.js`, con su contador x/151): `S.dex`
   (1 visto / 2 capturado) y `S.dexS` (2 = shiny capturado alguna vez; los rivales nunca son shiny,
   no hay «visto»). `markDex(m)` (`creature.js`) registra al forjar, elegir inicial y evolucionar; al
-  cargar, `syncDexShiny` añade los shiny que ya tengas. La pestaña shiny muestra el sprite shiny.
+  cargar, `syncDexShiny` añade los shiny que ya tengas. Al cargar, `fixLineCap` vende los
+  sobrantes del PC si una línea supera su máximo (1/2/3 = etapas; nunca toca equipo/shiny/🔒). La pestaña shiny muestra el sprite shiny.
 - **Flechas ◀ ▶** (fila inferior de la ficha, `navHtml`/`bindNav` en `ui/common.js`): en el PC y en
   el equipo pasan por las criaturas de **la misma cuadrícula** desde la que abriste (respeta filtro
   y orden del PC); en el Dex, por las especies ya conocidas de la pestaña activa. Dan la vuelta.
