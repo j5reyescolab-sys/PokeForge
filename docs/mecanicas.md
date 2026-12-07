@@ -8,7 +8,7 @@
   (`tabla naturaleza/`). Afecta a `stats()` y por tanto al Poder y a la comparación al forjar.
   En tarjetas y en la comparación va en una insignia enmarcada (morada): `Modesta ▲AtE ▼Atq`;
   en la tabla, el stat que sube lleva etiqueta verde `▲` y el que baja roja `▼` (`natLabel`, `natCls`, `natMark` en `creature.js`).
-- Shiny 1/10000 por forja (`SHINY_BASE`; fijo, el nivel de forja ya NO lo sube; ~1-2 por aventura completa; vallas y huevos lo multiplicarán en el futuro), IVs ≥ 95 % (`SHINY_MIN_IV`); todas sus stats (PS incluido) x1.1 (`stats()`). Evolución **manual**: subir de nivel no evoluciona; cuando `lv ≥ e`, el botón
+- Shiny 1/10000 por forja (`SHINY_BASE`; fijo, el nivel de forja ya NO lo sube; ~1-2 por aventura completa; vallas y huevos lo multiplicarán en el futuro), IVs entre 95 % y 100 % (`SHINY_MIN_IV`, `shinyIv`: parte de 31 y quita ≤9 puntos sesgado a quitar muchos; el 100 % es rarísimo). Al cargar, `fixShinyIv` sube los shiny antiguos por debajo del 95 %; todas sus stats (PS incluido) x1.1 (`stats()`). Evolución **manual**: subir de nivel no evoluciona; cuando `lv ≥ e`, el botón
   «Evolucionar» de la ficha (`evolveMon`, `ui/team.js`) pasa a la siguiente etapa. Las apariciones
   (combate, granja, forja) salen en su forma base. Las demás de la línea quedan como se capturaron.
 - Máx. por línea evolutiva = **su nº de etapas** (1, 2 o 3; `maxSp`/`lineLen`, cuenta equipo +

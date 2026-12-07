@@ -48,7 +48,7 @@ function startLoops() {
 
 function init() {
   S = load() || newState();
-  syncDexShiny();
+  syncDexShiny(); fixShinyIv();
   bindEvents();
   renderAuto();
   modeInit(); forgeTick();

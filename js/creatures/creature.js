@@ -1,14 +1,19 @@
 // Criaturas: creación, stats, IVs/EVs, experiencia y evolución
 // Criatura: {u, s, lv, xp, iv[6], ev[6], nat, sh}
 
+// IVs de un shiny: entre SHINY_MIN_IV (95 %) y 100 %. Se parte de todo a 31 y se quitan D puntos
+// repartidos al azar; D tira hacia el máximo permitido, así el 100 % (D=0) es rarísimo
+function shinyIv() {
+  const iv = [31, 31, 31, 31, 31, 31];
+  const maxD = 186 - Math.ceil(186 * SHINY_MIN_IV);
+  for (let d = Math.round(maxD * Math.sqrt(Math.random())); d > 0; d--) iv[rnd(0, 5)]--;
+  return iv;
+}
+
 function makeMon(s, lv, opt = {}) {
   const minIv = opt.minIv || 0;
   const sh = Math.random() < (opt.shiny ?? SHINY_BASE);
-  const iv = [0, 0, 0, 0, 0, 0].map(() => rnd(minIv, 31));
-  // Shiny: IVs totales ≥ SHINY_MIN_IV % (se suben stats al azar hasta llegar)
-  while (sh && sum(iv) < Math.ceil(186 * SHINY_MIN_IV)) {
-    const i = rnd(0, 5); if (iv[i] < 31) iv[i]++;
-  }
+  const iv = sh ? shinyIv() : [0, 0, 0, 0, 0, 0].map(() => rnd(minIv, 31));
   return { u: S.uid++, s, lv, xp: lv ** 3, iv, ev: [0, 0, 0, 0, 0, 0], nat: rnd(0, 24), sh };
 }
 
@@ -64,6 +69,11 @@ const maxSp = s => lineLen(s);
 function markDex(m) {
   S.dex[m.s] = 2;
   if (m.sh) S.dexS[m.s] = 2;
+}
+
+// Al cargar: un shiny con menos del mínimo de IV (de versiones anteriores) se corrige
+function fixShinyIv() {
+  owned().forEach(m => { if (m.sh && sum(m.iv) < Math.ceil(186 * SHINY_MIN_IV)) m.iv = shinyIv(); });
 }
 
 // Al cargar: los shiny que ya tienes cuentan en la Dex shiny (partidas anteriores a ella)
