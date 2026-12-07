@@ -1,6 +1,6 @@
 // Forja: crear criaturas con 💎, mejorar la forja, guardar o liberar
 
-const forgeCost = () => FORGE_COST[S.forgeLv - 1];
+const forgeCost = () => Math.ceil(FORGE_COST[S.forgeLv - 1] / FORGE_PARTS); // una aportación
 // Zona necesaria para mejorar desde el nivel actual; nivel más alto permitido según tu progreso
 const forgeReq = (lv = S.forgeLv) => FORGE_REQ[lv - 1];
 const forgeAllowed = () => 1 + FORGE_REQ.filter(z => S.maxZone >= z).length;
@@ -80,16 +80,19 @@ function upgradeForge() {
   const c = forgeCost();
   if (S.gold < c) return toast(`Necesitas ${c} oro`);
   if (S.forgeUp) return;
-  S.gold -= c; S.forgeUp = { end: Date.now() + FORGE_TIME[S.forgeLv - 1] * 1000 };
+  S.gold -= c; S.forgePaid++;
+  if (S.forgePaid >= FORGE_PARTS) {
+    S.forgeUp = { end: Date.now() + FORGE_TIME[S.forgeLv - 1] * 1000 };
+    toast(`Mejorando la forja… ${fmtT(FORGE_TIME[S.forgeLv - 1])}`);
+  }
   save(); renderTop();
-  toast(`Mejorando la forja… ${fmtT(FORGE_TIME[S.forgeLv - 1])}`);
 }
 
 // Cada segundo (y al cargar, también tras estar offline): acaba la mejora si ya pasó el tiempo
 function forgeTick() {
   if (S.forgeLv > forgeAllowed()) S.forgeLv = forgeAllowed(); // la forja sigue tu progreso
   if (S.forgeUp && Date.now() >= S.forgeUp.end) {
-    S.forgeUp = null; S.forgeLv++;
+    S.forgeUp = null; S.forgeLv++; S.forgePaid = 0;
     save(); toast(`¡Forja nivel ${S.forgeLv}!`);
     if ($('#ftable')) { closeModal(); showUpgrade(); }
   }
