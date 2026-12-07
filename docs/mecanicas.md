@@ -119,6 +119,9 @@
   miles) y 🍬 ★ +1 nivel entero (rivales Nv.85+; también lo da la Granja). Se usan en el detalle
   de la criatura. Si ya está en el tope (zona o Nv.100) los botones salen apagados (grises, con su cantidad) y no se
   gastan (`atCap`). Inventario en `S.farm.inv`.
+- **A quién sustituye** la nueva con la línea llena (`worstOf`, `keepScore`): al de menor
+  `IV total + 0,25·nivel` (+ poder como último desempate). Manda el IV; a IV parecido se va el de
+  menos nivel. Los shiny nunca se sustituyen. Solo entra si su IV total supera al de ese peor.
 - Forja auto: si lo forjado supera en IV a tu mejor, sale también la comparación «⭐ ¡Mejor que tu
   mejor!» (`showBetter`; la forja espera a «Vale»). Plan futuro: acumular varios ejemplares por
   línea (hasta ~20) y elegir por IV/naturaleza.

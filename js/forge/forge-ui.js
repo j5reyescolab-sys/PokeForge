@@ -48,7 +48,7 @@ function showBetter(best, m) {
 // Con el máximo de la línea: el peor ejemplar si la nueva lo supera (si no, null)
 function worstToReplace(m) {
   if (countSp(m.s) < maxSp(m.s)) return null;
-  const worst = sameLine(m.s).filter(x => !x.sh).sort((a, b) => ivScore(a) - ivScore(b))[0];
+  const worst = worstOf(sameLine(m.s));
   return worst && (m.sh || ivScore(m) > ivScore(worst)) ? worst : null;
 }
 

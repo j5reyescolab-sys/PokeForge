@@ -37,7 +37,7 @@ function autoDecide(m) {
     else if (better) showBetter(best, m);
     return;
   }
-  const worst = same.filter(x => !x.sh).sort((a, b) => ivScore(a) - ivScore(b))[0];
+  const worst = worstOf(same);
   if (worst && (m.sh || ivScore(m) > ivScore(worst))) {
     replaceMon(worst, m);
     if (m.sh) showShiny(m, S.team.includes(m) ? 'team' : 'pc');

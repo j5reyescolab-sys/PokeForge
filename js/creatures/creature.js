@@ -48,6 +48,10 @@ const ivPct = m => Math.round(sum(m.iv) / 186 * 100);
 // (el nivel, la naturaleza y los stats sí), así que es lo que decide si una es mejor que otra
 const ivScore = m => sum(m.iv);
 const power = m => sum(stats(m));
+// A quién sustituir cuando entra uno mejor: el de MENOR keepScore. Manda el IV; el nivel y el poder
+// solo desempatan/inclinan un poco (a IV parecido se va el de menos nivel). Shiny nunca se sustituye
+const keepScore = m => ivScore(m) + m.lv * KEEP_LV_W + power(m) * 0.001;
+const worstOf = list => list.filter(x => !x.sh).sort((a, b) => keepScore(a) - keepScore(b))[0];
 const sellPrice = m => 10 + m.lv * 2;
 
 function owned() { return S.team.concat(S.pc); }
