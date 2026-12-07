@@ -1,0 +1,60 @@
+// Arranque: carga partida, eventos, bucles y recompensas offline
+const OFFLINE_MAX_MIN = 480; // 8 h
+
+function chooseStarter() {
+  const opts = STARTERS.map(s => `<div class="slot st" data-s="${s}">
+    <img class="spr big" src="${sprite(s)}"><span>${SPECIES[s].n}</span>
+    ${typeTags(s)}</div>`).join('');
+  modal(`<h3>Elige tu compañero</h3><div class="row">${opts}</div>`);
+  $$('.st').forEach(e => e.onclick = () => {
+    const m = makeMon(+e.dataset.s, 5, { minIv: 10 });
+    S.team.push(m);
+    S.dex[m.s] = 2;
+    save(); closeModal(); renderTeam(); renderTop(); startWave();
+  });
+}
+
+// Recompensas por tiempo fuera
+function offlineRewards() {
+  if (!S.last || !S.team.length) return;
+  const away = Math.floor((Date.now() - S.last) / 60000);
+  const min = Math.min(OFFLINE_MAX_MIN, away);
+  if (min < 2) return;
+  const g = min * (2 + S.maxZone * 3), c = Math.floor(min / 5);
+  S.gold += g; S.cry += c;
+  modal(`<h3>¡Bienvenido!</h3>
+    <p>Tu equipo siguió entrenando ${min} min.</p>
+    <p>+${g} 💰 · +${c} 💎</p>
+    <div class="row"><button id="mx">Genial</button></div>`);
+  $('#mx').onclick = closeModal;
+}
+
+function bindEvents() {
+  $('#forge').onclick = forge;
+  $('#up').onclick = showUpgrade;
+  $('#auto').onclick = toggleAuto;
+  $$('nav button').forEach(b => b.onclick = () => screen(b.dataset.s));
+  $('#modal').onclick = e => {
+    if (e.target.id === 'modal' && S.team.length) closeModal();
+  };
+}
+
+function startLoops() {
+  setInterval(tick, TICK);
+  setInterval(() => { if (S.auto && $('#modal').hidden) forge(); }, 1200);
+  setInterval(save, 5000);
+}
+
+function init() {
+  S = load() || newState();
+  bindEvents();
+  renderAuto();
+  offlineRewards();
+  renderTop(); renderTeam(); bindTeam();
+  if (!S.team.length) chooseStarter(); else startWave();
+  startLoops();
+  const sw = 'serviceWorker' in navigator && location.protocol.startsWith('http');
+  if (sw) navigator.serviceWorker.register('sw.js');
+}
+
+window.addEventListener('load', init);

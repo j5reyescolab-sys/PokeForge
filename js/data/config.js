@@ -1,0 +1,31 @@
+﻿// Configuración general y constantes de criaturas
+// Pon aquí tu enlace de donación (Ko-fi, PayPal.me...)
+const DONATE_URL = 'https://ko-fi.com/';
+// Ritmo de progresión (ajustar aquí; ver docs/mecanicas.md "Ritmo")
+const XP_RATE = 0.06;       // multiplicador de EXP por KO
+const RELEASE_XP = 4;        // liberar un bicho da la EXP de este nº de KOs a su nivel
+const SAME_XP = 0.5;       // el del equipo de la misma familia que el rival caído gana este %
+const BENCH_XP = 0.5;     // los que no están peleando ganan este % de la EXP
+const FORGE_LV = [0.6, 0.9]; // nivel forjado = nivel medio del equipo x este rango
+// Stats: [PS, Ataque, Defensa, AtEsp, DefEsp, Velocidad]
+const STAT_NAMES = ['PS','Atq','Def','AtE','DfE','Vel'];
+
+// Rareza de las especies (SPECIES[i].r): peso de aparición en la forja = 1 / r^1.6
+const RARITY = [null,
+  { n: 'Común',      c: '#aab4c4' },
+  { n: 'Poco común', c: '#4a9cff' },
+  { n: 'Raro',       c: '#c79bff' },
+  { n: 'Legendario', c: '#ffb81f' },
+];
+
+// Naturalezas (tabla oficial en `tabla naturaleza/`). nat = (sube-1)*5 + (baja-1), con los
+// stats 1 Atq, 2 Def, 3 AtE, 4 DfE, 5 Vel. NATURES[nat] = nombre; la diagonal es neutra.
+// Filas = stat que sube (Atq, Def, AtE, DfE, Vel); columnas = stat que baja (en el mismo orden)
+const NATURES = [
+  'Fuerte',  'Huraña',  'Firme',   'Pícara',  'Audaz',    // sube Atq
+  'Osada',   'Dócil',   'Agitada', 'Floja',   'Plácida',  // sube Def
+  'Modesta', 'Afable',  'Seria',   'Alocada', 'Mansa',    // sube AtE
+  'Serena',  'Amable',  'Cauta',   'Tímida',  'Grosera',  // sube DfE
+  'Miedosa', 'Activa',  'Alegre',  'Ingenua', 'Rara',     // sube Vel
+];
+

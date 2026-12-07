@@ -1,0 +1,12 @@
+# Material de referencia (capturas/externo): solo local, no se publica
+referencias/
+Prototipo pantalla inicial/
+Tabla de tipos/
+tabla naturaleza/
+
+# Local
+.claude/settings.local.json
+__pycache__/
+*.pyc
+Thumbs.db
+desktop.ini

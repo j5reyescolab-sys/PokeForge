@@ -1,0 +1,144 @@
+// Combate automático por oleadas (10 por zona, la 10ª es jefe)
+let B = null;
+
+const has = (table, a, d) => (table[a] || '').split(' ').includes(d);
+
+// Multiplicador de un tipo atacante contra los tipos defensores
+function eff(atk, defTypes) {
+  let x = 1;
+  for (const d of defTypes) {
+    if (has(IMMUNE, atk, d)) return 0;
+    if (has(STRONG, atk, d)) x *= 2;
+    if (has(WEAK, atk, d)) x *= 0.5;
+  }
+  return x;
+}
+
+function fighter(m) {
+  const st = stats(m);
+  return { m, st, hp: st[0] };
+}
+
+function waveFoes() {
+  if (FARMRUN) return farmFoes(); // jefe de la granja
+  const z = ZONES[S.zone];
+  if (S.wave === 10) {
+    return z.boss.team.map(([s, l]) => makeMon(s, l, { minIv: 15, shiny: 0 }));
+  }
+  const n = S.wave > 6 ? 2 : 1, foes = [];
+  for (let i = 0; i < n; i++) {
+    const t = (S.wave - 1) / 8;
+    const lv = Math.round(z.lv[0] + (z.lv[1] - z.lv[0]) * t) + rnd(-1, 0);
+    const L = Math.max(2, lv);
+    const s = pickSpecies(z.pool);
+    foes.push(makeMon(s, L, { shiny: 0 }));
+  }
+  return foes;
+}
+
+function startWave() {
+  const foes = waveFoes();
+  S.uid -= foes.length; // los rivales no consumen ids
+  foes.forEach(f => { if (!S.dex[f.s]) S.dex[f.s] = 1; });
+  B = { al: S.team.map(fighter), en: foes.map(fighter), ai: 0, ei: 0, t0: 0 };
+  if (FARMRUN && FARMRUN.hp) { // granja: la vida se arrastra de una oleada a la siguiente
+    B.al.forEach((f, i) => { f.hp = FARMRUN.hp[i] ?? f.hp; });
+    B.ai = Math.max(0, B.al.findIndex(f => f.hp > 0));
+    FARMRUN.hp = null;
+  } else if (!FARMRUN) B.ai = Math.max(0, bestAlly(B.en[0])); // al empezar: el mejor contra el 1.º rival
+  renderBattle();
+  enterZone(); walkIn('en'); banner();
+}
+
+function damage(a, d) {
+  const defT = SPECIES[d.m.s].t;
+  let best = SPECIES[a.m.s].t[0], be = 0;
+  for (const t of SPECIES[a.m.s].t) {
+    const e = eff(t, defT);
+    if (e > be) { be = e; best = t; }
+  }
+  const phys = a.st[1] >= a.st[3];
+  const A = phys ? a.st[1] : a.st[3], D = phys ? d.st[2] : d.st[4];
+  const base = ((2 * a.m.lv / 5 + 2) * 60 * A / D) / 50 + 2;
+  const roll = 0.85 + Math.random() * 0.15;
+  const dmg = Math.max(1, Math.floor(base * 1.5 * be * roll));
+  return { dmg, e: be, t: best };
+}
+
+function tick() {
+  if (!B || !S.team.length || Date.now() < B.t0) return; // aún caminando
+  if (FARMRUN) return farmTick(); // granja: todo el equipo pelea a la vez
+  const a = B.al[B.ai], e = B.en[B.ei];
+  const aFirst = a.st[5] >= e.st[5];
+  const order = aFirst ? [[a, e, 'en'], [e, a, 'al']] : [[e, a, 'al'], [a, e, 'en']];
+  for (const [x, y, target] of order) {
+    if (x.hp <= 0 || y.hp <= 0) continue;
+    const r = damage(x, y);
+    y.hp = Math.max(0, y.hp - r.dmg);
+    fireShot(target === 'en' ? 'al' : 'en', target, r.t);
+    floatDmg(target, r.dmg, r.e);
+  }
+  let next = false;
+  if (e.hp <= 0) {
+    rewardKo(e);
+    if (++B.ei >= B.en.length) return endWave(true);
+    next = true;
+    if (a.hp > 0) B.ai = bestAlly(B.en[B.ei]); // rival nuevo: sale quien mejor le encaja
+  }
+  if (a.hp <= 0) {
+    B.ai = bestAlly(B.en[B.ei]); // cae uno: entra el más adecuado contra el rival actual
+    if (B.ai < 0) return endWave(false);
+  }
+  renderBattle();
+  if (next) walkIn('en'); // el siguiente rival entra caminando
+}
+
+// El jugador elige quién pelea (toque en la barra superior); solo si sigue vivo
+function switchTo(i) {
+  if (!B || FARMRUN || !B.al[i] || B.al[i].hp <= 0 || i === B.ai) return;
+  B.ai = i;
+  renderBattle();
+}
+
+// Rival derrotado: EXP y EVs a los vivos, oro al jugador
+function rewardKo(e) {
+  const sp = SPECIES[e.m.s];
+  const xp = sum(sp.b) * e.m.lv / 28 * XP_RATE;
+  B.al.forEach((f, i) => {
+    if (f.hp <= 0) return;
+    // banquillo: gana con la bolita roja o si es de la misma familia que el rival caído
+    const same = lineRoot(f.m.s) === lineRoot(e.m.s);
+    if (i !== B.ai && !f.m.xs && !same) return;
+    gainXp(f.m, xp * (i === B.ai ? 1 : same ? SAME_XP : BENCH_XP));
+    gainEv(f.m, sp.ev);
+  });
+  S.gold += 2 + e.m.lv;
+  S.cry += 1; // cada bicho derrotado da 1 💎 para forjar
+}
+
+function endWave(win) {
+  if (FARMRUN) { // fin del combate de granja: recompensa y vuelta a las oleadas normales
+    const k = FARMRUN.k;
+    if (win && !farmNextWave()) return; // pasa a la siguiente oleada
+    if (win) farmWin(k); else toast('El jefe de la granja te ha vencido. El ticket se pierde.');
+    return farmEnd();
+  }
+  const boss = S.wave === 10;
+  if (win) {
+    if (boss) S.cry += 5;
+    if (boss) { bossBeaten(); S.wave = 1; } else S.wave++;
+  } else {
+    if (boss) toast('El jefe te ha vencido. ¡Mejora tu equipo!');
+    S.wave = 1;
+  }
+  save(); renderTop(); renderTeam(); startWave();
+}
+
+function bossBeaten() {
+  toast(`¡Has vencido a ${ZONES[S.zone].boss.n}!`);
+  const last = ZONES.length - 1;
+  if (S.zone === S.maxZone && S.maxZone < last) {
+    S.maxZone++; S.zone++;
+    toast(`Nueva zona: ${ZONES[S.zone].n}`);
+  }
+}

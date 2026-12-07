@@ -1,0 +1,17 @@
+// Constantes globales y utilidades comunes
+const SAVE_KEY = 'pokeforge_save_v1';
+const MAX_SPECIES = 4, TEAM_MAX = 6, TICK = 550;
+const $ = q => document.querySelector(q);
+const $$ = q => document.querySelectorAll(q);
+const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const sum = arr => arr.reduce((a, b) => a + b, 0);
+
+function toast(t) {
+  const d = document.createElement('div');
+  d.className = 'toast';
+  d.textContent = t;
+  const p = $('#team'); // justo bajo la barra del equipo, sin tapar la ruta ni los 6 bichos
+  if (p && p.offsetHeight) $('#toasts').style.top = p.getBoundingClientRect().bottom + 4 + 'px';
+  $('#toasts').append(d);
+  setTimeout(() => d.remove(), 2600);
+}

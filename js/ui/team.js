@@ -1,0 +1,98 @@
+// Equipo: barra inferior y modal de detalle de una criatura
+
+// Barra superior: toque = pelea este; pulsación larga = detalle (ver bindTeam)
+function renderTeam() {
+  const sl = [];
+  for (let i = 0; i < TEAM_MAX; i++) {
+    const m = S.team[i], f = B && B.al[i];
+    if (!m) { sl.push(`<div class="slot empty">+</div>`); continue; }
+    const cls = !f ? '' : i === B.ai ? 'act' : f.hp <= 0 ? 'ko' : '';
+    const hp = f ? f.hp / f.st[0] * 100 : 100;
+    sl.push(`<div class="slot r${SPECIES[m.s].r} ${cls}" data-u="${m.u}" data-i="${i}">
+      <b class="xs ${m.xs ? 'on' : ''}"></b>
+      <div class="hp"><i style="width:${hp}%"></i></div>${img(m)}
+      <span>${typeIcons(m.s)}${m.lv}</span></div>`);
+  }
+  $('#team').innerHTML = sl.join('');
+}
+
+// Delegación: la barra se repinta cada tick, así que no se atan eventos a cada casilla
+function bindTeam() {
+  const t = $('#team'); let timer = 0, long = false;
+  t.onpointerdown = e => {
+    const s = e.target.closest('.slot[data-u]'); if (!s) return;
+    long = false;
+    if (e.target.closest('.xs')) return;
+    timer = setTimeout(() => { long = true; showMon(+s.dataset.u); }, 500);
+  };
+  t.onpointerup = t.onpointerleave = () => clearTimeout(timer);
+  t.onclick = e => {
+    const s = e.target.closest('.slot[data-u]');
+    if (s && e.target.closest('.xs')) return toggleShare(+s.dataset.i);
+    if (s && !long) switchTo(+s.dataset.i);
+  };
+}
+
+// Bolita roja: repartir EXP a esta criatura aunque no esté peleando
+function toggleShare(i) {
+  const m = S.team[i]; if (!m) return;
+  m.xs = !m.xs;
+  save(); renderTeam();
+}
+
+function showMon(u) {
+  const md = $('#modal'); // no pisar otro panel; el de forja pendiente se guarda (ver modal)
+  if (!md.hidden && !(md.classList.contains('top') && document.body.classList.contains('away'))) return;
+  const m = owned().find(x => x.u === u);
+  if (!m) return;
+  const inTeam = S.team.includes(m);
+  const btns = inTeam
+    ? `<button id="mlead">Líder</button><button id="mmove">Al PC</button>`
+    : '';
+  const evo = canEvolve(m) ? `<button id="mevo">Evolucionar → ${SPECIES[m.s + 1].n}</button>` : '';
+  modal(`${monCard(m)}${useButtonsHtml(m)}${inTeam ? '' : pickerHtml()}<div class="row">${evo}${btns}
+    <button class="red" id="mrel">Liberar</button>
+    <button id="mx">Cerrar</button></div>`);
+  $('#mx').onclick = closeModal;
+  if (canEvolve(m)) $('#mevo').onclick = () => { evolveMon(m); save(); renderTeam(); closeModal(); showMon(u); };
+  bindUse(m);
+  if (inTeam) $('#mlead').onclick = () => { makeLeader(m); afterTeamChange(m, true); };
+  if (inTeam) $('#mmove').onclick = () => { if (moveMon(m, true)) afterTeamChange(m, true); };
+  else bindPicker(m);
+  $('#mrel').onclick = () => releaseAsk(m, inTeam);
+}
+
+function makeLeader(m) { S.team = [m, ...S.team.filter(x => x !== m)]; }
+
+// Mueve entre equipo y PC. Devuelve false si no se puede
+function moveMon(m, inTeam) {
+  if (inTeam) {
+    if (S.team.length <= 1) return toast('Necesitas al menos 1 en el equipo'), false;
+    S.team = S.team.filter(x => x !== m);
+    S.pc.push(m);
+  } else {
+    if (S.team.length >= TEAM_MAX) return toast('Equipo lleno'), false;
+    S.pc = S.pc.filter(x => x !== m);
+    S.team.push(m);
+  }
+  return true;
+}
+
+function releaseAsk(m, inTeam) {
+  if (inTeam && S.team.length <= 1) return toast('No puedes liberar tu último miembro');
+  const info = `${m.sh ? '✨ ' : ''}<b>${SPECIES[m.s].n}</b> Nv.${m.lv} · IV ${ivPct(m)}%`;
+  confirmSteps([
+    { t: '¿Seguro que quieres liberarlo?', d: info, ok: 'Sí, liberar' },
+    { t: 'Última confirmación', ok: 'Liberar definitivamente',
+      d: `${info}<br>No se puede deshacer. Recibirás +${sellPrice(m)} 💰.` },
+  ], () => {
+    release(m);
+    closeModal();
+    if (inTeam) startWave();
+  });
+}
+
+function afterTeamChange(m, wasInTeam) {
+  save(); renderTeam(); closeModal();
+  if (wasInTeam || S.team.includes(m)) startWave();
+}

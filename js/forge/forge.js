@@ -1,0 +1,90 @@
+// Forja: crear criaturas con 💎, mejorar la forja, guardar o liberar
+
+function forgeCost() { return Math.floor(50 * 1.6 ** (S.forgeLv - 1)); }
+
+// Especies que puede dar la forja según el progreso
+function forgePool() {
+  const zones = ZONES.slice(0, S.maxZone + 1);
+  const pool = [...new Set(zones.flatMap(z => z.pool))];
+  if (S.forgeLv >= 3) pool.push(...STARTERS); // forja alta: iniciales
+  return pool;
+}
+
+// Nace cerca del nivel de tu equipo (no del de la zona), así subir de nivel cuesta tiempo
+function forgeLevel() {
+  const avg = S.team.length ? sum(S.team.map(m => m.lv)) / S.team.length : 5;
+  const f = FORGE_LV[0] + Math.random() * (FORGE_LV[1] - FORGE_LV[0]);
+  return Math.max(2, Math.round(avg * f));
+}
+
+function forge() {
+  if (!$('#modal').hidden) return; // hay una criatura pendiente de decidir
+  if (FARMRUN) return; // modo granja: la forja (también la automática) está en OFF
+  if (S.cry < 1) {
+    if (!S.auto) toast('Sin cristales. Gana combates para conseguir más.');
+    return;
+  }
+  S.cry--;
+  const lv = forgeLevel();
+  const s = pickSpecies(forgePool());
+  const minIv = forgeStats(S.forgeLv).minIv;
+  const shiny = forgeStats(S.forgeLv).shiny / 100;
+  const m = makeMon(s, lv, { minIv, shiny });
+  S.dex[m.s] = 2;
+  renderTop();
+  if (S.auto) autoDecide(m);
+  else if (countSp(m.s) < MAX_SPECIES) autoCapture(m); // con hueco en la línea: se captura sola
+  else showForge(m); // línea llena (4/4): hay que decidir
+  save();
+}
+
+// Línea con hueco: la nueva va directa al PC hasta llegar a MAX_SPECIES; solo avisa
+function autoCapture(m) {
+  const best = sameLine(m.s).sort((a, b) => ivScore(b) - ivScore(a))[0];
+  const cmp = !best ? '¡especie nueva!'
+    : ivScore(m) > ivScore(best) ? `▲ mejor IV que tu mejor (${ivPct(m)}% vs ${ivPct(best)}%)`
+    : `▼ peor IV que tu mejor (${ivPct(m)}% vs ${ivPct(best)}%)`;
+  keep(m, 'pc');
+  toast(`${m.sh ? '✨ ' : ''}${SPECIES[m.s].n} capturado (${countSp(m.s)}/${MAX_SPECIES}) → PC · ${cmp}`);
+}
+
+// Qué da la forja en un nivel: IV mínimo y probabilidad de shiny (%)
+function forgeStats(lv) {
+  return { minIv: Math.min(20, (lv - 1) * 2), shiny: (1 + lv * 0.25) / 512 * 100 };
+}
+
+function upgradeForge() {
+  const c = forgeCost();
+  if (S.gold < c) return toast(`Necesitas ${c} oro`);
+  S.gold -= c; S.forgeLv++;
+  save(); renderTop();
+  toast(`Forja nivel ${S.forgeLv}`);
+}
+
+function keep(m, where) {
+  if (countSp(m.s) >= MAX_SPECIES) {
+    toast(`Máximo ${MAX_SPECIES} de la misma especie. Libera uno antes.`);
+    return false;
+  }
+  if (where === 'team' && S.team.length < TEAM_MAX) S.team.push(m);
+  else S.pc.push(m);
+  save(); renderTeam();
+  return true;
+}
+
+// Liberar da EXP al equipo (RELEASE_XP KOs de un rival de su nivel); el que pelea, entera
+function releaseXp(m) {
+  const xp = sum(SPECIES[m.s].b) * m.lv / 28 * XP_RATE * RELEASE_XP;
+  S.team.forEach((f, i) => {
+    const own = !B || i === B.ai;
+    if (f.u !== m.u && (own || f.xs)) gainXp(f, xp * (own ? 1 : BENCH_XP));
+  });
+}
+
+function release(m) {
+  releaseXp(m);
+  S.team = S.team.filter(x => x.u !== m.u);
+  S.pc = S.pc.filter(x => x.u !== m.u);
+  S.gold += sellPrice(m);
+  save(); renderTop(); renderTeam();
+}

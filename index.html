@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#1b1d2b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>PokeForge</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <div class="res">💰 <b id="gold">0</b></div>
+    <div class="res">💎 <b id="cry">0</b></div>
+    <div class="res">📖 <b id="dexc">0</b></div>
+  </header>
+  <section id="arena">
+    <div id="stage"></div>
+    <div class="prog"><i id="bar"></i></div>
+    <div id="team"></div>
+    <div id="autolog"></div>
+    <div class="field"><div id="scene"></div><div id="al" class="side"></div><div id="en" class="side"></div></div>
+  </section>
+  <section id="bottom">
+    <div class="forgeRow">
+      <button id="up" class="sec">Forja Nv.<b id="flv">1</b><small>Mejorar: <span id="fcost"></span>💰</small></button>
+      <button id="auto" class="sec">Auto<small id="autoS">OFF</small></button>
+      <button id="forge">⚒ FORJAR<small>1 💎</small></button>
+    </div>
+  </section>
+  <div id="farmbar"></div>
+  <div id="panel" hidden></div>
+  <nav>
+    <button data-s="game" class="on">⚔<span>Combate</span></button>
+    <button data-s="farm">🌾<span>Granja</span></button>
+    <button data-s="map">🗺<span>Aventura</span></button>
+    <button data-s="pc">💻<span>PC</span></button>
+    <button data-s="dex">📖<span>Dex</span></button>
+    <button data-s="opt">⚙<span>Ajustes</span></button>
+  </nav>
+</div>
+<div id="modal" hidden></div>
+<div id="toasts"></div>
+<!-- Orden: datos → núcleo → lógica → interfaz → arranque. Lista igual en sw.js -->
+<script src="js/data/config.js"></script>
+<script src="js/data/types.js"></script>
+<script src="js/data/species.js"></script>
+<script src="js/data/refs.js"></script>
+<script src="js/data/zones.js"></script>
+<script src="js/core/util.js"></script>
+<script src="js/core/state.js"></script>
+<script src="js/creatures/sprites.js"></script>
+<script src="js/creatures/creature.js"></script>
+<script src="js/creatures/teams.js"></script>
+<script src="js/battle/battle.js"></script>
+<script src="js/battle/pick.js"></script>
+<script src="js/battle/scenery.js"></script>
+<script src="js/battle/battle-ui.js"></script>
+<script src="js/forge/forge.js"></script>
+<script src="js/forge/auto.js"></script>
+<script src="js/forge/compare.js"></script>
+<script src="js/forge/forge-ui.js"></script>
+<script src="js/farm/farm.js"></script>
+<script src="js/farm/farm-use.js"></script>
+<script src="js/farm/farm-battle.js"></script>
+<script src="js/ui/common.js"></script>
+<script src="js/ui/confirm.js"></script>
+<script src="js/ui/team.js"></script>
+<script src="js/ui/swap.js"></script>
+<script src="js/screens/screens.js"></script>
+<script src="js/screens/farm.js"></script>
+<script src="js/screens/map.js"></script>
+<script src="js/screens/pc.js"></script>
+<script src="js/screens/dex.js"></script>
+<script src="js/screens/options.js"></script>
+<script src="js/core/main.js"></script>
+</body>
+</html>

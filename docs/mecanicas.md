@@ -1,0 +1,135 @@
+﻿# Mecánicas
+
+## Criaturas (`js/creatures/creature.js`)
+- `{u, s, lv, xp, iv[6], ev[6], nat, sh, xs?}` (`xs` = reparte EXP). XP para nivel n = n³.
+- IV 0-31; `ivPct` = suma/186. EV máx 252/stat y 510 total.
+- Naturaleza: `up = 1+floor(nat/5)`, `dn = 1+nat%5` (x1.1 / x0.9; stats 1 Atq … 5 Vel, PS no
+  cambia; `up == dn` = neutra). `NATURES[nat]` lleva los 25 nombres de la tabla oficial
+  (`tabla naturaleza/`). Afecta a `stats()` y por tanto al Poder y a la comparación al forjar.
+  En tarjetas y en la comparación va en una insignia enmarcada (morada): `Modesta ▲AtE ▼Atq`;
+  en la tabla, el stat que sube lleva etiqueta verde `▲` y el que baja roja `▼` (`natLabel`, `natCls`, `natMark` en `creature.js`).
+- Shiny base 1/512; todas sus stats (PS incluido) x1.1 (`stats()`). Evolución **manual**: subir de nivel no evoluciona; cuando `lv ≥ e`, el botón
+  «Evolucionar» de la ficha (`evolveMon`, `ui/team.js`) pasa a la siguiente etapa. Las apariciones
+  (combate, granja, forja) salen en su forma base. Las demás de la línea quedan como se capturaron.
+- Máx. 4 por línea evolutiva (`MAX_SPECIES`, cuenta equipo + PC). Equipo de 6.
+- Liberar da `sellPrice` = 10 + nivel·2 oro. Desde la ficha pide **doble confirmación**
+  (`releaseAsk` en `ui/team.js` → `confirmSteps` en `ui/confirm.js`): ventana propia en la parte
+  alta (`#cfm`), 2 pasos; cancelar en cualquiera no libera. No usa `confirm()` nativo.
+
+## Combate (`js/battle/`)
+- Cada `TICK` (550 ms) atacan ambos; el más rápido primero.
+- Daño: físico o especial según Atq vs AtE; usa el tipo más eficaz; potencia 60, x1.5.
+- Animación (`battle-ui.js` `fireShot`): el atacante lanza un proyectil según el tipo usado
+  (fuego 🔥, planta 🍃, agua 🫧; otros: orbe del color del tipo). Sprites de ≤ 50 px.
+- Pantalla: en la arena solo se ve el que pelea (sprite 80 px) y el rival. Arriba, bajo la
+  barra de oleadas, está el equipo (`#team`, 6 casillas): toque = ese pelea (`switchTo`, solo si
+  está vivo); pulsación larga (500 ms) = detalle/líder/PC. Activo resaltado, caídos grises.
+- Al caer el activo, pelea el primer vivo del equipo (por orden).
+- Panel de forja (`modal(..., true)`, clase `#modal.top`): compacto y sin scroll (altura libre,
+  sprite 52px). `centerCombat` (en cada `renderBattle` y al redimensionar) deja el combate
+  siempre centrado entre el cartel de oleada (35% de la arena) y el hueco del panel (`PANEL_H`), abierto o cerrado:
+  no se mueve al abrir/cerrar.
+- Al salir de Combate a otra pantalla, el panel de forja se oculta (`body.away`); al volver
+  al combate reaparece tal cual, y la forja sigue pausada hasta decidir.
+- Avisos (`toast`): salen justo bajo la barra del equipo (entre ella y el cartel de oleada).
+- **Mejor/peor = IV.** `ivScore(m)` = suma de IVs (0-186): es lo único que no se puede cambiar
+  después (nivel, naturaleza y stats sí), así que decide TODO: veredicto de la forja, "mejor/peor
+  que tu mejor", quién es "el peor" de una línea (capturar/liberar), la forja Auto y el orden
+  "IV" del PC. Aunque tenga más nivel, mejor naturaleza o más stats, manda el IV. El Poder
+  (`power`) solo se muestra a título informativo.
+- Forja con la línea llena (4/4): **solo se enseña si la nueva mejora (IV) a la peor de la
+  línea** (o es shiny). Entonces el modal muestra dos tarjetas, izquierda "Tu peor" y derecha
+  "Nueva" (siempre ✅ MEJOR la nueva), y cada stat lleva su IV con ▲/▼ frente al otro
+  (`forge/compare.js`). Botones: **Capturar al mejor** (entra la nueva, sale la peor) y
+  **Liberar la nueva**. Si la nueva no mejora a nadie, **no se enseña**: se libera sola (+oro) con
+  un aviso. Tarjetas compactas. Los paneles
+  "top" (forjado, mejora de forja) se apoyan justo encima de la barra de forja
+  (`dockModal` en `ui/common.js`); el combate no se encoge y la barra queda libre. `centerCombat` (`battle-ui.js`) centra
+  los bichos entre el cartel de oleada y el panel; `PANEL_H` (292) = alto del panel de forjado. Especie nueva: tarjeta única.
+- PC: cada casilla muestra nº de Dex (`N.º id`, el mismo que en la pantalla Dex), nombre, nivel e IV.
+  Arriba el **Equipo** (caja azul, 6 casillas); abajo la **Pokédex** de guardadas con filtro por
+  tipo y orden (N.º Dex, recientes = mayor `u`, nombre, rareza, nivel, suma de stats). El
+  Junto a "Equipo" hay 5 pestañas (1-5, `creatures/teams.js`): `S.teamNo` es la activa y
+  `S.teams[n]` guarda los ids de cada una; al cambiar, el equipo intercambia miembros con el PC
+  (un equipo nuevo parte de una copia del actual). Cada pestaña muestra el sprite del líder
+  (1.º del equipo, `teamLeader`) con su número y se reinicia la oleada. El
+  filtro vive en `PCF` (`screens/pc.js`) y el PC se repinta al cerrar un detalle.
+- Desde PC/otras pantallas, tocar un bicho abre su detalle aunque haya una forja pendiente: el
+  panel de forja se guarda (`stash` en `common.js`) y vuelve al cerrar el detalle.
+- Liberar (manual, auto, sustituir o desde el PC) da EXP al equipo (`releaseXp`): lo que darían
+  `RELEASE_XP` (4) KOs de un rival de ese nivel/especie; el que pelea la recibe entera, el resto
+  `BENCH_XP` (solo con bolita roja). Ajustar en `config.js`.
+- Forja auto: si lo forjado supera en IV a tu mejor ejemplar y hay hueco, se guarda siempre;
+  si la línea está llena, sustituye a la de menos IV si la nueva tiene más; si no, la libera.
+- El registro de la forja auto (`#autolog`) flota sobre el borde inferior de la arena: no mueve nada.
+- Escenario (`scenery.js`, `SCENE` por nombre de zona; por defecto camino de tierra con árboles):
+  `renderScene` pinta suelo, camino y adornos en `#scene`; el camino se desplaza al caminar.
+- Entrada (`walkIn`, `WALK_MS`): el equipo camina desde la izquierda solo al entrar en una zona
+  (`enterZone`) y luego se queda en su sitio; cada rival nuevo entra desde la derecha; `tick` espera (`B.t0`) hasta que llegan. El atacante
+  embiste 28px al disparar. `banner()` (solo visible en Combate, oculto con `body.away`) muestra "Oleada n/10" o, al cambiar de zona, "Nueva ruta".
+- 10 oleadas por zona; 7-9 traen 2 rivales; la 10ª es el jefe (IV mín. 15).
+- Cada KO: +1 💎 (para forjar), oro 2+nivel, EXP y EVs a los vivos. Jefe vencido: +5 💎.
+- Se empieza con 0 💎 y se elige un inicial (planta/fuego/agua): hay que pelear para forjar.
+- Perder: vuelve a la oleada 1. Vencer al jefe de la zona máxima desbloquea la siguiente.
+
+## Elección automática del luchador (`js/battle/pick.js`)
+- Cada rival nuevo, al empezar la oleada y cuando cae el luchador, entra el aliado vivo con
+  mejor `allyScore`: ventaja de tipos al atacar (`eff`), menos daño recibido (peso 0.5), algo de
+  fuerza total y de vida. Si solo queda uno vivo, pelea ese. Tocar la barra del equipo
+  sigue permitiendo elegir a mano hasta el siguiente rival. En granja pelean todos a la vez.
+
+## Ritmo (Nv.1 → 100) — constantes en `js/data/config.js`
+- EXP por KO = `sum(base)·nivelRival/28 · XP_RATE` (0.06); quien pelea 100 %. El banquillo
+  solo gana (`BENCH_XP`, 50 %) si tiene la **bolita roja** activa (`m.xs`, botón en la esquina
+  de su casilla del equipo; también afecta a `releaseXp`). Además, quien sea de la **misma
+  familia evolutiva** (`lineRoot`) que el rival derrotado gana `SAME_XP` (50 %) aunque esté en el banquillo sin bolita.
+- Niveles de zonas y jefes van de 3 a 100 (Ruta 1: 3-7 … Cueva Origen: 94-100).
+- Como lo forjado nace al nivel del equipo, el nivel solo sube peleando: si vas flojo
+  contra el jefe, pierdes y vuelves a entrenar.
+- Simulación (bot que forja siempre y juega sin parar, 6-12-2026): Nv.10 ≈ 8 min, 20 ≈ 50 min,
+  30 ≈ 2 h, 40 ≈ 3,5 h, 60 ≈ 8 h, 100 ≈ 18 h. Antes: Nv.60 en 9 min y Nv.100 en 24 min.
+  Para reajustar: subir/bajar `XP_RATE` (proporcional al tiempo total).
+
+## Forja (`js/forge/`)
+- 1 💎 por forja. Pool = especies de zonas desbloqueadas (+ iniciales con forja Nv.3).
+- Nivel = nivel medio del equipo × 0.6-0.9 (`forgeLevel`, `FORGE_LV`), no el de la zona. IV mín = min(20, (forjaNv-1)·2).
+  Shiny = (1 + forjaNv·0.25)/512. Mejora cuesta 50·1.6^(Nv-1) oro.
+- Auto: guarda especies nuevas/shinies, guarda si IV ≥ `autoMin`,
+  si no cabe captura la nueva y libera al peor no-shiny si la nueva es mejor; si no, vende.
+
+## Granja (`js/farm/`, pantalla 🌾) — jefes con tickets diarios
+- 5 **jefes de farmeo** (uno por tipo). Cada uno da `FARM_TICKETS` (2) tickets al día
+  (se reinician con la fecha local). Combatir gasta 1 ticket y lanza el combate en la pantalla
+  de combate (`FARMRUN`); al terminar se vuelve a las oleadas normales. Perder pierde el ticket.
+- **Modo granja:** al combatir, la pestaña Granja sigue marcada, el combate normal queda en OFF
+  (`B = null`, forja y auto-forja pausadas), la barra de forja se sustituye por
+  "🌾 MODO GRANJA · jefe · Abandonar" (`#farmbar`). Al terminar (`farmEnd`) se vuelve al panel
+  Granja y el combate normal sigue en OFF hasta tocar la pestaña Combate (`screen('game')`).
+- **Equipo:** se elige con las pestañas 1-5 de la pantalla Granja (las mismas del PC). Pelean
+  los 6 **a la vez** contra todos los rivales de la oleada (`farm/farm-battle.js`): en cada
+  tick cada criatura viva ataca a un rival vivo al azar y los rivales hacen lo mismo. Se
+  muestran en rejilla (3 por fila). La vida se arrastra entre oleadas (`FARMRUN.hp`). Cada KO
+  da a todos los aliados vivos la mitad de la EXP (sin oro ni 💎 de combate).
+- Cada jefe tiene **3 oleadas** (`FARM[k].waves` = nº de rivales de cada una). Orden en pantalla:
+  ⛰️ tierra (oro) 2·2·2, 🍬 normal (caramelo) 1·1·1 (`strong`: los más fuertes del tipo, `lvMul`
+  1.3), 🔮 psíquico (💎) 5·5·5, 🪽 volador (menta) 3·4·5. Las oleadas suben ×0.95/×1/×1.05 de nivel.
+  (El jefe eléctrico y las cápsulas de IV se quitaron.)
+- Cada victoria (las 3 oleadas) sube el nivel del jefe (`S.farm.tier`): nivel de los rivales =
+  media del equipo × (0.85 + 0.08·tier) × `lvMul`, y más IV; recompensa = `base·(1+0.5·(tier-1))`.
+- **Uso de objetos:** desde el detalle de cualquier criatura (PC o equipo) hay dos botones:
+  🍬 Subir nivel (1 caramelo = +1 nivel) y 🪽 Cambiar naturaleza (menta; eliges una de las 25).
+  La Granja solo muestra cuántos objetos tienes.
+- Recompensas (`FARM` en `farm.js`): oro, caramelos, 💎 y mentas. Ajustar `base` en `FARM`.
+
+## Offline (`js/core/main.js`)
+- Máx. 8 h. Oro = min·(2 + zonaMax·3), 💎 = min/5. Mínimo 2 min fuera.
+
+## Forja: interfaz
+- Botón Forja Nv.N abre un panel con lo que da el siguiente nivel (IV mínimo y % shiny, `forgeStats`).
+- El resultado de forjar y los paneles de forja usan `modal(html, true)`: el combate va arriba (bajo el equipo) y el panel se apoya sobre la barra de forja.
+- Auto ON: `#autolog` muestra las últimas 4 decisiones (guardada, sustituye, liberada).
+- Captura: mientras la línea tenga hueco (<4) lo forjado **se captura solo al PC** (aviso con ▲/▼ frente a tu
+  mejor, sin ventana); la ventana de decisión solo sale con la línea llena (4/4) y solo si la nueva mejora
+  al de menos IV (ver "Forja con la línea llena"). Lo liberado da oro y EXP como siempre.
+  **Ya no existen** los botones Equipar / Al PC / Liberar: para equipar, desde el PC.
+  En Auto, una nueva que supera a tu mejor se guarda siempre (si hay hueco), sin ventana.

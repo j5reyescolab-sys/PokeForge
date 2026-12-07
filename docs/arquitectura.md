@@ -1,0 +1,28 @@
+# Arquitectura
+
+Web estática sin build (GitHub Pages). Scripts clásicos con variables globales,
+cargados en orden desde `index.html`. **La misma lista va en `sw.js`.**
+
+## Carpetas
+| Carpeta | Qué contiene |
+|---|---|
+| `js/data/` | Contenido editable: `config` (DONATE_URL, STAT_NAMES, NATURES), `types`, `species`, `zones` |
+| `js/core/` | `util` ($, $$, rnd, sum, toast, constantes), `state` (S, guardar/cargar/exportar), `main` (init, bucles, offline, inicial) |
+| `js/creatures/` | `creature` (makeMon, stats, IV/EV, XP, evolución, pickSpecies), `sprites` (pixel art) |
+| `js/battle/` | `battle` (oleadas, daño, tick, recompensas), `pick` (elige al mejor luchador por tipos), `scenery` (decorado por zona), `battle-ui` (arena, caminar, daño flotante) |
+| `js/forge/` | `forge` (forjar, mejorar, keep/release), `auto` (forja automática), `compare` (dos tarjetas lado a lado: tu mejor vs la nueva), `forge-ui` (modal) |
+| `js/ui/` | `common` (cabecera, modal, monCard, slotHtml), `team` (equipo y detalle), `swap` (selector de hueco PC → equipo) |
+| `js/screens/` | `screens` (router `SCREENS`), una pantalla por archivo: farm, map, pc, dex, options |
+| `js/farm/` | `farm` (jefes, tickets, recompensas, objetos), `farm-use` (botones y ventanas de objetos en el detalle de la criatura), `farm-battle` (combate en masa) |
+| `docs/` | Documentación por función (este archivo y los demás) |
+
+## Orden de carga
+datos → core/util, state → creatures → battle → forge → ui → screens → core/main.
+Las funciones se pueden llamar entre archivos porque solo se ejecutan tras `load`.
+El código que se ejecuta al cargar (p. ej. `SCREENS.x = ...`) debe ir después de lo que usa.
+
+## Añadir una pantalla
+1. Crear `js/screens/nombre.js` con `SCREENS.nombre = { html(){...}, bind(){...} }`.
+2. Añadir `<script>` en `index.html` y la ruta en `sw.js` (y subir `C`).
+3. Botón en `<nav>` con `data-s="nombre"`.
+

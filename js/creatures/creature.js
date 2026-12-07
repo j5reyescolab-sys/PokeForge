@@ -1,0 +1,93 @@
+// Criaturas: creación, stats, IVs/EVs, experiencia y evolución
+// Criatura: {u, s, lv, xp, iv[6], ev[6], nat, sh}
+
+function makeMon(s, lv, opt = {}) {
+  const minIv = opt.minIv || 0;
+  return {
+    u: S.uid++, s, lv, xp: lv ** 3,
+    iv: [0, 0, 0, 0, 0, 0].map(() => rnd(minIv, 31)),
+    ev: [0, 0, 0, 0, 0, 0],
+    nat: rnd(0, 24),
+    sh: Math.random() < (opt.shiny || 1 / 512),
+  };
+}
+
+// Naturaleza: sube un stat x1.1 y baja otro x0.9 (si coinciden, neutra)
+function natMod(m, i) {
+  const up = 1 + Math.floor(m.nat / 5), dn = 1 + m.nat % 5;
+  if (up === dn) return 1;
+  return i === up ? 1.1 : i === dn ? 0.9 : 1;
+}
+
+// Clase/marca de un stat según la naturaleza (sube = verde +, baja = rojo −)
+const natCls = (m, i) => natMod(m, i) > 1 ? 'nu' : natMod(m, i) < 1 ? 'nd' : '';
+const natMark = (m, i) => natMod(m, i) > 1 ? ' ▲' : natMod(m, i) < 1 ? ' ▼' : '';
+
+// Insignia enmarcada de la naturaleza: [Modesta ▲AtE ▼Atq] o [Fuerte · neutra]
+function natLabel(m) {
+  const up = 1 + Math.floor(m.nat / 5), dn = 1 + m.nat % 5;
+  if (up === dn) return `<span class="nat neu">${NATURES[m.nat]} · neutra</span>`;
+  return `<span class="nat">${NATURES[m.nat]}
+    <span class="nu">▲${STAT_NAMES[up]}</span> <span class="nd">▼${STAT_NAMES[dn]}</span></span>`;
+}
+
+// Shiny: todas las stats (HP incluido) x1.1
+function stats(m) {
+  const b = SPECIES[m.s].b;
+  const shMul = m.sh ? 1.1 : 1;
+  return b.map((bs, i) => {
+    const ev = Math.floor(m.ev[i] / 4);
+    const core = Math.floor((2 * bs + m.iv[i] + ev) * m.lv / 100);
+    const base = i === 0 ? core + m.lv + 10 : Math.floor((core + 5) * natMod(m, i));
+    return Math.floor(base * shMul);
+  });
+}
+
+const ivPct = m => Math.round(sum(m.iv) / 186 * 100);
+// Calidad de una criatura = suma de IVs (0-186). Es lo ÚNICO que no se puede cambiar después
+// (el nivel, la naturaleza y los stats sí), así que es lo que decide si una es mejor que otra
+const ivScore = m => sum(m.iv);
+const power = m => sum(stats(m));
+const sellPrice = m => 10 + m.lv * 2;
+
+function owned() { return S.team.concat(S.pc); }
+const sameLine = s => owned().filter(m => lineRoot(m.s) === lineRoot(s));
+const countSp = s => sameLine(s).length;
+
+// Subir de nivel NO evoluciona: la evolución es manual (evolveMon)
+function gainXp(m, xp) {
+  if (m.lv >= 100) return;
+  m.xp += xp;
+  while (m.lv < 100 && m.xp >= (m.lv + 1) ** 3) m.lv++;
+}
+
+// ¿Puede evolucionar ya? (tiene siguiente etapa y ha llegado a su nivel)
+const canEvolve = m => !!SPECIES[m.s].e && m.lv >= SPECIES[m.s].e;
+
+// Evolución manual: pasa a la siguiente etapa de la línea
+function evolveMon(m) {
+  if (!canEvolve(m)) return false;
+  const from = SPECIES[m.s].n;
+  m.s++;
+  S.dex[m.s] = 2;
+  toast(`¡${from} evolucionó a ${SPECIES[m.s].n}!`);
+  return true;
+}
+
+// ev = [índiceStat, cantidad]. Límite 252 por stat y 510 en total
+function gainEv(m, ev) {
+  const [i, n] = ev;
+  const add = Math.min(n, 252 - m.ev[i], 510 - sum(m.ev));
+  if (add > 0) m.ev[i] += add;
+}
+
+// Elige especie de un pool; las raras aparecen menos
+function pickSpecies(pool) {
+  const w = pool.map(s => 1 / (SPECIES[s].r ** 1.6));
+  let t = Math.random() * sum(w);
+  for (let i = 0; i < pool.length; i++) {
+    t -= w[i];
+    if (t <= 0) return pool[i];
+  }
+  return pool[0];
+}
