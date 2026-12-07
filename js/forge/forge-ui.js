@@ -19,6 +19,14 @@ function showUpgrade() {
   };
 }
 
+// Primera criatura de una especie: ficha con sus stats y la etiqueta «NUEVO» (una sola)
+function showNew(m, where) {
+  modal(`<h3>🆕 ¡NUEVO!</h3>${monCard(m)}
+    <div class="small">Va al ${where === 'team' ? 'Equipo' : 'PC'}</div>
+    <div class="row"><button id="nw">Vale</button></div>`, true);
+  $('#nw').onclick = closeModal;
+}
+
 // Con el máximo de la línea: el peor ejemplar si la nueva lo supera (si no, null)
 function worstToReplace(m) {
   if (countSp(m.s) < maxSp(m.s)) return null;

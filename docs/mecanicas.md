@@ -109,6 +109,8 @@
 - Liberar (manual, auto, sustituir o desde el PC) da EXP al equipo (`releaseXp`): lo que darían
   `RELEASE_XP` (4) KOs de un rival de ese nivel/especie; el que pelea la recibe entera, el portador
   de la bolita roja también entera, el resto `BENCH_XP`. Ajustar en `config.js`.
+- Primera criatura de una especie (forja manual o auto): sale una ficha «🆕 ¡NUEVO!» con sus
+  stats (`showNew` en `forge/forge-ui.js`); con Auto ON la forja espera a que pulses «Vale».
 - Forja auto: si lo forjado supera en IV a tu mejor ejemplar y hay hueco, se guarda siempre;
   si la línea está llena, sustituye a la de menos IV si la nueva tiene más; si no, la libera.
 - El registro de la forja (`#autolog`, `logLine`/`logAuto` en `forge/auto.js`) flota sobre el borde

@@ -56,6 +56,7 @@ function autoCapture(m) {
     : `▼ peor que tu mejor (${ivPct(best)}%)`;
   const where = !best && S.team.length < TEAM_MAX ? 'team' : 'pc';
   keep(m, where);
+  if (!best) showNew(m, where);
   const n = `${countSp(m.s)}/${maxSp(m.s)}`;
   logAuto(m, `capturado (${n}) → ${where === 'team' ? 'Equipo' : 'PC'} · ${cmp}`, 'ok');
   if (where === 'pc') teamTip();
