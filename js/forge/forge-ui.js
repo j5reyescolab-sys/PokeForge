@@ -21,14 +21,25 @@ function showUpgrade() {
 
 // Primera criatura de una especie: ficha con sus stats y la etiqueta «NUEVO» (una sola)
 function showNew(m, where) {
+  if (ivPct(m) < NOTIFY_IV) return; // por debajo del umbral solo queda el aviso del registro
   modal(`<h3>🆕 ¡NUEVO!</h3>${monCard(m)}
     <div class="small">Va al ${where === 'team' ? 'Equipo' : 'PC'}</div>
     <div class="row"><button id="nw">Vale</button></div>`, true);
   $('#nw').onclick = closeModal;
 }
 
+// ¡¡SHINY!!: celebración a pantalla completa (siempre sale, sea cual sea la forja)
+function showShiny(m, where) {
+  modal(`<h3 class="shinyT">✨ ¡¡SHINY!! ✨</h3>${monCard(m)}
+    <div class="small">${SPECIES[m.s].n} brillante: ¡muy rara! Va al ${where === 'team' ? 'Equipo' : 'PC'}</div>
+    <div class="row"><button id="sy">¡Increíble!</button></div>`, true);
+  $('#modal .box').classList.add('shinyBox');
+  $('#sy').onclick = closeModal;
+}
+
 // Auto: la nueva supera en IV a tu mejor ejemplar (ya guardada): comparación informativa
 function showBetter(best, m) {
+  if (ivPct(m) < NOTIFY_IV) return;
   modal(`<h3>⭐ ¡Mejor que tu mejor!</h3>${cmpPair(best, m, 'Tu mejor')}
     <div class="small">Tienes ${countSp(m.s)}/${maxSp(m.s)} de esta línea</div>
     <div class="row"><button id="bt">Vale</button></div>`, true);
@@ -55,11 +66,16 @@ function showForge(m) {
     logAuto(m, `liberada: no mejora a ninguno (+${sellPrice(m)}💰)`, 'no');
     return;
   }
-  modal(`<h3>⚒ Forjado</h3>${cmpPair(worst, m, 'Tu peor')}
+  if (!m.sh && ivPct(m) < NOTIFY_IV) { // sin ficha: entra la nueva y sale la peor
+    replaceMon(worst, m); save(); renderTop(); return;
+  }
+  modal(`<h3 class="${m.sh ? 'shinyT' : ''}">${m.sh ? '✨ ¡¡SHINY!! ✨' : '⚒ Forjado'}</h3>
+    ${cmpPair(worst, m, 'Tu peor')}
     <div class="small">Tienes ${countSp(m.s)}/${maxSp(m.s)} de esta línea</div>
     <div class="row"><button id="kw">Capturar al mejor</button>
       <button class="red" id="kr">Liberar la nueva (+${sellPrice(m)})</button>
     </div>`, true);
+  if (m.sh) $('#modal .box').classList.add('shinyBox');
   $('#kw').onclick = () => { replaceMon(worst, m); save(); renderTop(); closeModal(); };
   $('#kr').onclick = () => {
     S.gold += sellPrice(m); releaseXp(m);

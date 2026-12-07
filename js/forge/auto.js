@@ -31,14 +31,17 @@ function autoDecide(m) {
   if (canKeep && (isNew || m.sh || better || p >= S.autoMin)) {
     keep(m, isNew ? 'team' : 'pc');
     logAuto(m, isNew ? 'nueva, al equipo' : 'guardada en el PC', 'ok');
-    if (isNew) showNew(m, S.team.includes(m) ? 'team' : 'pc');
+    const where = S.team.includes(m) ? 'team' : 'pc';
+    if (m.sh) showShiny(m, where);
+    else if (isNew) showNew(m, where);
     else if (better) showBetter(best, m);
     return;
   }
   const worst = same.filter(x => !x.sh).sort((a, b) => ivScore(a) - ivScore(b))[0];
   if (worst && (m.sh || ivScore(m) > ivScore(worst))) {
     replaceMon(worst, m);
-    if (better) showBetter(best, m);
+    if (m.sh) showShiny(m, S.team.includes(m) ? 'team' : 'pc');
+    else if (better) showBetter(best, m);
     return;
   }
   S.gold += sellPrice(m); releaseXp(m);

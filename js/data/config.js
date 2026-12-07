@@ -10,6 +10,7 @@ const SAME_XP = 0.5;       // el del equipo de la misma familia que el rival ca�
 const FORGE_RARE = 0.04;   // prob. por forja de sacar una especie rara de las zonas desbloqueadas
 const CANDY_DROP = 0.05;  // prob. de que un rival suelte un caramelo raro (js/farm/candies.js)
 const CANDY_BOSS = 0.35;  // ídem en la oleada del jefe
+const NOTIFY_IV = 80;     // al forjar solo sale ficha en pantalla desde este % de IVs (shiny: siempre)
 const SHINY_BASE = 1 / 1500; // prob. base de shiny por forja (x(1+0.25·nivel forja)); ~1-2 en toda la aventura
 const SHINY_MIN_IV = 0.95; // un shiny nace con al menos este % de IVs
 const BENCH_XP = 0.5;     // los que no están peleando ganan este % de la EXP

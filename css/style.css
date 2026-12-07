@@ -402,3 +402,11 @@ textarea{
 #modal.top .card>div{padding-left:10px}
 #modal.top h3{margin:0 0 3px;font-size:14px}
 #modal.top table{margin-top:0}
+/* Shiny: ficha celebración */
+.shinyBox{border:2px solid #ffd84a;box-shadow:0 0 24px #ffd84a, inset 0 0 30px #ffd84a44;
+  animation:shinyGlow 1.4s ease-in-out infinite alternate}
+.shinyT{font-size:26px;text-align:center;margin:4px 0 8px;
+  background:linear-gradient(90deg,#ffd84a,#fff,#7ee8ff,#ffd84a);background-size:300% 100%;
+  -webkit-background-clip:text;background-clip:text;color:transparent;animation:shinyTxt 2s linear infinite}
+@keyframes shinyGlow{to{box-shadow:0 0 44px #ffe98a, inset 0 0 44px #ffd84a77}}
+@keyframes shinyTxt{to{background-position:300% 0}}
