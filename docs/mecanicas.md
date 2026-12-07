@@ -278,6 +278,9 @@
   que sigue al elemento) y muestra una tarjeta `#tut` con mensaje corto, ◀ / Siguiente / ✕. La
   tarjeta va arriba si lo resaltado está en la mitad baja. Para añadir un paso: una línea en `TUTORIAL`.
 
+## Navegar entre fichas
+- Dentro de una ficha (equipo, PC o barra de combate) se pasa al anterior/siguiente de la lista con las flechas ◀ ▶ o **deslizando a los lados** (indNav en ui/common.js; desde la barra de combate la lista es el equipo, 	eamList).
+
 ## Filtros de PC y Dex
 - Tipo, rareza y buscador por nombre o n.º (sin tildes) en PC y Dex: `filterBox`/`bindFilterBox`/`filterOk`
   en `ui/common.js`. El PC además ordena. En el Dex, con filtro activo solo salen las especies ya vistas.

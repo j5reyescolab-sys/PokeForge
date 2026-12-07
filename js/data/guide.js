@@ -1,4 +1,4 @@
-// Guía resumida (Ajustes → Tutorial → Leer la guía). Cada tema: título + lista de ideas cortas.
+﻿// Guía resumida (Ajustes → Tutorial → Leer la guía). Cada tema: título + lista de ideas cortas.
 const GUIDE = [
   { t: '⚔ Cómo se juega', l: [
     'Tu equipo (6 bichos) pelea solo por oleadas: 10 por zona, la 10ª es el jefe.',
@@ -29,6 +29,7 @@ const GUIDE = [
     'También: toca un bicho → Intercambiar / elegir hueco.'] },
   { t: '🗂 La ficha', l: [
     'Líder (va primero), Intercambiar, Mover al PC.',
+    'Desliza a los lados (o usa ◀ ▶) para ver los demás sin cerrar la ficha.',
     '🔒 Bloquear: ni se libera ni la forja la sustituye.',
     'Liberar pide doble confirmación y da oro.',
     'Evolucionar es manual: sale el botón al llegar al nivel.'] },

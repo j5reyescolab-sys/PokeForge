@@ -37,8 +37,18 @@ function navHtml(list, cur) {
 function bindNav(list, cur, go) {
   if (!list || list.length < 2) return;
   const i = list.indexOf(cur), n = list.length;
-  $('#nvp').onclick = () => go(list[(i + n - 1) % n]);
-  $('#nvn').onclick = () => go(list[(i + 1) % n]);
+  const prev = () => go(list[(i + n - 1) % n]), next = () => go(list[(i + 1) % n]);
+  $('#nvp').onclick = prev;
+  $('#nvn').onclick = next;
+  // También se pasa de uno a otro deslizando a los lados (dedo o ratón) sobre la ficha
+  const box = $('#modal .box'); let x0 = 0, y0 = 0, on = false;
+  box.onpointerdown = e => { if (e.target.closest('button,select,input')) return; x0 = e.clientX; y0 = e.clientY; on = true; };
+  box.onpointerup = e => {
+    if (!on) return; on = false;
+    const dx = e.clientX - x0, dy = e.clientY - y0;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.5) (dx < 0 ? next : prev)();
+  };
+  box.onpointercancel = () => { on = false; };
 }
 
 // Texto pequeño del botón de forja: coste, cuenta atrás de la mejora o máximo

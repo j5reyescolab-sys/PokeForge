@@ -20,6 +20,7 @@ function renderTeam() {
 }
 
 // Delegación: la barra se repinta cada tick, así que no se atan eventos a cada casilla
+const teamList = () => S.team.map(m => m.u); // flechas / deslizar entre los del equipo
 const DBL_MS = 350; // máx. entre dos clics para contar como doble (el clic simple espera esto)
 function bindTeam() {
   const t = $('#team'); let timer = 0, long = false, lastU = '', dblTimer = 0;
@@ -27,7 +28,7 @@ function bindTeam() {
     const s = e.target.closest('.slot[data-u]'); if (!s) return;
     long = false;
     if (e.target.closest('.xs')) return;
-    timer = setTimeout(() => { long = true; showMon(+s.dataset.u); }, 500);
+    timer = setTimeout(() => { long = true; showMon(+s.dataset.u, teamList()); }, 500);
   };
   t.onpointerup = t.onpointerleave = () => clearTimeout(timer);
   t.onclick = e => {
@@ -42,7 +43,7 @@ function bindTeam() {
       return switchTo(+s.dataset.i);
     }
     clearTimeout(dblTimer); lastU = u;
-    dblTimer = setTimeout(() => { dblTimer = 0; lastU = ''; showMon(+u); }, DBL_MS);
+    dblTimer = setTimeout(() => { dblTimer = 0; lastU = ''; showMon(+u, teamList()); }, DBL_MS);
   };
 }
 
