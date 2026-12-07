@@ -26,6 +26,6 @@ function setMode(k) {
   S.mode = k;
   if (!S.team.some(modeOk)) { S.mode = old; return toast('Ninguna criatura de tu equipo vale para este modo'); }
   S.zone = Math.min(S.zone, S.mz[k]); S.wave = 1; S.repeat = false;
-  save(); startWave(true);
+  save(); startWave(true); renderTop();
   toast(`Modo ${MODES[k].n}`);
 }

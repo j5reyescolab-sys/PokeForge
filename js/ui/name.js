@@ -3,14 +3,13 @@
 const NAME_MAX = 14;
 const cleanName = v => v.replace(/[<>&"'`\\]/g, '').replace(/\s+/g, ' ').trim().slice(0, NAME_MAX);
 
-// Esquina izquierda de la fila de la ruta: nombre y progreso de la Dex (tengo / faltan)
+// Esquina izquierda de la fila de la ruta: nombre y nivel máximo que se puede alcanzar en esta zona
 function renderWho() {
-  const el = $('#who'), n = SPECIES.length - 1;
-  const have = Object.values(S.dex).filter(v => v === 2).length;
+  const el = $('#who');
   const nm = document.createElement('b');
   nm.textContent = S.name ? S.name : 'Pon tu nombre';
   el.replaceChildren(nm);
-  el.insertAdjacentHTML('beforeend', `<span>📖 Dex ${have}/${n}</span><span>faltan ${n - have}</span>`);
+  el.insertAdjacentHTML('beforeend', `<span>⬆ Nivel máx. ${levelCap()}</span>`);
   el.classList.toggle('set', !!S.name);
 }
 

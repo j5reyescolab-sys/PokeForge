@@ -30,7 +30,7 @@ function zoneHtml(z, i) {
 // repeat = true: te quedas en la zona repitiéndola (no avanza al vencer al jefe)
 function goZone(i, repeat) {
   S.zone = i; S.wave = 1; S.repeat = repeat;
-  save(); startWave(true); // cambiar de ruta revive al equipo; NO cambia de pantalla
+  save(); startWave(true); renderTop(); // cambiar de ruta revive al equipo; NO cambia de pantalla
   toast('Ruta: ' + ZONES[i].n);
   screen('map'); // solo repinta el mapa para marcar la ruta activa
 }
