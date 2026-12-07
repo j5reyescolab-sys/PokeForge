@@ -271,6 +271,7 @@ td.nu,td.nd{white-space:nowrap}
 }
 .zone b{display:block}.zone.cur{box-shadow:0 0 0 2px var(--acc)}.zone.lock{opacity:.45}
 .mini{width:32px;image-rendering:pixelated;display:inline-block}
+.mini:not(.q){cursor:pointer}
 .q{text-align:center;color:var(--mut)}
 .seen{filter:brightness(0) opacity(.5)}
 .small{font-size:12px;color:var(--mut);margin:4px 0}

@@ -156,6 +156,7 @@ function endWave(win) {
 
 function bossBeaten() {
   toast(`¡Has vencido a ${ZONES[S.zone].boss.n}!`);
+  if (S.repeat) return; // modo Repetir: te quedas en esta zona
   const last = ZONES.length - 1;
   if (S.zone === S.maxZone && S.maxZone < last) {
     S.maxZone++; S.zone++;

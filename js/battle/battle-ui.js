@@ -14,7 +14,7 @@ function renderBattle() {
   if (FARMRUN) return renderFarmBattle();
   const z = ZONES[S.zone];
   const label = S.wave === 10 ? '⚔ JEFE: ' + z.boss.n : `Oleada ${S.wave}/10`;
-  $('#stage').innerHTML = `${z.n} <small>${label}</small>`;
+  $('#stage').innerHTML = `${z.n}${S.repeat ? ' 🔁' : ''} <small>${label}</small>`;
   $('#bar').style.width = (S.wave - 1) * 100 / 9 + '%';
   renderTeam();
   $('#al').innerHTML = sideHtml(B.al[B.ai], B.al, 'flip');
