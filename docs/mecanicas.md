@@ -76,6 +76,7 @@
   fuertes del PC y pulsar uno lo mete en el equipo. Laten (clase `.can`) si hay bichos en el PC. La
   primera vez que un bicho va al PC con huecos libres sale un aviso 💡 (`teamTip`, `S.tipTeam`).
   Desde el PC se sigue pudiendo con la ficha → «Toca un hueco del equipo».
+- **Aventura – info del jefe**: cada zona muestra los tipos del equipo del jefe y los tipos que le pegan x2 (superíndice = a cuántos de su equipo; `bossInfo` en `map.js`).
 - **Aventura** (`screens/map.js`): cada zona desbloqueada muestra a la vista sus dos botones
   (las bloqueadas 🔒 no): **▶ Entrar** (azul; modo normal: al vencer al jefe de la zona más
   avanzada se pasa a la siguiente) y **🔁 Repetir** (verde; `S.repeat = true`: te quedas en esa zona
