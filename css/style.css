@@ -199,9 +199,14 @@ h3{margin:6px 0 10px;font-size:20px}
 .rar.r4{color:#ffb81f;background:#3a2a05;text-shadow:0 0 6px #ffb81f;
   box-shadow:0 0 6px #ffb81f88;animation:shine 2s infinite alternate}
 @keyframes shine{to{box-shadow:0 0 12px #ffb81f}}
-.slot.r1{box-shadow:inset 0 -3px 0 #aab4c4}.slot.r2{box-shadow:inset 0 -3px 0 #4a9cff}
-.slot.r3{box-shadow:inset 0 -3px 0 #c79bff}
-.slot.r4{box-shadow:inset 0 -3px 0 #ffb81f,0 0 8px #ffb81f77}
+.slot.r1{background:#3a404d;border-color:#aab4c4}
+.slot.r2{background:#1f3a66;border-color:#4a9cff}
+.slot.r3{background:#432b6b;border-color:#c79bff}
+.slot.r4{background:#5a4208;border-color:#ffb81f;box-shadow:0 0 8px #ffb81f77}
+/* Shiny: marco arcoíris animado y fondo brillante (gana a la rareza) */
+.slot.sh{background:linear-gradient(135deg,#17485a,#5a2f6b,#5a4a12,#17485a);background-size:300% 300%;
+  border-color:#fff;box-shadow:0 0 10px #7ee8ff,inset 0 0 8px #ffd84a88;animation:shshine 3s linear infinite}
+@keyframes shshine{50%{background-position:100% 100%}}
 #farmbar{display:none}
 body.farmmode #bottom{display:none}
 body.farmmode #farmbar{display:flex;align-items:center;gap:8px;justify-content:center;

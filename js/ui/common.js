@@ -13,7 +13,7 @@ const img = (m, cls = '') =>
 
 // Casilla clicable de criatura (equipo, PC)
 const slotHtml = (m, top, sub) =>
-  `<div class="slot r${SPECIES[m.s].r}" data-u="${m.u}">${img(m)}<span>${top}</span><em>${sub}</em></div>`;
+  `<div class="slot r${SPECIES[m.s].r} ${m.sh ? 'sh' : ''}" data-u="${m.u}">${img(m)}<span>${top}</span><em>${sub}</em></div>`;
 
 // Al pulsar una casilla se abre su ficha, con flechas para pasar por las de su misma cuadrícula
 function bindSlots(root) {
