@@ -34,8 +34,7 @@ function autoDecide(m) {
     const where = S.team.includes(m) ? 'team' : 'pc';
     if (m.sh) showShiny(m, where);
     else if (isNew) showNew(m, where);
-    else if (better) showBetter(best, m);
-    return;
+    return; // con hueco: directo al PC, sin cuadro
   }
   const worst = worstOf(same);
   if (worst && (m.sh || ivScore(m) > ivScore(worst))) {
