@@ -40,8 +40,9 @@ function modeTabs() {
   return '<div class="row dexTabs">' + MODES.map((m, k) => `<button data-k="${k}"
     class="${k === S.mode ? '' : 'sec'}">${modeUnlocked(k) ? '' : '🔒 '}${m.n}</button>`).join('')
     + `</div><p class="small"><b>${MODES[S.mode].n}</b>: ${MODES[S.mode].d}. Las demás no pelean.
-    ${S.mode < MODES.length - 1 && !S.done[S.mode]
-      ? 'Vence al jefe final para abrir el siguiente modo.' : ''}</p>`;
+    ${S.mode < MODES.length - 1 && !modeUnlocked(S.mode + 1)
+      ? `Para abrir el siguiente: vence al jefe final ${S.done[S.mode] ? '✔' : '✘'} y captura
+        todos los legendarios (faltan ${legendsLeft()}).` : ''}</p>`;
 }
 
 SCREENS.map = {
@@ -52,7 +53,7 @@ SCREENS.map = {
   bind() {
     $$('#panel .dexTabs button').forEach(b => b.onclick = () => {
       const k = +b.dataset.k;
-      if (!modeUnlocked(k)) return toast('Vence al jefe final del modo anterior');
+      if (!modeUnlocked(k)) return toast(`Vence al jefe final y captura todos los legendarios (faltan ${legendsLeft()})`);
       setMode(k); screen('map');
     });
     $$('#panel .zbtn button').forEach(b => b.onclick = () => {

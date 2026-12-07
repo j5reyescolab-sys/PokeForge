@@ -174,7 +174,7 @@ function bossBeaten() {
   const last = ZONES.length - 1;
   if (S.zone === last && !S.done[S.mode]) {
     S.done[S.mode] = true;
-    if (S.mode < MODES.length - 1) toast(`¡Modo ${MODES[S.mode + 1].n} desbloqueado!`);
+    if (S.mode < MODES.length - 1 && !legendsLeft()) toast(`¡Modo ${MODES[S.mode + 1].n} desbloqueado!`);
   }
   if (S.repeat) return; // modo Repetir: te quedas en esta zona
   if (S.zone === modeMax() && modeMax() < last) {

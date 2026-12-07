@@ -249,7 +249,7 @@
   **Experto** (solo 1.ª etapa). Las que no valen salen atenuadas en el equipo (`.slot.off`) y no
   pelean ni ganan EXP (`f.off`, `modeOk`). Hace falta ≥1 válida para entrar al modo.
 - Avance propio por modo: `S.mz[modo]` (zona más lejana) y `S.zone`; `S.maxZone` = el mejor de todos
-  (forja, Dex, offline). Un modo se abre al vencer al jefe de la última zona del anterior (`S.done[]`).
+  (forja, Dex, offline). Un modo se abre al vencer al jefe de la última zona del anterior (`S.done[]`) **y** tener capturados todos los legendarios (rareza 4; `legendsLeft`).
 - Idea: en Difícil/Experto juegas con las criaturas que ya capturaste (por eso importan los mejores IV
   en cada etapa). Rivales más duros: nivel x`lv` (1.2 / 1.4, tope 100) e IV mín. `iv` (10 / 20).
 - Pendiente: recompensas/motivo de los modos difíciles (el usuario lo decidirá).

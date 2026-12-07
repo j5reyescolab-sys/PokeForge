@@ -8,7 +8,10 @@ const MODES = [
 ];
 
 const modeOk = m => FARMRUN || stageOf(m.s) + 1 <= MODES[S.mode].st; // ¿puede pelear en este modo?
-const modeUnlocked = k => k === 0 || S.done[k - 1];
+// Legendarios (rareza 4) que aún no has capturado
+const legendsLeft = () => SPECIES.filter((s, i) => s && s.r === 4 && S.dex[i] !== 2).length;
+// Un modo se abre al vencer al jefe final del anterior Y tener capturados todos los legendarios
+const modeUnlocked = k => k === 0 || (S.done[k - 1] && !legendsLeft());
 const modeMax = () => S.mz[S.mode]; // zona más lejana de ESTE modo
 
 // Partidas anteriores: su avance era el del modo normal
