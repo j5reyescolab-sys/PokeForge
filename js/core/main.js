@@ -40,7 +40,8 @@ function bindEvents() {
 }
 
 function startLoops() {
-  setInterval(tick, TICK);
+  const loop = () => { try { tick(); } finally { setTimeout(loop, TICK / gameSpeed()); } };
+  loop();
   setInterval(() => { if (S.auto && $('#modal').hidden) forge(); }, 1200);
   setInterval(save, 5000);
   setInterval(forgeTick, 1000);

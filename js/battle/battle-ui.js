@@ -12,6 +12,7 @@ function sideHtml(f, list, cls) {
 function renderBattle() {
   if (!B) return;
   if (FARMRUN) return renderFarmBattle();
+  ['al', 'en'].forEach(id => $('#' + id)?.getAnimations().forEach(x => x.id === 'fade' && x.cancel())); // quita el fundido
   const z = ZONES[S.zone];
   const label = S.wave === 10 ? '⚔ JEFE: ' + z.boss.n : `Oleada ${S.wave}/10`;
   $('#stage').innerHTML = `${z.n}${S.repeat ? ' 🔁' : ''} <small>${label}</small>`;
@@ -22,8 +23,14 @@ function renderBattle() {
   centerCombat();
 }
 
+// Barra de vida de un lado, al momento (sin repintar todo el combate)
+function setHp(side, f) {
+  const i = $('#' + side + ' .hp i');
+  if (i) i.style.width = f.hp / f.st[0] * 100 + '%';
+}
+
 // Entrada caminando: el equipo desde la izquierda, el rival desde la derecha
-const WALK_MS = 1300;
+const WALK_MS = 1800;
 
 function walkIn(side) {
   const el = $('#' + side);

@@ -86,32 +86,58 @@ function damage(a, d) {
   return { dmg, e: be, t: best };
 }
 
+// Ritmo del combate (ver gameSpeed en util.js): cada turno pega uno, luego el otro; tras caer un
+// rival hay una pausa antes de que entre el siguiente, y otra al cambiar de oleada
+let tickBusy = false;
+const pace = ms => ms / gameSpeed();
+
 function tick() {
-  if (!B || !S.team.length || Date.now() < B.t0) return; // aún caminando
+  if (!B || !S.team.length || Date.now() < B.t0 || tickBusy) return; // aún caminando o resolviendo
   if (FARMRUN) return farmTick(); // granja: todo el equipo pelea a la vez
-  const a = B.al[B.ai], e = B.en[B.ei];
+  const bb = B, a = B.al[B.ai], e = B.en[B.ei];
   const aFirst = a.st[5] >= e.st[5];
   const order = aFirst ? [[a, e, 'en'], [e, a, 'al']] : [[e, a, 'al'], [a, e, 'en']];
-  for (const [x, y, target] of order) {
-    if (x.hp <= 0 || y.hp <= 0) continue;
+  tickBusy = true;
+  const hit = ([x, y, target]) => {
+    if (B !== bb || x.hp <= 0 || y.hp <= 0) return;
     const r = damage(x, y);
     y.hp = Math.max(0, y.hp - r.dmg);
     fireShot(target === 'en' ? 'al' : 'en', target, r.t, r.e);
     floatDmg(target, r.dmg, r.e);
-  }
-  let next = false;
-  if (e.hp <= 0) {
-    rewardKo(e);
-    if (++B.ei >= B.en.length) return endWave(true);
-    next = true;
-    if (a.hp > 0) B.ai = bestAlly(B.en[B.ei]); // rival nuevo: sale quien mejor le encaja
-  }
-  if (a.hp <= 0) {
-    B.ai = bestAlly(B.en[B.ei]); // cae uno: entra el más adecuado contra el rival actual
-    if (B.ai < 0) return endWave(false);
-  }
-  renderBattle();
-  if (next) walkIn('en'); // el siguiente rival entra caminando
+    setHp(target, y);
+  };
+  hit(order[0]);
+  setTimeout(() => hit(order[1]), pace(TICK * 0.45));
+  setTimeout(() => resolveTurn(bb, a, e), pace(TICK * 0.45 + 450));
+}
+
+// Tras los dos golpes: ¿cayó alguien? Pausa breve y siguiente rival / siguiente aliado / fin de oleada
+function resolveTurn(bb, a, e) {
+  if (B !== bb) { tickBusy = false; return; }
+  const last = e.hp <= 0 && B.ei + 1 >= B.en.length, wiped = a.hp <= 0 && bestAlly(B.en[B.ei]) < 0;
+  const fadeEn = e.hp <= 0 ? $('#en') : null;
+  const fade = el => el && (el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: pace(350), fill: 'forwards' }).id = 'fade');
+  fade(fadeEn);
+  if (a.hp <= 0 && wiped) fade($('#al'));
+  const go = () => {
+    tickBusy = false;
+    if (B !== bb) return;
+    let next = false;
+    if (e.hp <= 0) {
+      rewardKo(e);
+      if (++B.ei >= B.en.length) return endWave(true);
+      next = true;
+      if (a.hp > 0) B.ai = bestAlly(B.en[B.ei]); // rival nuevo: sale quien mejor le encaja
+    }
+    if (a.hp <= 0) {
+      B.ai = bestAlly(B.en[B.ei]); // cae uno: entra el más adecuado contra el rival actual
+      if (B.ai < 0) return endWave(false);
+    }
+    renderBattle();
+    if (next) walkIn('en'); // el siguiente rival entra caminando
+  };
+  const wait = last || wiped ? 900 : e.hp <= 0 || a.hp <= 0 ? 450 : 0;
+  if (wait) { tickBusy = true; setTimeout(go, pace(wait)); } else go();
 }
 
 // El jugador elige quién pelea (toque en la barra superior); solo si sigue vivo

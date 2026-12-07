@@ -1,6 +1,8 @@
 // Constantes globales y utilidades comunes
 const SAVE_KEY = 'pokeforge_save_v1';
-const TEAM_MAX = 6, TICK = 550;
+const TEAM_MAX = 6, TICK = 1200; // ms por turno de combate a velocidad x1
+// Velocidad del combate (x1 por ahora; aquí se enchufará el selector x1/x3): divide todas las esperas
+const gameSpeed = () => (typeof S === 'object' && S && S.speed) || 1;
 const $ = q => document.querySelector(q);
 const $$ = q => document.querySelectorAll(q);
 const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));

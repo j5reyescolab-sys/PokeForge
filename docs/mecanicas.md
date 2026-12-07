@@ -26,7 +26,7 @@
   alta (`#cfm`), 2 pasos; cancelar en cualquiera no libera. No usa `confirm()` nativo.
 
 ## Combate (`js/battle/`)
-- Cada `TICK` (550 ms) atacan ambos; el más rápido primero.
+- Cada `TICK` (1200 ms a x1) hay un turno: pega el más rápido y, 0,45·TICK después, el otro (cada golpe actualiza su barra de vida al momento, `setHp`); tras caer un rival o un aliado hay una pausa con fundido (450 ms; 900 ms si acaba la oleada) antes del siguiente / de cambiar de oleada (`resolveTurn`, `tickBusy`). Entrada caminando `WALK_MS`=1800. **Velocidad**: todas las esperas pasan por `gameSpeed()` (`core/util.js`, lee `S.speed`, por defecto 1): el selector x1/x3 solo tiene que fijar `S.speed`. Antes: TICK 550 y todo a la vez.
 - Daño: físico o especial según Atq vs AtE; usa el tipo más eficaz; potencia 60, x1.5.
   **Factor de nivel**: el daño se multiplica por `(nivelAtq/nivelDef)^LV_POW` (`config.js`,
   `LV_POW`=3, acotado a `LV_MUL`=[0.15, 5]) en `damage()`. Simulado (ventaja de tipo ≥2x): Nv.35
