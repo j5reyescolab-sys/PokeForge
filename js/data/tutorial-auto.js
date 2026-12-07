@@ -18,7 +18,7 @@ const TUT_AUTO = [
     m: 'Ahí ves todos tus bichos, los filtras, los arrastras y los intercambias con tu equipo.',
     when: () => S.pc.length >= 2 },
   { id: 'ficha', hl: '#team', t: 'La ficha',
-    m: 'Dos clics rápidos en un aliado abren su ficha: stats, Líder, Intercambiar, 🔒 Bloquear y Liberar.',
+    m: 'Toca un aliado y abre su ficha (2 clics rápidos = que pelee): stats, Líder, Intercambiar, 🔒 Bloquear y Liberar.',
     when: () => S.team.length >= 2 },
   { id: 'bolita', hl: '#team .xs', t: '🔴 Bolita roja',
     m: 'Reparte EXP a ese bicho aunque no pelee. Solo una a la vez.',

@@ -1,6 +1,6 @@
 // Equipo: barra inferior y modal de detalle de una criatura
 
-// Barra superior: 1 clic = pelea este; 2 clics rápidos o pulsación larga = ficha (ver bindTeam)
+// Barra superior: 1 clic = ficha; 2 clics rápidos = pelea este (ver bindTeam)
 function renderTeam() {
   const sl = [];
   for (let i = 0; i < TEAM_MAX; i++) {
@@ -20,9 +20,9 @@ function renderTeam() {
 }
 
 // Delegación: la barra se repinta cada tick, así que no se atan eventos a cada casilla
-const DBL_MS = 400; // máx. entre dos clics para contar como doble
+const DBL_MS = 350; // máx. entre dos clics para contar como doble (el clic simple espera esto)
 function bindTeam() {
-  const t = $('#team'); let timer = 0, long = false, lastU = '', lastT = 0;
+  const t = $('#team'); let timer = 0, long = false, lastU = '', dblTimer = 0;
   t.onpointerdown = e => {
     const s = e.target.closest('.slot[data-u]'); if (!s) return;
     long = false;
@@ -35,10 +35,14 @@ function bindTeam() {
     const s = e.target.closest('.slot[data-u]');
     if (s && e.target.closest('.xs')) return toggleShare(+s.dataset.i);
     if (!s || long) return;
-    // un clic: pelea ese; dos clics rápidos (mismo bicho): abre su ficha
-    const now = Date.now(), dbl = s.dataset.u === lastU && now - lastT < DBL_MS;
-    lastU = s.dataset.u; lastT = now;
-    if (dbl) { lastU = ''; showMon(+s.dataset.u); } else switchTo(+s.dataset.i);
+    // dos clics rápidos (mismo bicho): pelea ese; un clic: abre su ficha (tras esperar si viene otro)
+    const u = s.dataset.u;
+    if (dblTimer && lastU === u) { // segundo clic
+      clearTimeout(dblTimer); dblTimer = 0; lastU = '';
+      return switchTo(+s.dataset.i);
+    }
+    clearTimeout(dblTimer); lastU = u;
+    dblTimer = setTimeout(() => { dblTimer = 0; lastU = ''; showMon(+u); }, DBL_MS);
   };
 }
 
