@@ -31,6 +31,7 @@ Monetización solo donación. Publicación: GitHub Pages (estático, sin build).
 | Combate, forja, IV/EV, offline (fórmulas) | `docs/mecanicas.md` |
 | Estado `S` y guardado | `docs/guardado.md` |
 | Fases y pendientes | `docs/roadmap.md` |
+| Auditoría y plan por fases (prioridades) | `docs/auditoria.md` |
 | GitHub, Pages, trabajar desde la nube | `docs/publicar.md` |
 
 ## Probar
