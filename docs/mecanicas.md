@@ -209,7 +209,8 @@
 ## Casillas por rareza
 - Toda casilla de criatura (PC, equipo, combate) se tiñe entera según la rareza de la especie
   (`.slot.r1-r4`): gris Común, azul Poco común, lila Raro, dorado Legendario (borde + fondo).
-  Un **shiny** (`.slot.sh`) gana a la rareza: marco blanco y fondo arcoíris que se anima.
+  Un **shiny** (`.slot.sh`) gana a la rareza: marco blanco, fondo colorido fijo (sin parpadeo) y
+  una estrella de brillo (+, una línea vertical y otra horizontal) en la esquina (`::after`).
   El **luchador activo** de la barra del equipo va **todo en verde** (marco fosforito, brillo y
   fondo verde; `#team .slot.act`), sea cual sea su rareza o shiny: nada de naranja/dorado.
 

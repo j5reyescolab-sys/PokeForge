@@ -205,10 +205,15 @@ h3{margin:6px 0 10px;font-size:20px}
 .slot.r2{background:#1f3a66;border-color:#4a9cff}
 .slot.r3{background:#432b6b;border-color:#c79bff}
 .slot.r4{background:#5a4208;border-color:#ffb81f;box-shadow:0 0 8px #ffb81f77}
-/* Shiny: marco arcoíris animado y fondo brillante (gana a la rareza) */
-.slot.sh{background:linear-gradient(135deg,#17485a,#5a2f6b,#5a4a12,#17485a);background-size:300% 300%;
-  border-color:#fff;box-shadow:0 0 10px #7ee8ff,inset 0 0 8px #ffd84a88;animation:shshine 3s linear infinite}
-@keyframes shshine{50%{background-position:100% 100%}}
+/* Shiny: fondo colorido fijo (sin parpadeo) y una estrella de brillo (+: una línea vertical y otra
+   horizontal) en la esquina. Gana a la rareza */
+.slot.sh{background:linear-gradient(135deg,#1d6a7f 0%,#6b3a8a 40%,#8a6a1a 75%,#1d6a7f 100%);
+  border-color:#fff;box-shadow:0 0 10px #7ee8ff,inset 0 0 8px #ffd84a88}
+.slot.sh::after{content:'';position:absolute;left:3px;top:3px;width:15px;height:15px;z-index:3;
+  pointer-events:none;filter:drop-shadow(0 0 3px #fff)drop-shadow(0 0 5px #ffe98a);
+  background:linear-gradient(#fff,#fff) center/2px 100% no-repeat,
+    linear-gradient(#fff,#fff) center/100% 2px no-repeat,
+    radial-gradient(circle,#fff 0 2px,transparent 3px)}
 #farmbar{display:none}
 body.farmmode #bottom{display:none}
 body.farmmode #farmbar{display:flex;align-items:center;gap:8px;justify-content:center;
