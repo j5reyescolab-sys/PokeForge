@@ -21,16 +21,23 @@ function dropCandy(e) {
 }
 
 // Botones de los caramelos de EXP en el detalle de una criatura
-function candyBtnsHtml() {
+// ¿No puede subir más? (tope de la zona o Nv.100): sus caramelos salen en marrón y no se gastan
+const atCap = m => m.lv >= Math.min(100, levelCap());
+
+const capToast = m =>
+  toast(m.lv >= 100 ? 'Ya está al nivel máximo' : `Tope de la zona (Nv.${levelCap()})`);
+
+function candyBtnsHtml(m) {
   return `<div class="row useRow">${CANDIES.filter(c => c.xp).map(c =>
-    `<button class="sec" id="u${c.k}" ${invN(c.k) < 1 ? 'disabled' : ''}>${c.ico} +${c.xp} EXP
+    `<button class="sec ${atCap(m) ? 'maxed' : ''}" id="u${c.k}"
+      ${invN(c.k) < 1 ? 'disabled' : ''}>${c.ico} +${c.xp} EXP
       <b>×${invN(c.k)}</b></button>`).join('')}</div>`;
 }
 
 function bindCandies(m) {
   CANDIES.filter(c => c.xp).forEach(c => {
     $('#u' + c.k).onclick = () => {
-      if (m.lv >= 100) return toast('Ya está al nivel máximo');
+      if (atCap(m)) return capToast(m);
       if (invN(c.k) < 1) return toast('No te quedan');
       FD().inv[c.k]--;
       const lv = m.lv; gainXp(m, c.xp);

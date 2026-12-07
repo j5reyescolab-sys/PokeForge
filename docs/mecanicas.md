@@ -118,7 +118,8 @@
   oleada del jefe `CANDY_BOSS` 35 %), según el nivel del rival (`min`) y pesos `w`. 🍡 S +500 EXP,
   🍭 M +3000, 🍩 L +15000, 🍪 XL +60000 (EXP fija: para el final, donde un nivel cuesta decenas de
   miles) y 🍬 ★ +1 nivel entero (rivales Nv.85+; también lo da la Granja). Se usan en el detalle
-  de la criatura (respetan el tope de zona: la EXP sobrante se guarda). Inventario en `S.farm.inv`.
+  de la criatura. Si ya está en el tope (zona o Nv.100) los botones salen en **marrón** y no se
+  gastan (`atCap`). Inventario en `S.farm.inv`.
 - Forja auto: si lo forjado supera en IV a tu mejor, sale también la comparación «⭐ ¡Mejor que tu
   mejor!» (`showBetter`; la forja espera a «Vale»). Plan futuro: acumular varios ejemplares por
   línea (hasta ~20) y elegir por IV/naturaleza.

@@ -4,9 +4,10 @@
 // Filas de botones para el detalle de m; los que no tienen objetos salen apagados
 function useButtonsHtml(m) {
   const b = (id, ico, txt, k) =>
-    `<button class="sec" id="${id}" ${invN(k) < 1 ? 'disabled' : ''}>${ico} ${txt} <b>×${invN(k)}</b></button>`;
+    `<button class="sec ${id === 'uc' && atCap(m) ? 'maxed' : ''}" id="${id}"
+      ${invN(k) < 1 ? 'disabled' : ''}>${ico} ${txt} <b>×${invN(k)}</b></button>`;
   return `<div class="row useRow">${b('uc', '🍬', 'Subir nivel', 'candy')}
-    ${b('un', '🪽', 'Cambiar naturaleza', 'mint')}</div>${candyBtnsHtml()}`;
+    ${b('un', '🪽', 'Cambiar naturaleza', 'mint')}</div>${candyBtnsHtml(m)}`;
 }
 
 // Vuelve al detalle de la criatura (ya con los cambios) y repinta el equipo

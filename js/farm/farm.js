@@ -114,7 +114,7 @@ function farmWin(k) {
 // --- Objetos ---
 function useCandy(m) {
   if (FD().inv.candy < 1) return toast('No te quedan caramelos');
-  if (m.lv >= 100) return toast('Ya está al nivel máximo');
+  if (atCap(m)) return capToast(m);
   FD().inv.candy--;
   gainXp(m, (m.lv + 1) ** 3 - m.xp); // justo para subir 1 nivel
   save(); return true;
