@@ -31,7 +31,7 @@
   **Factor de nivel**: el daño se multiplica por `(nivelAtq/nivelDef)^LV_POW` (`config.js`,
   `LV_POW`=3, acotado a `LV_MUL`=[0.15, 5]) en `damage()`. Simulado (ventaja de tipo ≥2x): Nv.35
   vs 54 gana ~2.5 % (antes 27 %), 45 vs 54 ~24 %, 50 vs 54 ~59 %. Subir `LV_POW` = el nivel pesa más.
-- Animación (`battle-ui.js` `fireShot`): el atacante lanza un proyectil según el tipo usado
+- Animación (`battle/fx.js` `fireShot(from,to,tipo,eficacia)`, tabla `ATK`): cada tipo tiene estilo propio —bola (fuego, fantasma, dragón), ráfaga de 3 (agua, planta, hielo, veneno, bicho, hada), rayo en zigzag (eléctrico), onda+orbe (psíquico), roca en arco, pinchos (tierra), tajos (siniestro, acero, volador) y golpe cuerpo a cuerpo (normal, lucha)—; al impactar: anillo, partículas del color del tipo, destello y temblor del rival (más grande si ≥2x, menor si <1x). Antes: el atacante lanza un proyectil según el tipo usado
   (fuego 🔥, planta 🍃, agua 🫧; otros: orbe del color del tipo). Sprites de ≤ 50 px.
 - Pantalla: en la arena solo se ve el que pelea (sprite 80 px) y el rival. Arriba, bajo la
   barra de oleadas, está el equipo (`#team`, 6 casillas): toque = ese pelea (`switchTo`, solo si

@@ -96,7 +96,7 @@ function tick() {
     if (x.hp <= 0 || y.hp <= 0) continue;
     const r = damage(x, y);
     y.hp = Math.max(0, y.hp - r.dmg);
-    fireShot(target === 'en' ? 'al' : 'en', target, r.t);
+    fireShot(target === 'en' ? 'al' : 'en', target, r.t, r.e);
     floatDmg(target, r.dmg, r.e);
   }
   let next = false;

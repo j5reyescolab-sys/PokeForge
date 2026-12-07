@@ -22,29 +22,6 @@ function renderBattle() {
   centerCombat();
 }
 
-// Proyectil por tipo (fuego 🔥 bola, planta 🍃 hoja, agua 🫧 burbuja; resto: orbe del color del tipo)
-const SHOT = { fuego: '🔥', planta: '🍃', agua: '🫧' };
-
-function fireShot(from, to, type) {
-  const arena = $('#arena'), a = $('#' + from + ' .spr'), b = $('#' + to + ' .spr');
-  if (!a || !b) return;
-  const r = arena.getBoundingClientRect(), ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
-  const p = document.createElement('div');
-  p.className = 'shot' + (SHOT[type] ? '' : ' orb');
-  p.textContent = SHOT[type] || '';
-  if (!SHOT[type]) p.style.background = TYPES[type];
-  const x0 = ra.left + ra.width / 2 - r.left, y0 = ra.top + ra.height / 2 - r.top;
-  const x1 = rb.left + rb.width / 2 - r.left, y1 = rb.top + rb.height / 2 - r.top;
-  p.style.left = x0 + 'px'; p.style.top = y0 + 'px';
-  arena.append(p);
-  const spin = type === 'planta' ? 360 : 0;
-  p.animate([
-    { transform: 'translate(-50%,-50%) scale(.5) rotate(0)', opacity: 1 },
-    { transform: `translate(calc(-50% + ${x1 - x0}px),calc(-50% + ${y1 - y0}px)) scale(1) rotate(${spin}deg)`, opacity: 1 }
-  ], { duration: 280, easing: 'ease-in' }).onfinish = () => p.remove();
-  a.animate([{ translate: '0 0' }, { translate: `${x1 > x0 ? 28 : -28}px 0` }, { translate: '0 0' }], 200);
-}
-
 // Entrada caminando: el equipo desde la izquierda, el rival desde la derecha
 const WALK_MS = 1300;
 
