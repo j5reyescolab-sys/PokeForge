@@ -4,7 +4,7 @@
   (almacenamiento lleno/bloqueado) sale un aviso ⚠ una vez.
 - Campos de `S`: v (versión del formato, `SAVE_VER`), expAt (última exportación, ms), gold, cry,
   forgeLv, zone, maxZone, wave, team[], pc[] (criaturas `{u, s, lv, xp, iv[6], ev[6], nat, sh, lk?, xs?}`:
-  sh shiny, lk bloqueada, xs bolita roja, evT entrenamiento EV: 0-5 o 'rol'), dex{id: 1 visto / 2 capturado}, dexS{id: 2}, forgePaid,
+  sh shiny, lk bloqueada, xs bolita roja, evT entrenamiento EV: 0-5 o 'rol', mv movimientos elegidos [ids ≤4]; sin mv = automáticos), dex{id: 1 visto / 2 capturado}, dexS{id: 2}, forgePaid,
   forgeUp{end ms}|null, mode (0-2), mz[3], done[3], hp{uid: vida}, repeat, tipTeam, tut, speed (1|3),
   uid, teamNo (1-5), teams{n: [ids]}, farm{inv{candy, mint, c1-c4, pesa, evr}, tier{jefe:n}, used{jefe:n}, day},
   auto, autoMin, last, name.

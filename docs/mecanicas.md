@@ -60,15 +60,48 @@
   naturaleza con ★/✓/✗, EXP) y 3 pestañas de alto fijo (290 px, lo que no cabe se desplaza):
   📊 Stats (Base · IV · EV · Final + barra apilada base/IV/EV/naturaleza; resumen IV total, %, ★
   perfectas, EV, base total, Poder; «⚖ Comparar» con el mejor de su línea), 🏋 Entrenar (EV, pesas,
-  automático, esponja, caramelos y naturaleza) y 🧬 Info (movimientos = ataque de cada tipo con su
-  categoría, habilidad «próximamente», familia evolutiva con niveles: verde si la tienes, dorada la
+  automático, esponja, caramelos y naturaleza) y 🧬 Info (sus 4 movimientos con categoría, potencia, precisión y efecto, y
+  «✏ Elegir movimientos»; habilidad «próximamente», familia evolutiva con niveles: verde si la tienes, dorada la
   actual, ??? si no la has visto). La pestaña se recuerda (`FICHA_TAB`).
-- Pendiente (no existe aún en el juego): movimientos propios y habilidades, crianza y PvP. Cuando
-  existan deben usar `calcStats`; `roleOf` podrá tener en cuenta los movimientos.
+- Pendiente (no existe aún en el juego): habilidades, crianza y PvP. Deben usar `calcStats`.
+  El rol se calcula con las stats base, y los movimientos se generan a partir de ellas y del rol
+  (categoría preferida, movimiento de mejora), así que ya van de acuerdo.
+
+## Movimientos (`data/moves.js`, `creatures/learn.js`, `battle/attack.js`, `ui/movepick.js`)
+- 94 movimientos originales: por cada uno de los 18 tipos, 5 (débil físico 40, débil especial 40,
+  medio físico ~70-80, medio especial ~70-85, fuerte 100-125 con menos precisión o un coste) + 4 de
+  mejora sin daño (Concentración Atq+2, Meditación AtE+2, Viento Propio Vel+2, Coraza Def+1 DfE+1).
+  Campos `{n, t, c 'f'|'e'|'s', p, a, e}`. Efectos: subir/bajar etapas propias o del rival (con %),
+  curarse parte del daño, retroceso, crítico fácil. Sin estados alterados (pendiente si se quieren).
+- **Etapas** −6…+6 (`stageMul`: +1 ×1,5, +2 ×2, −1 ×0,67…), solo duran en esa oleada (el luchador se
+  crea de nuevo en cada una). La Vel con etapas decide quién pega primero.
+- **Aprendizaje por nivel** (`learnset`, generado por reglas, igual para toda la especie): Nv.1 el
+  débil normal y el débil de su tipo (en su categoría preferida, `moveCat`: Atq vs AtE base, mixta
+  ±10 %); Nv.10 el débil de su 2.º tipo (o uno medio normal); Nv.18 el medio de su tipo; Nv.22 el de
+  mejora de su rol; Nv.24 (mixtos) el medio de la otra categoría; Nv.28 el medio de un **tipo de
+  cobertura** (`coverType`: el que más tipos golpea ×2 donde los suyos no llegan); Nv.32 el medio del
+  2.º tipo; Nv.40 el fuerte de su tipo; Nv.50 el fuerte del 2.º; Nv.58 el fuerte normal.
+- **4 equipados** (`MOVE_SLOTS`): `m.mv` = los elegidos en la ficha (🧬 Info → «✏ Elegir
+  movimientos»; los no aprendidos salen 🔒 con su nivel); sin `m.mv` = **automáticos** (`autoMoves`:
+  los 3 de más valor —potencia × precisión × STAB × su ataque— prefiriendo tipos distintos + el de
+  mejora). Los rivales usan siempre los automáticos de su nivel.
+- **IA** (`pickMove`): en cada turno el de más daño esperado contra ESE rival (× precisión); el de
+  mejora solo si tiene ≥70 % de vida, esa etapa < +2 y al rival le quedan ≥3 golpes. La elección del
+  luchador (`pick.js`) usa los tipos de sus movimientos.
+- Pantalla (`showMove`, `battle-ui.js`): nombre del movimiento sobre el atacante, «Falla», «No le
+  afecta», ✦ crítico, ▲/▼ etapas. Clases en `css/combate.css`.
+- Ritmo: con los movimientos el daño medio frente al sistema anterior es ×0,75 a Nv.5, ×0,9 a Nv.15,
+  ×1,5 a Nv.30 y ×1,8 a Nv.60+ (igual para aliados y rivales, así que el equilibrio entre ellos se
+  mantiene; los combates del final son más cortos). Pendiente re-simular el ritmo (fase 2).
+- Pruebas: `node tools/test-moves.js` (datos, aprendizaje, fórmula de daño, etapas, efectos, IA).
 
 ## Combate (`js/battle/`)
 - Cada `TICK` (1200 ms a x1) hay un turno: pega el más rápido y, 0,45·TICK después, el otro (cada golpe actualiza su barra de vida al momento, `setHp`); tras caer un rival o un aliado hay una pausa con fundido (450 ms; 900 ms si acaba la oleada) antes del siguiente / de cambiar de oleada (`resolveTurn`, `tickBusy`). Entrada caminando `WALK_MS`=1800. **Velocidad**: todas las esperas pasan por `gameSpeed()` (`core/util.js`, lee `S.speed`, por defecto 1): el selector con los dos botones «x1» «x3» (esquina de la arena; el elegido en azul, `setSpeed` en `battle-ui.js`) fija `S.speed` 1 o 3 (se guarda); afecta a turnos, pausas, entradas, efectos de ataque y desplazamiento del fondo. Un aliado que cae se desvanece y entra el relevo con un fundido (`resolveTurn`). Antes: TICK 550 y todo a la vez.
-- Daño: físico o especial según Atq vs AtE; usa el tipo más eficaz; potencia 60, x1.5.
+- Daño (`moveDamage`, `battle/attack.js`): cada golpe es un **movimiento** (ver «Movimientos»):
+  `((2·Nv/5+2)·Pot·A/D)/50+2` × STAB 1,5 (si el movimiento es de su tipo) × eficacia ×
+  azar 0,85-1 × factor de nivel × crítico 1,5 (prob. `CRIT` 1/16; 1/4 con «crítico fácil»).
+  A/D = Atq/Def (físico) o AtE/DfE (especial) **con sus etapas** (`battleStat`). Antes: potencia 60
+  fija, siempre ×1,5 y el tipo propio más eficaz.
   **Factor de nivel**: el daño se multiplica por `(nivelAtq/nivelDef)^LV_POW` (`config.js`,
   `LV_POW`=3, acotado a `LV_MUL`=[0.15, 5]) en `damage()`. Simulado (ventaja de tipo ≥2x): Nv.35
   vs 54 gana ~2.5 % (antes 27 %), 45 vs 54 ~24 %, 50 vs 54 ~59 %. Subir `LV_POW` = el nivel pesa más.

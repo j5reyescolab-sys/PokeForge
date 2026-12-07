@@ -26,6 +26,11 @@
 .fev .evb{padding:1px 6px;font-size:11px}
 .fev select,#evt{font-size:12px}
 .mv{margin:2px 0;font-size:12px}
+.mv .type{padding:0 3px}.mvfx{margin:0 0 0 24px}
+.mvlist{max-height:min(330px,50dvh);overflow-y:auto;text-align:left;overscroll-behavior:contain}
+.mvp{border:2px solid #334;border-radius:6px;padding:2px 5px;margin:3px 0;cursor:pointer;background:#1d2433}
+.mvp.on{border-color:#ffd84a;background:#3a3420}
+.mvp.lock{opacity:.5;cursor:default}
 
 /* Familia evolutiva */
 .famrow{display:flex;align-items:center;gap:4px;justify-content:center}

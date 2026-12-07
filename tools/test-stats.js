@@ -1,24 +1,8 @@
 // Pruebas unitarias del sistema de estadísticas. Ejecutar: node tools/test-stats.js
 // Carga los archivos REALES del juego (sin navegador) y comprueba fórmulas, límites y roles.
-const vm = require('vm'), fs = require('fs'), path = require('path');
-const root = path.join(__dirname, '..');
-const ctx = { console, Math };
-vm.createContext(ctx);
-const load = f => vm.runInContext(fs.readFileSync(path.join(root, 'js', f + '.js'), 'utf8')
-  .replace(/^(const|let) /gm, 'var '), ctx, { filename: f });
-['data/config', 'data/species', 'creatures/sprites', 'creatures/statcalc', 'creatures/roles',
-  'creatures/creature'].forEach(load);
-ctx.S = { team: [], pc: [], uid: 1 };
-vm.runInContext('var sum = a => a.reduce((x, y) => x + y, 0); var rnd = (a, b) => a + '
-  + 'Math.floor(Math.random() * (b - a + 1));', ctx);
-const G = ctx;
-
-let ok = 0, bad = 0;
-function eq(name, got, want) {
-  const same = JSON.stringify(got) === JSON.stringify(want);
-  same ? ok++ : bad++;
-  if (!same) console.log(`✗ ${name}: ${JSON.stringify(got)} ≠ ${JSON.stringify(want)}`);
-}
+const fs = require('fs'), path = require('path');
+const { loadGame, eq, done, res, root } = require('./load');
+const G = loadGame();
 const mon = o => Object.assign({ s: 1, lv: 50, iv: [0, 0, 0, 0, 0, 0], ev: [0, 0, 0, 0, 0, 0],
   nat: 0, sh: false }, o);
 
@@ -44,12 +28,12 @@ for (let k = 0; k < 2000; k++) {
     iv: [0, 1, 2, 3, 4, 5].map(i => (k * 7 + i * 5) % 32),
     ev: [0, 1, 2, 3, 4, 5].map(i => (k * 13 + i * 41) % 85) });
   const P = G.statParts(m), st = G.stats(m), copy = JSON.stringify(m);
-  if (JSON.stringify(st) !== JSON.stringify(G.calcStats(m))) { bad++; console.log('✗ stats≠calcStats'); break; }
-  if (P.some((p, i) => p.base + p.iv + p.ev + p.nat + p.sh !== st[i])) { bad++; console.log('✗ partes', k); break; }
   G.calcStats(m, { nat: (k + 3) % 25, ev: [252, 252, 6, 0, 0, 0] });
-  if (JSON.stringify(m) !== copy) { bad++; console.log('✗ previsualizar muta'); break; }
+  const fail = JSON.stringify(st) !== JSON.stringify(G.calcStats(m)) ? 'stats≠calcStats'
+    : P.some((p, i) => p.base + p.iv + p.ev + p.nat + p.sh !== st[i]) ? 'las partes no suman'
+    : JSON.stringify(m) !== copy ? 'previsualizar muta' : '';
+  if (fail || k === 1999) { eq('2000 criaturas al azar: ' + (fail || 'ok'), fail, ''); break; }
 }
-ok++;
 
 // 4. EV: 252 por stat, 510 en total, nunca negativos
 const e = mon({});
@@ -89,5 +73,4 @@ const dup = files.filter(f => !f.endsWith('statcalc.js')
   && /2\s*\*\s*\w+\s*\+\s*[\w.]*iv/.test(fs.readFileSync(f, 'utf8'))); // «2·base + IV»
 eq('fórmula de stats solo en statcalc.js', dup.map(f => path.basename(f)), []);
 
-console.log(`${bad ? '✗' : '✓'} ${ok} correctas, ${bad} fallos`);
-process.exit(bad ? 1 : 0);
+done('Estadísticas');

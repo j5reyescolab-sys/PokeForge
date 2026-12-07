@@ -1,22 +1,10 @@
 // Combate automático por oleadas (10 por zona, la 10ª es jefe)
 let B = null;
 
-const has = (table, a, d) => (table[a] || '').split(' ').includes(d);
-
-// Multiplicador de un tipo atacante contra los tipos defensores
-function eff(atk, defTypes) {
-  let x = 1;
-  for (const d of defTypes) {
-    if (has(IMMUNE, atk, d)) return 0;
-    if (has(STRONG, atk, d)) x *= 2;
-    if (has(WEAK, atk, d)) x *= 0.5;
-  }
-  return x;
-}
-
+// Efectividad, daño y movimientos: battle/attack.js. stg = etapas de stats (solo en esta oleada)
 function fighter(m) {
   const st = stats(m);
-  return { m, st, hp: st[0] };
+  return { m, st, hp: st[0], stg: [0, 0, 0, 0, 0, 0] };
 }
 
 function waveFoes() {
@@ -69,23 +57,6 @@ function startWave(fresh) {
   enterZone(); walkIn('en'); banner();
 }
 
-function damage(a, d) {
-  const defT = SPECIES[d.m.s].t;
-  let best = SPECIES[a.m.s].t[0], be = 0;
-  for (const t of SPECIES[a.m.s].t) {
-    const e = eff(t, defT);
-    if (e > be) { be = e; best = t; }
-  }
-  const phys = a.st[1] >= a.st[3];
-  const A = phys ? a.st[1] : a.st[3], D = phys ? d.st[2] : d.st[4];
-  const base = ((2 * a.m.lv / 5 + 2) * 60 * A / D) / 50 + 2;
-  const roll = 0.85 + Math.random() * 0.15;
-  // Diferencia de nivel: un bicho mucho más bajo hace poco daño aunque tenga ventaja de tipo
-  const lvMul = Math.min(LV_MUL[1], Math.max(LV_MUL[0], (a.m.lv / d.m.lv) ** LV_POW));
-  const dmg = Math.max(1, Math.floor(base * 1.5 * be * roll * lvMul));
-  return { dmg, e: be, t: best };
-}
-
 // Ritmo del combate (ver gameSpeed en util.js): cada turno pega uno, luego el otro; tras caer un
 // rival hay una pausa antes de que entre el siguiente, y otra al cambiar de oleada
 let tickBusy = false;
@@ -95,16 +66,13 @@ function tick() {
   if (!B || !S.team.length || Date.now() < B.t0 || tickBusy) return; // aún caminando o resolviendo
   if (FARMRUN) return farmTick(); // granja: todo el equipo pelea a la vez
   const bb = B, a = B.al[B.ai], e = B.en[B.ei];
-  const aFirst = a.st[5] >= e.st[5];
+  const aFirst = battleStat(a, 5) >= battleStat(e, 5); // con las etapas de Vel
   const order = aFirst ? [[a, e, 'en'], [e, a, 'al']] : [[e, a, 'al'], [a, e, 'en']];
   tickBusy = true;
   const hit = ([x, y, target]) => {
     if (B !== bb || x.hp <= 0 || y.hp <= 0) return;
-    const r = damage(x, y);
-    y.hp = Math.max(0, y.hp - r.dmg);
-    fireShot(target === 'en' ? 'al' : 'en', target, r.t, r.e);
-    floatDmg(target, r.dmg, r.e);
-    setHp(target, y);
+    const from = target === 'en' ? 'al' : 'en';
+    showMove(from, target, x, y, useMove(x, y)); // battle-ui.js
   };
   hit(order[0]);
   setTimeout(() => hit(order[1]), pace(TICK * 0.45));

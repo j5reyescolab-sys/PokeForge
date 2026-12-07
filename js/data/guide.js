@@ -16,6 +16,10 @@ const GUIDE = [
     'Cada bicho tiene un rol (atacante, tanque, velocista…): elige naturaleza con ★ para su rol.',
     'EV (máx. 252 por stat, 510 en total): los da combatir. En 🏋 Entrenar eliges a qué stat van,',
     'usas pesas 🏋 (+10 donde quieras) o una esponja 🧽 para empezar de cero.'] },
+  { t: '💥 Movimientos', l: [
+    'Cada bicho aprende movimientos al subir de nivel y lleva 4. En cada turno usa el que más daña.',
+    'Ficha → 🧬 Info → «Elegir movimientos» para escoger los 4 (o déjalos en automático).',
+    'Los de su tipo pegan ×1,5. Algunos suben tus stats o bajan los del rival durante la oleada.'] },
   { t: '♻ Líneas llenas', l: [
     'Máx. por línea evolutiva = sus etapas: 1, 2 o 3 (equipo + PC).',
     'Con hueco, lo forjado entra solo al PC.',

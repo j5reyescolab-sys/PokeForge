@@ -1,0 +1,8 @@
+/* Textos de los movimientos en combate (showMove en battle/battle-ui.js) */
+.mvn{position:absolute;transform:translateX(-50%);white-space:nowrap;pointer-events:none;
+  font-size:12px;font-weight:700;color:#fff;background:#000a;border:1px solid #fff4;
+  border-radius:6px;padding:1px 6px;z-index:5;animation:mvn .9s forwards}
+@keyframes mvn{0%{opacity:0;margin-top:4px}15%{opacity:1;margin-top:0}80%{opacity:1}100%{opacity:0}}
+.stg{position:absolute;transform:translateX(-50%);pointer-events:none;font-size:13px;
+  font-weight:800;text-shadow:1px 1px 0 #000;animation:up .8s forwards;z-index:5}
+.stg.up{color:#7dff7a}.stg.dn{color:#ff7a7a}

@@ -46,8 +46,7 @@ function farmTick() {
     fromList.forEach((a, i) => {
       const foes = aliveOf(toList);
       if (a.hp <= 0 || !foes.length) return;
-      const d = pickOf(foes), r = damage(a, d);
-      d.hp = Math.max(0, d.hp - r.dmg);
+      const d = pickOf(foes), r = useMove(a, d); // movimiento, daño y efectos (attack.js)
       hordeFx(from, i, to, toList.indexOf(d), r.dmg, r.e);
     });
   };

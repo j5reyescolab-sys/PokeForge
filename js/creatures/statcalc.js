@@ -38,6 +38,12 @@ function statParts(m) {
     nat: s3[i] - s2[i], sh: f - s3[i], total: f }));
 }
 
+// Etapas de combate (−6…+6) que dan los movimientos: ×(2+e)/2 si sube, ×2/(2−e) si baja.
+// Solo duran mientras ese bicho sigue en la oleada (no se guardan)
+const STAGE_MAX = 6;
+const stageMul = e => (e >= 0 ? (2 + e) / 2 : 2 / (2 - e));
+const battleStat = (f, i) => Math.max(1, Math.floor(f.st[i] * stageMul(f.stg ? f.stg[i] : 0)));
+
 // IV: total (0-186), % de perfección y cuántos están perfectos (31)
 const ivTotal = m => m.iv.reduce((a, b) => a + b, 0);
 const ivPerfect = m => m.iv.filter(x => x === IV_MAX).length;

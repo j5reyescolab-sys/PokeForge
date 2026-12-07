@@ -41,12 +41,14 @@ Detalle y criterios de aceptación de las fases en `auditoria.md`. ❓ = necesit
 - [ ] Valorar «Reintentar jefe» al perder contra él (ahora vuelve a la oleada 1).
 
 **Estadísticas competitivas (lo que falta)**
-- [ ] ❓ Movimientos propios por especie (nombre original, tipo, categoría, potencia) y que el
-  combate los use; `roleOf` debe tenerlos en cuenta.
-- [ ] ❓ Habilidades (una por especie, efecto en combate) y mostrarlas en la ficha.
+- [ ] ❓ Habilidades (una por especie, efecto en combate) y mostrarlas en la ficha (el usuario
+  las dejó para después de los movimientos).
+- [ ] ❓ Estados alterados en los movimientos (quemado, veneno, parálisis, sueño…).
+- [ ] Re-simular el ritmo con los movimientos (late game ~×1,8 de daño: combates más cortos,
+  más EXP por hora). Ajustar `XP_RATE` o potencias si hace falta. Mejor tras la fase 2.
 - [ ] Comparar entre ejemplares eligiendo con cuál (ahora solo con el mejor de su línea).
-- [ ] Crianza (herencia de IV/naturaleza) usando `calcStats`. Depende de los movimientos.
-- [ ] PvP. Depende de la fase 6 (servidor que valide) y de los movimientos.
+- [ ] Crianza (herencia de IV/naturaleza/movimientos) usando `calcStats`.
+- [ ] PvP. Depende de la fase 6 (servidor que valide).
 
 **Fase 6 · Nube y social** (❓ el usuario debe crear la cuenta: Supabase/Firebase)
 - [ ] Guardado en la nube con cuenta.

@@ -116,9 +116,21 @@ if (window.ResizeObserver) {
 if (document.fonts) document.fonts.ready.then(centerCombat);
 addEventListener('load', centerCombat);
 
-// Número de daño flotante (sup = eficaz, low = poco eficaz)
-function floatDmg(side, n, e) {
-  floatAt(side, n + (e > 1 ? '!' : ''), 'dmg' + (e > 1 ? ' sup' : e < 1 ? ' low' : ''), 0.3);
+// Número de daño flotante (sup = eficaz, low = poco eficaz; ✦ = crítico)
+function floatDmg(side, n, e, crit) {
+  const txt = e === 0 ? 'No le afecta' : n + (e > 1 ? '!' : '') + (crit ? ' ✦' : '');
+  floatAt(side, txt, 'dmg' + (e > 1 ? ' sup' : e < 1 ? ' low' : ''), 0.3);
+}
+
+// Lo que pasa al usar un movimiento (r de useMove, attack.js): su nombre sobre el atacante,
+// el disparo, el daño o «Falla», las etapas que suben/bajan y las barras de vida
+function showMove(from, to, x, y, r) {
+  floatAt(from, r.mv.n, 'mvn', -0.05);
+  if (r.miss) floatAt(to, 'Falla', 'dmg low', 0.3);
+  else if (r.mv.c !== 's') { fireShot(from, to, r.t, r.e); floatDmg(to, r.dmg, r.e, r.crit); }
+  r.fx.forEach(f => floatAt(f.who === 'a' ? from : to,
+    `${f.n > 0 ? '▲' : '▼'}${STAT_NAMES[f.i]}`, `stg ${f.n > 0 ? 'up' : 'dn'}`, 0.6));
+  setHp(to, y); setHp(from, x);
 }
 
 // EXP ganada por el luchador al derrotar a un rival (azul, sube sobre el aliado)

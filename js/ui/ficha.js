@@ -48,12 +48,7 @@ function statTabHtml(m) {
 
 // Movimientos (los ataques que usa en combate), habilidad y familia evolutiva
 function infoHtml(m) {
-  const st = stats(m), phys = st[1] >= st[3];
-  const cat = phys ? 'físico (Atq)' : 'especial (AtE)';
-  const mv = SPECIES[m.s].t.map(t => `<div class="mv"><span class="type"
-    style="background:${TYPES[t]}">${TYPE_ICON[t]} ${t}</span> ${cat} · potencia 60</div>`).join('');
-  return `<h4>Movimientos</h4>${mv}
-    <div class="small">En combate usa el de su tipo más eficaz contra el rival.</div>
+  return `${movesHtml(m)}
     <h4>Habilidad</h4><div class="small">Sin habilidad (próximamente).</div>
     <h4>Familia</h4>${familyHtml(m)}`;
 }
@@ -76,6 +71,7 @@ function bindFicha(m, list) {
     b.onclick = () => { FICHA_TAB = b.dataset.t; showMon(m.u, list, true); };
   });
   if ($('#fcmp')) $('#fcmp').onclick = () => compareMon(m);
+  if ($('#mvpk')) $('#mvpk').onclick = () => showMovePicker(m);
   if (FICHA_TAB === 'tr') bindTrain(m);
 }
 
