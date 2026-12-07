@@ -415,3 +415,4 @@ textarea{
   border-radius:8px;padding:6px 10px;margin:4px 0}
 .bagRow .bi{font-size:24px}.bagRow>div{flex:1}.bagRow .bn{font-weight:700;color:var(--acc)}
 .bagRow.zero{opacity:.55}
+.dmg.xpf{color:#4db3ff;font-size:16px;z-index:3}

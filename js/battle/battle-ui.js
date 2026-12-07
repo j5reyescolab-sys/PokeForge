@@ -117,9 +117,22 @@ addEventListener('resize', centerCombat);
 
 // Número de daño flotante (sup = eficaz, low = poco eficaz)
 function floatDmg(side, n, e) {
+  floatAt(side, n + (e > 1 ? '!' : ''), 'dmg' + (e > 1 ? ' sup' : e < 1 ? ' low' : ''), 0.3);
+}
+
+// EXP ganada por el luchador al derrotar a un rival (azul, sube sobre el aliado)
+function floatXp(xp) {
+  floatAt('al', `+${Math.max(1, Math.round(xp))} EXP`, 'dmg xpf', 0.55);
+}
+
+// El texto flota sobre `#al`/`#en` pero cuelga del campo: renderBattle repinta esos bloques
+// cada tick y se llevaría el número por delante
+function floatAt(side, txt, cls, topFrac) {
+  const host = $('#' + side), field = host.parentElement;
   const d = document.createElement('div');
-  d.className = 'dmg' + (e > 1 ? ' sup' : e < 1 ? ' low' : '');
-  d.textContent = n + (e > 1 ? '!' : '');
-  $('#' + side).append(d);
-  setTimeout(() => d.remove(), 700);
+  d.className = cls; d.textContent = txt;
+  d.style.left = host.offsetLeft + host.offsetWidth / 2 + 'px';
+  d.style.top = host.offsetTop + host.offsetHeight * topFrac + 'px';
+  field.append(d);
+  setTimeout(() => d.remove(), 900);
 }

@@ -128,6 +128,7 @@ function rewardKo(e) {
     const same = lineRoot(f.m.s) === root;
     const k = i === B.ai || f.m.xs ? 1 : Math.max(BENCH_XP, same ? SAME_XP : 0);
     gainXp(f.m, xp * k);
+    if (i === B.ai) floatXp(xp * k);
     if (f.hp > 0) gainEv(f.m, sp.ev);
   });
   // los guardados en el PC de la misma familia también suben

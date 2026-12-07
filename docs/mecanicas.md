@@ -197,6 +197,12 @@
 ## Offline (`js/core/main.js`)
 - Máx. 8 h. Oro = min·(2 + zonaMax·3), 💎 = min/5. Mínimo 2 min fuera.
 
+## Números flotantes del combate
+- El golpe sale en **blanco** sobre quien lo recibe (amarillo y grande si es superefectivo, gris si
+  es poco eficaz) y la EXP del luchador al caer un rival, en **azul** («+N EXP», `floatXp`). Cuelgan
+  del campo (`floatAt` en `battle/battle-ui.js`), no de `#al`/`#en`, porque `renderBattle` repinta
+  esos bloques cada tick (antes los números desaparecían al instante).
+
 ## Barra inferior y Mochila
 - Orden: ⚔ Combate · 🗺 Aventura · 🌾 Granja · 💻 PC · 🎒 Mochila · 📖 Dex · ⚙ Ajustes.
 - Mochila (`screens/bag.js`): lista caramelos raros (S/M/L/XL y ★ +1 nivel), mentas y, como
