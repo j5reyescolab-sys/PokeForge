@@ -1,14 +1,13 @@
 // Pantalla Aventura: lista de zonas. Cada zona desbloqueada muestra sus botones ▶ Entrar y
 // 🔁 Repetir (visibles, sin pulsar antes); pulsar un bicho de la zona abre su ficha sin entrar
-// Tipos del equipo del jefe y tipos que más les pegan (x2+; "x2" = a cuántos del equipo)
+// Tipo principal del jefe (el más repetido en su equipo; empate = el primero) y sus debilidades
 function bossInfo(z) {
-  const team = z.boss.team.map(([id]) => SPECIES[id].t);
-  const types = [...new Set(team.flat())];
-  const weak = Object.keys(TYPES).map(a => [a, team.filter(t => eff(a, t) >= 2).length])
-    .filter(w => w[1]).sort((a, b) => b[1] - a[1]).slice(0, 6);
+  const all = z.boss.team.flatMap(([id]) => SPECIES[id].t);
+  const cnt = t => all.filter(x => x === t).length;
+  const main = all.reduce((m, t) => (cnt(t) > cnt(m) ? t : m), all[0]);
+  const weak = Object.keys(TYPES).filter(a => eff(a, [main]) >= 2);
   const ic = t => `<span title="${t}">${TYPE_ICON[t]}</span>`;
-  const wk = weak.map(([a, n]) => ic(a) + (team.length > 1 ? `<sup>${n}</sup>` : '')).join(' ');
-  return `<div class="small">Jefe: ${types.map(ic).join('')} · Débil a: ${wk}</div>`;
+  return `<div class="small">Jefe: ${ic(main)} · Débil a: ${weak.map(ic).join(' ')}</div>`;
 }
 
 function zoneHtml(z, i) {
