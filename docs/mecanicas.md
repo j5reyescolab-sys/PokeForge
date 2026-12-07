@@ -258,7 +258,7 @@
   `mapsprites.js`) y lo guarda como data URL. `mapdata.js`: continente 150×330 con las zonas en `MAP_NODES` (camino suave Catmull-Rom, lagos `MAP_LAKES`, barcos); el camino sube en zigzag de Ruta 1
   (abajo izq.) a Cueva Origen (arriba dcha.): `mapPt(t)`, `mapNode(i)`. Para mover una zona: edita su punto en `MAP_NODES`. Para cambiar el paisaje de una zona:
   `MAP_BIOME`/`MAP_PAL`. `mapui.js`: un punto por zona (🔒 bloqueada, ✔ superada, 📍 actual, número
-  = abierta); tocarlo muestra la tarjeta fija de abajo (datos, jefe, ▶ Entrar / 🔁 Repetir). El mapa
+  = abierta); tocarlo muestra la tarjeta fija de abajo (datos, jefe, los bichos de la zona —los que aún no has capturado en gris—, ▶ Entrar / 🔁 Repetir). El mapa
   se centra en tu zona al abrir. «📋 Lista» sigue disponible (`MAPVIEW`).
 
 ## Tutorial gradual + guía (Ajustes → 🎓 Tutorial)

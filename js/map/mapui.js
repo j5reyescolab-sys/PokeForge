@@ -23,7 +23,8 @@ function mapCardHtml() {
     : `<div class="row zbtn"><button data-z="${i}" data-r="0">▶ Entrar</button>
        <button class="rep" data-z="${i}" data-r="1">🔁 Repetir</button></div>`;
   return `<div class="mapcard"><b>${lock ? '🔒 ' : ''}${z.n}</b>
-    <span class="small">Nv. ${z.lv[0]}-${z.lv[1]} · ${z.boss.n}</span>${bossInfo(z)}${btns}</div>`;
+    <span class="small">Nv. ${z.lv[0]}-${z.lv[1]} · ${z.boss.n}</span>${bossInfo(z)}
+    <div class="mapmons">${zoneMons(z)}</div>${btns}</div>`;
 }
 
 function mapViewHtml() {
@@ -37,7 +38,7 @@ function mapViewBind() {
     MAPSEL = +b.dataset.z;
     $('#panel .mapcard').outerHTML = mapCardHtml();
     $$('#panel .mnode').forEach(x => x.classList.toggle('sel', +x.dataset.z === MAPSEL));
-    bindZoneButtons();
+    bindZoneButtons(); bindMinis();
   });
   // al abrir, la zona actual queda a la vista
   const cur = $(`#panel .mnode[data-z="${S.zone}"]`);

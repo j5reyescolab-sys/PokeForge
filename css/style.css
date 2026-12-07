@@ -335,6 +335,8 @@ td.nu,td.nd{white-space:nowrap}
   border-radius:10px;padding:8px;margin-top:6px;display:flex;flex-direction:column;gap:2px}
 .mini{width:32px;image-rendering:pixelated;display:inline-block}
 .mini:not(.q){cursor:pointer}
+.mini.no{filter:grayscale(1) brightness(.55);opacity:.85} /* aún no capturado: en gris */
+.mapmons{display:flex;flex-wrap:wrap;gap:2px;max-height:84px;overflow:auto}
 .zbtn{margin-top:6px;gap:6px}
 .zbtn button{flex:1;padding:6px 8px;font-size:14px}
 .zbtn .rep{background:#2e9e5a}

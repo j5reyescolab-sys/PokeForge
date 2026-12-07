@@ -10,12 +10,17 @@ function bossInfo(z) {
   return `<div class="small">Jefe: ${ic(main)} · Débil a: ${weak.map(ic).join(' ')}</div>`;
 }
 
+// Bichos que salen en la zona: los que ya tienes en color, los que no, en gris
+function zoneMons(z) {
+  const all = [...new Set([...z.pool, ...(z.rare || [])])];
+  return all.map(s => `<img class="mini ${S.dex[s] === 2 ? '' : 'no'}" data-s="${s}"
+    title="${SPECIES[s].n}" src="${sprite(s)}">`).join('');
+}
+
 function zoneHtml(z, i) {
   const lock = i > modeMax();
   const cls = (lock ? 'lock ' : '') + (i === S.zone ? 'cur' : '');
-  const mons = z.pool.map(s => S.dex[s]
-    ? `<img class="mini" data-s="${s}" src="${sprite(s)}">`
-    : '<span class="mini q">?</span>').join('');
+  const mons = zoneMons(z);
   const here = i === S.zone, on = v => (here && S.repeat === v ? ' on' : ''); // modo activo
   const btns = lock ? '' : `<div class="row zbtn">
     <button class="${on(false)}" data-z="${i}" data-r="0">▶ Entrar</button>
@@ -45,6 +50,9 @@ function modeTabs() {
         todos los legendarios (faltan ${legendsLeft()}).` : ''}</p>`;
 }
 
+const bindMinis = () =>
+  $$('#panel .mini[data-s]').forEach(m => m.onclick = () => showSpecies(+m.dataset.s));
+
 // Botones ▶ Entrar / 🔁 Repetir (de la lista y de la tarjeta del mapa)
 function bindZoneButtons() {
   $$('#panel .zbtn button').forEach(b => b.onclick = () => {
@@ -73,6 +81,6 @@ SCREENS.map = {
     });
     bindZoneButtons();
     if (MAPVIEW === 'map') mapViewBind();
-    $$('#panel .mini[data-s]').forEach(m => m.onclick = () => showSpecies(+m.dataset.s));
+    bindMinis();
   },
 };
