@@ -95,6 +95,15 @@ header{display:flex;gap:6px;padding:8px;padding-top:max(8px,env(safe-area-inset-
 #team .slot.add.can,.teamBox .slot.add.can{border-color:var(--acc);color:var(--acc);animation:addpulse 1.6s infinite}
 #panel .slot[data-u]{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 #panel .slot[data-u] img{-webkit-user-drag:none;user-drag:none;pointer-events:none}
+/* Tutorial: recuadro que resalta + tarjeta con el mensaje */
+#tutHl{position:absolute;z-index:30;pointer-events:none;border:3px solid #ffd93b;border-radius:8px;
+  box-shadow:0 0 14px #ffd93b;animation:addpulse 1.2s infinite}
+#tut{position:absolute;left:8px;right:8px;z-index:31;background:#12131dee;border:2px solid #ffd93b;
+  border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;gap:3px}
+#tut p{margin:0;font-size:14px}
+#tut small{color:var(--mut)}
+#tut .row{margin-top:4px}
+#tutHl[hidden],#tut[hidden]{display:none}
 .slot.dragging{opacity:.3}
 #panel .slot.swapOver{border-color:#ffd93b;box-shadow:0 0 0 2px #ffd93b,0 0 10px #ffd93b}
 .teamBox.dropOk,.dexBox.dropOk{outline:2px dashed var(--grn);outline-offset:2px}

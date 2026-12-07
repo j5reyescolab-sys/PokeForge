@@ -251,6 +251,12 @@
   **Ya no existen** los botones Equipar / Al PC / Liberar: para equipar, desde el PC.
   En Auto, una nueva que supera a tu mejor se guarda siempre (si hay hueco), sin ventana.
 
+## Tutorial (Ajustes → 🎓 Tutorial)
+- `js/data/tutorial.js` (`TUTORIAL`: `{go, t, m, hl}` por paso) + `js/screens/tutorial.js`
+  (`tutStart`). Va a cada pantalla (`go`), resalta el elemento (`hl`, recuadro amarillo `#tutHl`
+  que sigue al elemento) y muestra una tarjeta `#tut` con mensaje corto, ◀ / Siguiente / ✕. La
+  tarjeta va arriba si lo resaltado está en la mitad baja. Para añadir un paso: una línea en `TUTORIAL`.
+
 ## Filtros de PC y Dex
 - Tipo, rareza y buscador por nombre o n.º (sin tildes) en PC y Dex: `filterBox`/`bindFilterBox`/`filterOk`
   en `ui/common.js`. El PC además ordena. En el Dex, con filtro activo solo salen las especies ya vistas.
