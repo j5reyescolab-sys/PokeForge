@@ -197,6 +197,12 @@
 ## Offline (`js/core/main.js`)
 - Máx. 8 h. Oro = min·(2 + zonaMax·3), 💎 = min/5. Mínimo 2 min fuera.
 
+## Barra inferior y Mochila
+- Orden: ⚔ Combate · 🗺 Aventura · 🌾 Granja · 💻 PC · 🎒 Mochila · 📖 Dex · ⚙ Ajustes.
+- Mochila (`screens/bag.js`): lista caramelos raros (S/M/L/XL y ★ +1 nivel), mentas y, como
+  «Próximamente», piedras de evolución, vallas y otros objetos. Solo consulta; se usan desde el
+  detalle de la criatura. Para añadir un objeto nuevo: inventario en `S.farm.inv`, fila aquí.
+
 ## Forja: interfaz
 - Botón Forja Nv.N abre un panel con lo que da el siguiente nivel (IV mínimo y % shiny, `forgeStats`).
 - El resultado de forjar y los paneles de forja usan `modal(html, true)`: el combate va arriba (bajo el equipo) y el panel se apoya sobre la barra de forja.

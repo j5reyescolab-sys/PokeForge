@@ -166,7 +166,7 @@ nav{
   padding-bottom:env(safe-area-inset-bottom);
 }
 nav button{flex:1;background:none;border:0;border-radius:0;font-size:20px;padding:6px 0}
-nav button span{display:block;font-size:11px;color:var(--mut)}
+nav button span{display:block;font-size:10px;color:var(--mut)}
 nav button.on span{color:var(--acc)}
 nav button:active{margin:0}
 #panel{
@@ -410,3 +410,8 @@ textarea{
   -webkit-background-clip:text;background-clip:text;color:transparent;animation:shinyTxt 2s linear infinite}
 @keyframes shinyGlow{to{box-shadow:0 0 44px #ffe98a, inset 0 0 44px #ffd84a77}}
 @keyframes shinyTxt{to{background-position:300% 0}}
+/* Mochila */
+.bagRow{display:flex;align-items:center;gap:10px;background:var(--card,#1c2333);border:1px solid #0006;
+  border-radius:8px;padding:6px 10px;margin:4px 0}
+.bagRow .bi{font-size:24px}.bagRow>div{flex:1}.bagRow .bn{font-weight:700;color:var(--acc)}
+.bagRow.zero{opacity:.55}
