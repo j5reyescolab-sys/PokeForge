@@ -50,6 +50,7 @@ SCREENS.pc = {
   },
   bind() {
     bindSlots('#panel');
+    bindPcDrag();
     $$('#panel .teamBox .slot.add').forEach(e => e.onclick = showAddToTeam);
     bindTeamTabs('pc');
     const redraw = () => { $('#pcGrid').innerHTML = pcGrid(); bindSlots('#pcGrid'); };

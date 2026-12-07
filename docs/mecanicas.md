@@ -77,7 +77,9 @@
   primera vez que un bicho va al PC con huecos libres sale un aviso 💡 (`teamTip`, `S.tipTeam`).
   Desde el PC se sigue pudiendo con la ficha → «Toca un hueco del equipo». En la pestaña PC,
   el cuadro «Equipo» también muestra los huecos «+» libres (laten si hay bichos): tocarlos abre
-  el mismo selector (`showAddToTeam`).
+  el mismo selector (`showAddToTeam`). Además se arrastran bichos (ratón; dedo con pulsación
+  de 250 ms) entre «Equipo» y «Pokédex · guardadas» (`screens/pc-drag.js`); el botón de la
+  ficha es «Mover al PC».
 - **Aventura – info del jefe**: cada zona muestra solo el tipo principal del jefe (el más repetido en su equipo) y las debilidades de ese tipo (`bossInfo` en `map.js`).
 - **Aventura** (`screens/map.js`): cada zona desbloqueada muestra a la vista sus dos botones
   (las bloqueadas 🔒 no): **▶ Entrar** (azul; modo normal: al vencer al jefe de la zona más

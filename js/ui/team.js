@@ -56,7 +56,7 @@ function showMon(u, list = null, keep = false) {
   if (!m) return;
   const inTeam = S.team.includes(m);
   const btns = inTeam
-    ? `<button id="mlead">Líder</button><button id="mmove">Al PC</button>`
+    ? `<button id="mlead">Líder</button><button id="mmove">Mover al PC</button>`
     : '';
   const evo = canEvolve(m) ? `<button id="mevo">Evolucionar → ${SPECIES[m.s + 1].n}</button>` : '';
   modal(`${monCard(m)}${useButtonsHtml(m)}${inTeam ? '' : pickerHtml()}<div class="row">${evo}${btns}

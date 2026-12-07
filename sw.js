@@ -11,7 +11,7 @@ const JS = [
   'forge/forge', 'forge/auto', 'forge/compare', 'forge/forge-ui',
   'farm/farm', 'farm/farm-use', 'farm/candies', 'farm/farm-battle',
   'ui/common', 'ui/confirm', 'ui/species', 'ui/team', 'ui/addteam', 'ui/swap', 'ui/name', 'ui/online',
-  'screens/screens', 'screens/farm', 'screens/bag', 'screens/clan', 'screens/map', 'screens/pc',
+  'screens/screens', 'screens/farm', 'screens/bag', 'screens/clan', 'screens/map', 'screens/pc-drag', 'screens/pc',
   'screens/dex', 'screens/options',
 ].map(f => `js/${f}.js`);
 const F = ['./', 'index.html', 'css/style.css', 'manifest.json', 'icon.svg', 'icon-192.png', 'icon-512.png', ...JS];
