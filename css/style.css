@@ -85,6 +85,9 @@ header{display:flex;gap:6px;padding:8px;padding-top:max(8px,env(safe-area-inset-
 .xp{height:5px;background:#0008;border:1px solid #000;border-radius:3px;overflow:hidden;margin-top:2px}
 .xp i{display:block;height:100%;background:#3aa0ff;transition:width .3s}
 .xpt{margin:1px 0 3px}
+#team .slot.add{cursor:pointer;font-size:20px}
+#team .slot.add.can{border-color:var(--acc);color:var(--acc);animation:addpulse 1.6s infinite}
+@keyframes addpulse{50%{box-shadow:0 0 8px var(--acc);transform:scale(1.06)}}
 .wh{margin:8px 0 3px;font-size:13px}
 .wr{display:flex;justify-content:space-between;gap:8px;font-size:12px;padding:3px 0;
   border-bottom:1px solid #fff2}

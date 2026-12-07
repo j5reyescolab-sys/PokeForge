@@ -5,7 +5,10 @@ function renderTeam() {
   const sl = [];
   for (let i = 0; i < TEAM_MAX; i++) {
     const m = S.team[i], f = B && B.al[i];
-    if (!m) { sl.push(`<div class="slot empty">+</div>`); continue; }
+    if (!m) { // hueco libre: se puede pulsar para añadir un bicho del PC (late si hay alguno)
+      sl.push(`<div class="slot empty add ${S.pc.length ? 'can' : ''}">+</div>`);
+      continue;
+    }
     const cls = !f ? '' : i === B.ai ? 'act' : f.hp <= 0 ? 'ko' : '';
     const hp = f ? f.hp / f.st[0] * 100 : 100;
     sl.push(`<div class="slot r${SPECIES[m.s].r} ${cls}" data-u="${m.u}" data-i="${i}">
@@ -27,6 +30,7 @@ function bindTeam() {
   };
   t.onpointerup = t.onpointerleave = () => clearTimeout(timer);
   t.onclick = e => {
+    if (e.target.closest('.slot.add')) return showAddToTeam();
     const s = e.target.closest('.slot[data-u]');
     if (s && e.target.closest('.xs')) return toggleShare(+s.dataset.i);
     if (s && !long) switchTo(+s.dataset.i);

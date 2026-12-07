@@ -11,7 +11,7 @@ cargados en orden desde `index.html`. **La misma lista va en `sw.js`.**
 | `js/creatures/` | `creature` (makeMon, stats, IV/EV, XP, evolución, pickSpecies), `sprites` (pixel art: `sprite(id, shiny)`), `pixel/` (generador, ver `docs/datos.md`) |
 | `js/battle/` | `battle` (oleadas, daño, tick, recompensas), `pick` (elige al mejor luchador por tipos), `scenery` (decorado por zona), `battle-ui` (arena, caminar, daño flotante) |
 | `js/forge/` | `forge` (forjar, mejorar, keep/release), `auto` (forja automática), `compare` (dos tarjetas lado a lado: tu mejor vs la nueva), `forge-ui` (modal) |
-| `js/ui/` | `common` (cabecera, modal, monCard, slotHtml), `confirm` (doble confirmación), `species` (ficha del Dex), `team` (equipo y detalle), `swap` (selector de hueco PC → equipo) |
+| `js/ui/` | `common` (cabecera, modal, monCard, slotHtml), `confirm` (doble confirmación), `species` (ficha del Dex), `team` (equipo y detalle), `addteam` (hueco «+» del equipo), `swap` (selector de hueco PC → equipo) |
 | `js/screens/` | `screens` (router `SCREENS`), una pantalla por archivo: farm, map, pc, dex, options |
 | `js/farm/` | `farm` (jefes, tickets, recompensas, objetos), `farm-use` (botones y ventanas de objetos en el detalle de la criatura), `farm-battle` (combate en masa) |
 | `docs/` | Documentación por función (este archivo y los demás) |

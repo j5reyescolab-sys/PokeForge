@@ -66,6 +66,12 @@
   "top" (forjado, mejora de forja) se apoyan justo encima de la barra de forja
   (`dockModal` en `ui/common.js`); el combate no se encoge y la barra queda libre. `centerCombat` (`battle-ui.js`) centra
   los bichos entre el cartel de oleada y el panel; `PANEL_H` (292) = alto del panel de forjado. Especie nueva: tarjeta única.
+- **Cómo entran los bichos al equipo (jugador nuevo)**: al forjar, una especie **nueva** entra sola al
+  equipo si hay hueco (`autoCapture`, forge.js); las repetidas van al PC. Los huecos «+» libres del
+  equipo se pueden **pulsar** (`showAddToTeam`, `ui/addteam.js`): abre una lista de los 30 más
+  fuertes del PC y pulsar uno lo mete en el equipo. Laten (clase `.can`) si hay bichos en el PC. La
+  primera vez que un bicho va al PC con huecos libres sale un aviso 💡 (`teamTip`, `S.tipTeam`).
+  Desde el PC se sigue pudiendo con la ficha → «Toca un hueco del equipo».
 - **Aventura** (`screens/map.js`): cada zona desbloqueada muestra a la vista sus dos botones
   (las bloqueadas 🔒 no): **▶ Entrar** (azul; modo normal: al vencer al jefe de la zona más
   avanzada se pasa a la siguiente) y **🔁 Repetir** (verde; `S.repeat = true`: te quedas en esa zona

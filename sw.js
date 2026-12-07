@@ -10,7 +10,7 @@ const JS = [
   'battle/battle', 'battle/pick', 'battle/scenery', 'battle/battle-ui',
   'forge/forge', 'forge/auto', 'forge/compare', 'forge/forge-ui',
   'farm/farm', 'farm/farm-use', 'farm/farm-battle',
-  'ui/common', 'ui/confirm', 'ui/species', 'ui/team', 'ui/swap',
+  'ui/common', 'ui/confirm', 'ui/species', 'ui/team', 'ui/addteam', 'ui/swap',
   'screens/screens', 'screens/farm', 'screens/map', 'screens/pc',
   'screens/dex', 'screens/options',
 ].map(f => `js/${f}.js`);

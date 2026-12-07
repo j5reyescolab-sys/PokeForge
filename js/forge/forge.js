@@ -38,14 +38,18 @@ function forge() {
   save();
 }
 
-// Línea con hueco: la nueva va directa al PC hasta llegar al máximo (maxSp); solo avisa
+// Línea con hueco: una especie NUEVA entra sola al equipo si hay hueco (así el jugador nuevo ve
+// crecer su equipo); si no, va al PC hasta llegar al máximo (maxSp). Solo avisa
 function autoCapture(m) {
   const best = sameLine(m.s).sort((a, b) => ivScore(b) - ivScore(a))[0];
   const cmp = !best ? '¡especie nueva!'
     : ivScore(m) > ivScore(best) ? `▲ mejor IV que tu mejor (${ivPct(m)}% vs ${ivPct(best)}%)`
     : `▼ peor IV que tu mejor (${ivPct(m)}% vs ${ivPct(best)}%)`;
-  keep(m, 'pc');
-  toast(`${m.sh ? '✨ ' : ''}${SPECIES[m.s].n} capturado (${countSp(m.s)}/${maxSp(m.s)}) → PC · ${cmp}`);
+  const where = !best && S.team.length < TEAM_MAX ? 'team' : 'pc';
+  keep(m, where);
+  const n = `${countSp(m.s)}/${maxSp(m.s)}`;
+  toast(`${m.sh ? '✨ ' : ''}${SPECIES[m.s].n} capturado (${n}) → ${where === 'team' ? 'Equipo' : 'PC'} · ${cmp}`);
+  if (where === 'pc') teamTip();
 }
 
 // Qué da la forja en un nivel: IV mínimo y probabilidad de shiny (%)
