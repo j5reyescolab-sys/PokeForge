@@ -136,8 +136,12 @@ function closeModal() {
   md.hidden = true;
   document.body.classList.remove('panelopen');
   centerCombat();
+  repaintScreen();
+}
+
+// PC y Granja se repintan al cerrar o cambiar un panel (equipo/guardadas/objetos cambian)
+function repaintScreen() {
   const cur = $('nav .on');
-  // PC y Granja se repintan al cerrar un panel (equipo/guardadas/objetos cambian)
   if (cur && ['pc', 'farm'].includes(cur.dataset.s)) screen(cur.dataset.s);
 }
 

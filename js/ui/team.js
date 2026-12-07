@@ -57,15 +57,29 @@ function toggleShare(i) {
   save(); renderTeam();
 }
 
-// list = ids (u) de la cuadrícula de origen (para las flechas); keep = llega desde una flecha
-let FICHA_LIST = null; // lista de la ficha abierta (para conservar las flechas tras usar objetos)
-function showMon(u, list = null, keep = false) {
-  FICHA_LIST = list;
+// Ficha abierta: UN estado (de quién es y por qué lista navegan las flechas). Abrir desde una
+// cuadrícula (showMon) fija la lista; todo lo demás (flechas, pestañas, objetos, evolucionar,
+// naturaleza, EV, movimientos, bloquear) repinta EN SITIO con refreshFicha, sin cerrar el modal:
+// antes se cerraba y se reabría, y al cerrar volvía el panel de forja guardado y la reapertura se
+// cancelaba («no pisar otro panel»), perdiendo ficha y flechas. Ver docs/mecanicas.md
+const FICHA = { u: 0, list: null };
+const fichaList = () => FICHA.list && FICHA.list.filter(x => owned().some(o => o.u === x));
+
+// list = ids (u) de la cuadrícula de origen (para las flechas)
+function showMon(u, list = null) {
   const md = $('#modal'); // no pisar otro panel; el de forja pendiente se guarda (ver modal)
   const topAway = md.classList.contains('top') && document.body.classList.contains('away');
-  if (!keep && !md.hidden && !topAway) return;
+  if (!md.hidden && !topAway) return;
+  FICHA.list = list;
+  refreshFicha(u);
+}
+
+// Repinta la ficha abierta (u = la misma u otra de su lista) conservando la lista
+function refreshFicha(u = FICHA.u) {
   const m = owned().find(x => x.u === u);
-  if (!m) return;
+  if (!m) return closeModal();
+  FICHA.u = u;
+  const list = fichaList();
   const inTeam = S.team.includes(m);
   const btns = inTeam
     ? `<button id="mlead">Líder</button><button id="mswap">Intercambiar</button>
@@ -80,20 +94,16 @@ function showMon(u, list = null, keep = false) {
     <button id="mx">Cerrar</button></div>${navHtml(list, u)}`);
   $('#modal .box').classList.add('ficha'); // misma medida para todas las fichas
   $('#mx').onclick = closeModal;
-  bindNav(list, u, nu => showMon(nu, list.filter(x => owned().some(o => o.u === x)), true));
-  if (canEvolveNow(m)) {
-    $('#mevo').onclick = () => {
-      evolveMon(m); save(); renderTeam(); closeModal(); showMon(u, list);
-    };
-  }
-  bindFicha(m, list);
+  bindNav(list, u, nu => refreshFicha(nu));
+  if (canEvolveNow(m)) $('#mevo').onclick = () => { evolveMon(m); backToMon(m); };
+  bindFicha(m);
   if (inTeam) $('#mlead').onclick = () => { makeLeader(m); afterTeamChange(m, true); };
   if (inTeam) $('#mswap').onclick = () => showSwapPicker(m);
   if (inTeam) $('#mmove').onclick = () => { if (moveMon(m, true)) afterTeamChange(m, true); };
   else bindPicker(m);
   $('#mlock').onclick = () => {
-    m.lk = !m.lk; save(); toast(m.lk ? 'Bloqueada: no se liberará ni sustituirá' : 'Desbloqueada');
-    closeModal(); showMon(u, list);
+    m.lk = !m.lk; toast(m.lk ? 'Bloqueada: no se liberará ni sustituirá' : 'Desbloqueada');
+    backToMon(m);
   };
   $('#mrel').onclick = () => releaseAsk(m, inTeam);
 }

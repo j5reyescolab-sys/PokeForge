@@ -66,9 +66,9 @@ function familyHtml(m) {
 }
 
 // Eventos de la ficha (pestañas, comparar y la pestaña Entrenar)
-function bindFicha(m, list) {
+function bindFicha(m) {
   $$('.ftab').forEach(b => {
-    b.onclick = () => { FICHA_TAB = b.dataset.t; showMon(m.u, list, true); };
+    b.onclick = () => { FICHA_TAB = b.dataset.t; refreshFicha(m.u); };
   });
   if ($('#fcmp')) $('#fcmp').onclick = () => compareMon(m);
   if ($('#mvpk')) $('#mvpk').onclick = () => showMovePicker(m);

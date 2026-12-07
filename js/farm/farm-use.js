@@ -11,10 +11,11 @@ function useButtonsHtml(m) {
   // (la cuadrícula de naturalezas se abre siempre, para consultar, aunque no haya mentas)
 }
 
-// Vuelve al detalle de la criatura (ya con los cambios) y repinta el equipo
+// Vuelve a la ficha de la criatura (ya con los cambios), sin cerrar el modal (conserva las
+// flechas: ver refreshFicha en ui/team.js), y repinta el equipo y la pantalla de detrás
 function backToMon(m) {
-  save(); renderTeam(); closeModal();
-  showMon(m.u, FICHA_LIST && FICHA_LIST.filter(x => owned().some(o => o.u === x))); // conserva las flechas
+  save(); renderTeam(); repaintScreen();
+  refreshFicha(m.u);
 }
 
 function bindUse(m) {
