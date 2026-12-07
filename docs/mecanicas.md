@@ -81,6 +81,7 @@
   (las bloqueadas 🔒 no): **▶ Entrar** (azul; modo normal: al vencer al jefe de la zona más
   avanzada se pasa a la siguiente) y **🔁 Repetir** (verde; `S.repeat = true`: te quedas en esa zona
   repitiéndola sin parar; `bossBeaten` no avanza). Ambos revivían al equipo (`goZone` →
+  Cambiar de ruta (o avanzar de zona al vencer al jefe) NUNCA te saca de la pantalla en la que estés (Mapa, PC, Granja…): el combate sigue de fondo.
   `startWave(true)`). El modo activo de la zona actual lleva borde naranja y el combate muestra 🔁 en
   el título. Pulsar el resto de la tarjeta no hace nada; pulsar un bicho abre su ficha
   (`showSpecies`) sin entrar.

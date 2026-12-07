@@ -170,5 +170,6 @@ function bossBeaten() {
   if (S.zone === S.maxZone && S.maxZone < last) {
     S.maxZone++; S.zone++;
     toast(`Nueva zona: ${ZONES[S.zone].n}`);
+    if ($('nav .on')?.dataset.s === 'map') screen('map'); // repinta sin sacarte de la pantalla
   }
 }
