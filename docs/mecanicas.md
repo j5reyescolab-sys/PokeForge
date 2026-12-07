@@ -242,7 +242,7 @@
   detalle de la criatura. Para añadir un objeto nuevo: inventario en `S.farm.inv`, fila aquí.
 
 ## Forja: interfaz
-- En la barra de abajo «Forja Nv.N» (con su tiempo/aportación) está OCULTA por defecto: el botón ⚒ (`#upT`) la muestra u oculta. Botón Forja Nv.N abre un panel compacto (IV mínimo actual + Aportar / cuenta atrás + «ℹ Información» + Cerrar); la tabla de TODOS los niveles solo sale al pulsar «ℹ Información»: (IV mín., bonus raras/nuevas, shiny, tiempo para subir; el actual en dorado) y el botón Mejorar / cuenta atrás (`showUpgrade`).
+- Botón Forja Nv.N (barra de abajo, siempre visible, con su tiempo/aportación) abre un panel compacto (IV mínimo actual + Aportar / cuenta atrás + «ℹ Información» + Cerrar); la tabla de TODOS los niveles solo sale al pulsar «ℹ Información»: (IV mín., bonus raras/nuevas, shiny, tiempo para subir; el actual en dorado) y el botón Mejorar / cuenta atrás (`showUpgrade`).
 - El resultado de forjar y los paneles de forja usan `modal(html, true)`: el combate va arriba (bajo el equipo) y el panel se apoya sobre la barra de forja. **El combate no se mueve al abrir o cerrar un panel**: `centerCombat` usa siempre la misma posición (deja `PANEL_H` libre abajo) y la arena ya no se acorta.
 - `#autolog` muestra las últimas 4 decisiones de la forja (guardada, sustituye, liberada), en Auto y en manual.
 - Captura: mientras la línea tenga hueco (<4) lo forjado **se captura solo al PC** (aviso con ▲/▼ frente a tu

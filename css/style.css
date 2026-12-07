@@ -160,8 +160,6 @@ td.pw{color:#6fe3a0}td.ivn{color:var(--acc)} /* Poder (stats) en verde, IV en na
 .slot em{font-style:normal;color:var(--acc);font-size:11px}
 .slot.empty{display:flex;align-items:center;justify-content:center;color:var(--mut);min-height:60px}
 .forgeRow{display:flex;gap:8px;margin-top:8px}
-#upT{flex:none;padding:8px 12px}#upT.on{background:var(--acc);color:#000}
-#up[hidden]{display:none}
 button,.btn{
   font-family:inherit;
   font-size:15px;
