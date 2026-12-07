@@ -250,7 +250,8 @@ body.farmmode #farmbar{display:flex;align-items:center;gap:8px;justify-content:c
 #modal .box.ficha{min-height:min(530px,94dvh)}
 #modal .box.ficha .mhead,#modal .box.ficha .mtypes{display:block;margin-bottom:3px}
 #modal .box.ficha .card{align-items:center}
-#modal .box.ficha .card .big{width:92px}
+#modal .box.ficha .card .big{width:92px;flex:none}
+#modal .box.ficha .card>div{flex:1;min-width:0} /* el texto ocupa siempre el mismo ancho */
 #modal .box{touch-action:pan-y} /* el deslizar a los lados lo recibe la ficha */
 #modal select{width:100%;padding:8px;border-radius:6px;background:var(--pn2);color:inherit;
   border:1px solid #000;margin:6px 0}
