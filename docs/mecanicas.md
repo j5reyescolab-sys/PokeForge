@@ -251,6 +251,16 @@
   **Ya no existen** los botones Equipar / Al PC / Liberar: para equipar, desde el PC.
   En Auto, una nueva que supera a tu mejor se guarda siempre (si hay hueco), sin ventana.
 
+## Mapa de aventura (`js/map/`, pestaña 🗺 Mapa en Aventura)
+- Mapa original de la región dibujado en pixel art por código (sin imágenes): `mapart.js` pinta
+  una sola vez un canvas de `MAP_W`×`MAP_H` px (tierra = cerca del camino, mar = el resto; cada tramo
+  toma el paisaje de su zona `MAP_BIOME`, decoración y lugar emblemático con sprites de texto de
+  `mapsprites.js`) y lo guarda como data URL. `mapdata.js`: el camino sube en zigzag de Ruta 1
+  (abajo) a Cueva Origen (arriba): `mapPt(t)`, `mapNode(i)`. Para cambiar el paisaje de una zona:
+  `MAP_BIOME`/`MAP_PAL`. `mapui.js`: un punto por zona (🔒 bloqueada, ✔ superada, 📍 actual, número
+  = abierta); tocarlo muestra la tarjeta fija de abajo (datos, jefe, ▶ Entrar / 🔁 Repetir). El mapa
+  se centra en tu zona al abrir. «📋 Lista» sigue disponible (`MAPVIEW`).
+
 ## Tutorial gradual + guía (Ajustes → 🎓 Tutorial)
 - **Avisos graduales** (la parte principal): `TUT_AUTO` (`js/data/tutorial-auto.js`, `{id, when, hl, t, m}`)
   y `tutAutoTick` (`screens/tutorial-auto.js`, cada 2 s). Sale UNO a UNO (mín. `TUT_GAP` 12 s) en la

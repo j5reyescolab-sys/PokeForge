@@ -45,21 +45,34 @@ function modeTabs() {
         todos los legendarios (faltan ${legendsLeft()}).` : ''}</p>`;
 }
 
+// Botones ▶ Entrar / 🔁 Repetir (de la lista y de la tarjeta del mapa)
+function bindZoneButtons() {
+  $$('#panel .zbtn button').forEach(b => b.onclick = () => {
+    const i = +b.dataset.z;
+    if (i <= modeMax()) goZone(i, b.dataset.r === '1');
+  });
+}
+
+const viewTabs = () => `<div class="row dexTabs">
+  <button data-v="map" class="${MAPVIEW === 'map' ? '' : 'sec'}">🗺 Mapa</button>
+  <button data-v="list" class="${MAPVIEW === 'list' ? '' : 'sec'}">📋 Lista</button></div>`;
+
 SCREENS.map = {
-  html: () => `<h3>Aventura</h3>${modeTabs()}
-    <p class="small"><b>▶ Entrar</b>: al vencer al jefe pasas a la zona siguiente.
-      <b>🔁 Repetir</b>: te quedas en la zona repitiéndola sin parar.</p>`
-    + ZONES.map(zoneHtml).join(''),
+  html: () => `<h3>Aventura</h3>${modeTabs()}${viewTabs()}`
+    + (MAPVIEW === 'map' ? mapViewHtml() : `<p class="small"><b>▶ Entrar</b>: al vencer al jefe
+      pasas a la zona siguiente. <b>🔁 Repetir</b>: te quedas en la zona repitiéndola sin parar.</p>`
+      + ZONES.map(zoneHtml).join('')),
   bind() {
-    $$('#panel .dexTabs button').forEach(b => b.onclick = () => {
+    $$('#panel .dexTabs button[data-k]').forEach(b => b.onclick = () => {
       const k = +b.dataset.k;
       if (!modeUnlocked(k)) return toast(`Vence al jefe final y captura todos los legendarios (faltan ${legendsLeft()})`);
       setMode(k); screen('map');
     });
-    $$('#panel .zbtn button').forEach(b => b.onclick = () => {
-      const i = +b.dataset.z;
-      if (i <= modeMax()) goZone(i, b.dataset.r === '1');
+    $$('#panel .dexTabs button[data-v]').forEach(b => b.onclick = () => {
+      MAPVIEW = b.dataset.v; screen('map');
     });
+    bindZoneButtons();
+    if (MAPVIEW === 'map') mapViewBind();
     $$('#panel .mini[data-s]').forEach(m => m.onclick = () => showSpecies(+m.dataset.s));
   },
 };

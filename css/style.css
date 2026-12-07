@@ -315,6 +315,20 @@ td.nu,td.nd{white-space:nowrap}
   cursor:pointer;
 }
 .zone b{display:block}.zone.cur{box-shadow:0 0 0 2px var(--acc)}.zone.lock{opacity:.45}
+/* Mapa de aventura */
+.mapwrap{position:relative;margin:6px 0;line-height:0}
+.mapimg{width:100%;display:block;image-rendering:pixelated;border:3px solid #000;border-radius:8px}
+.mnode{position:absolute;transform:translate(-50%,-50%);width:28px;height:28px;border-radius:50%;
+  padding:0;border:2px solid #000;font-size:12px;line-height:1;color:#000;background:#ffd93b}
+.mnode i{font-style:normal;font-weight:700}
+.mnode span{position:absolute;top:100%;left:50%;transform:translateX(-50%);white-space:nowrap;
+  font-size:10px;line-height:1.1;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000,0 0 3px #000;
+  margin-top:2px;pointer-events:none}
+.mnode.lock{background:#777}.mnode.done{background:#e0a83a}
+.mnode.cur{background:#3dff8a;animation:addpulse 1.4s infinite;z-index:2}
+.mnode.sel{box-shadow:0 0 0 3px #fff;z-index:3}
+.mapcard{position:sticky;bottom:0;z-index:5;background:var(--pn);border:2px solid var(--acc);
+  border-radius:10px;padding:8px;margin-top:6px;display:flex;flex-direction:column;gap:2px}
 .mini{width:32px;image-rendering:pixelated;display:inline-block}
 .mini:not(.q){cursor:pointer}
 .zbtn{margin-top:6px;gap:6px}
