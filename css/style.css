@@ -141,6 +141,7 @@ body.away .banner{display:none}
 .ivh td{font-size:12px;font-weight:700;white-space:nowrap;padding-bottom:2px}
 .ivh td.pw{text-align:left}.ivh td.ivn{text-align:right}
 td.pw{color:#6fe3a0}td.ivn{color:var(--acc)} /* Poder (stats) en verde, IV en naranja */
+.slot{position:relative}.slot .lk{position:absolute;top:1px;right:3px;font-style:normal;font-size:12px}
 .slot em{font-style:normal;color:var(--acc);font-size:11px}
 .slot.empty{display:flex;align-items:center;justify-content:center;color:var(--mut);min-height:60px}
 .forgeRow{display:flex;gap:8px;margin-top:8px}

@@ -60,7 +60,8 @@ function showMon(u, list = null, keep = false) {
     : '';
   const evo = canEvolve(m) ? `<button id="mevo">Evolucionar → ${SPECIES[m.s + 1].n}</button>` : '';
   modal(`${monCard(m)}${useButtonsHtml(m)}${inTeam ? '' : pickerHtml()}<div class="row">${evo}${btns}
-    <button class="red" id="mrel">Liberar</button>
+    <button id="mlock">${m.lk ? '🔓 Desbloquear' : '🔒 Bloquear'}</button>
+    <button class="red" id="mrel">${m.lk ? '🔒 Liberar' : 'Liberar'}</button>
     <button id="mx">Cerrar</button></div>${navHtml(list, u)}`);
   $('#mx').onclick = closeModal;
   bindNav(list, u, nu => showMon(nu, list.filter(x => owned().some(o => o.u === x)), true));
@@ -73,6 +74,10 @@ function showMon(u, list = null, keep = false) {
   if (inTeam) $('#mlead').onclick = () => { makeLeader(m); afterTeamChange(m, true); };
   if (inTeam) $('#mmove').onclick = () => { if (moveMon(m, true)) afterTeamChange(m, true); };
   else bindPicker(m);
+  $('#mlock').onclick = () => {
+    m.lk = !m.lk; save(); toast(m.lk ? 'Bloqueada: no se liberará ni sustituirá' : 'Desbloqueada');
+    closeModal(); showMon(u, list);
+  };
   $('#mrel').onclick = () => releaseAsk(m, inTeam);
 }
 
@@ -93,6 +98,7 @@ function moveMon(m, inTeam) {
 }
 
 function releaseAsk(m, inTeam) {
+  if (m.lk) return toast('Está bloqueada 🔒: desbloquéala primero');
   if (inTeam && S.team.length <= 1) return toast('No puedes liberar tu último miembro');
   const info = `${m.sh ? '✨ ' : ''}<b>${SPECIES[m.s].n}</b> Nv.${m.lv} · IV ${ivPct(m)}%`;
   confirmSteps([

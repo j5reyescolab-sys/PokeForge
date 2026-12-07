@@ -257,3 +257,7 @@
 - Idea: en Difícil/Experto juegas con las criaturas que ya capturaste (por eso importan los mejores IV
   en cada etapa). Rivales más duros: nivel x`lv` (1.2 / 1.4, tope 100) e IV mín. `iv` (10 / 20).
 - Pendiente: recompensas/motivo de los modos difíciles (el usuario lo decidirá).
+
+## Bloqueo de criaturas
+- En la ficha (PC/equipo) botón 🔒 Bloquear / 🔓 Desbloquear (`m.lk`). Una criatura bloqueada lleva 🔒 en su casilla,
+  no se puede liberar a mano y `worstOf` la excluye, así que la forja (manual o Auto) nunca la sustituye.
