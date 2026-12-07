@@ -56,7 +56,16 @@ function fitHeight() {
   if (typeof fitPanel === 'function') fitPanel();
 }
 
+// Si algo falla al arrancar, pantalla de recuperación (core/backup.js) en vez de pantalla rota
 function init() {
+  regSw(); // también si falla: así llegan las versiones que lo arreglen
+  try { boot(); } catch (e) { console.error(e); return showRecovery(e); }
+  backupSave(); askPersist();
+  setInterval(backupSave, 3600000); // copia de seguridad cada hora
+  if (LOADED === 'bak') toast('⚠ La partida estaba dañada: se cargó la copia de seguridad');
+}
+
+function boot() {
   fitHeight();
   ['resize', 'orientationchange', 'pageshow'].forEach(ev => window.addEventListener(ev, fitHeight));
   window.visualViewport?.addEventListener('resize', fitHeight);
@@ -70,6 +79,9 @@ function init() {
   renderTop(); $('#who').onclick = askName; startOnline(); renderTeam(); bindTeam();
   if (!S.team.length) chooseStarter(); else startWave();
   startLoops();
+}
+
+function regSw() {
   const sw = 'serviceWorker' in navigator && location.protocol.startsWith('http');
   if (sw) {
     // Si ya había una versión instalada, al llegar una nueva se recarga sola (sin panel abierto)

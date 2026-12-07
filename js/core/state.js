@@ -3,6 +3,7 @@ let S;
 
 function newState() {
   return {
+    v: SAVE_VER, expAt: 0, // versión del formato (core/migrate.js); última vez que se exportó
     mode: 0, mz: [0, 0, 0], done: [false, false, false], // modos de aventura (battle/modes.js)
     gold: 0, cry: 0, forgeLv: 1, forgeUp: null, forgePaid: 0, // forgePaid = aportaciones pagadas de la mejora actual
      // forgeUp {end: ms} = mejora en curso
@@ -18,27 +19,45 @@ function newState() {
   };
 }
 
+// BROKEN: el arranque falló; no se guarda nada para no pisar la partida (core/backup.js)
+let BROKEN = false;
+let saveErr = false;
 function save() {
+  if (BROKEN || !S) return;
   S.last = Date.now();
-  try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch (e) {}
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); saveErr = false; } catch (e) {
+    if (!saveErr) toast('⚠ No se pudo guardar (almacenamiento lleno o bloqueado)');
+    saveErr = true;
+  }
 }
 
+// Carga la partida (comprobada y migrada, core/migrate.js). Si está rota, usa la copia de
+// seguridad. LOADED = 'main' | 'bak' | 'new'
+let LOADED = 'new';
 function load() {
-  try {
-    const d = localStorage.getItem(SAVE_KEY);
-    if (d) return Object.assign(newState(), JSON.parse(d));
-  } catch (e) {}
-  return null;
+  const main = localStorage.getItem(SAVE_KEY), bak = localStorage.getItem(BAK_KEY);
+  if (!main) return null; // sin partida (o borrada a propósito): nueva
+  try { const s = parseSave(main); LOADED = 'main'; return s; } catch (e) { console.error(e); }
+  localStorage.setItem(SAVE_KEY + '_rota', main); // la dañada no se pierde
+  if (bak) {
+    try { const s = parseSave(bak); LOADED = 'bak'; return s; } catch (e) { console.error(e); }
+  }
+  throw new Error('La partida guardada está dañada'); // → pantalla de recuperación
 }
 
 // Código base64 para pasar la partida entre dispositivos
 function exportCode() {
+  S.expAt = Date.now(); save();
   return btoa(unescape(encodeURIComponent(JSON.stringify(S))));
 }
 
+// Lanza un Error si el código no es una partida válida (y entonces no cambia nada)
 function importCode(code) {
   const json = decodeURIComponent(escape(atob(code.trim())));
-  S = Object.assign(newState(), JSON.parse(json));
+  const s = parseSave(json);
+  save(); // la actual se guarda aparte («Volver a la partida anterior» en Ajustes)
+  localStorage.setItem(PREV_KEY, localStorage.getItem(SAVE_KEY) || '');
+  S = s;
   save();
 }
 

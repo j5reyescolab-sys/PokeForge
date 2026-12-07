@@ -3,7 +3,7 @@ importScripts('js/data/version.js');
 const C = APP_VERSION;
 const JS = [
   'data/version', 'data/config', 'data/types', 'data/species', 'data/refs', 'data/zones', 'data/tutorial', 'data/tutorial-auto', 'data/guide',
-  'core/util', 'core/state', 'core/main',
+  'core/util', 'core/state', 'core/migrate', 'core/backup', 'core/main',
   'creatures/pixel/draw', 'creatures/pixel/arch-a', 'creatures/pixel/arch-b',
   'creatures/pixel/features', 'creatures/pixel/designs',
   'creatures/sprites', 'creatures/creature', 'creatures/teams',

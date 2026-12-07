@@ -1,8 +1,39 @@
-# Guardado (`js/core/state.js`)
+# Guardado (`js/core/state.js`, `migrate.js`, `backup.js`)
 
-- localStorage `pokeforge_save_v1`. Autoguardado cada 5 s y tras cada acción.
-- Campos de `S`: gold, cry, forgeLv, zone, maxZone, wave, team[], pc[] (criaturas: …, sh shiny, lk bloqueada: no se libera ni la sustituye la forja),
-  dex{id: 1 visto / 2 capturado}, forgePaid (aportaciones de la mejora en curso), forgeUp{end ms}|null (mejora de forja en curso), mode (modo de aventura 0-2), mz[3] (zona máx. por modo), done[3] (modo terminado), dexS{id: 2 = shiny capturado alguna vez}, hp{uid: vida arrastrada entre oleadas}, repeat (bool: modo Repetir de la zona), tipTeam (bool: ya se avisó de cómo añadir al equipo), uid, teamNo (equipo activo 1-5), teams{n: [ids]}, farm{inv{candy,mint,c1-c4 (caramelos raros)}, tier{jefe:n}, used{jefe:tickets gastados hoy}, day}, auto, autoMin, last, name (nombre del entrenador, "" = sin elegir; se fija una vez).
-- Nuevos campos: añadirlos a `newState()`; `load()` hace merge, así las partidas viejas no rompen.
-- Exportar/importar: `exportCode()` / `importCode()` (JSON en base64) desde Ajustes.
-- Pendiente: nube (Firebase/Supabase); el usuario debe crear la cuenta.
+- localStorage `pokeforge_save_v1` (`SAVE_KEY`). Autoguardado cada 5 s y tras cada acción. Si falla
+  (almacenamiento lleno/bloqueado) sale un aviso ⚠ una vez.
+- Campos de `S`: v (versión del formato, `SAVE_VER`), expAt (última exportación, ms), gold, cry,
+  forgeLv, zone, maxZone, wave, team[], pc[] (criaturas `{u, s, lv, xp, iv[6], ev[6], nat, sh, lk?, xs?}`:
+  sh shiny, lk bloqueada, xs bolita roja), dex{id: 1 visto / 2 capturado}, dexS{id: 2}, forgePaid,
+  forgeUp{end ms}|null, mode (0-2), mz[3], done[3], hp{uid: vida}, repeat, tipTeam, tut, speed (1|3),
+  uid, teamNo (1-5), teams{n: [ids]}, farm{inv{candy, mint, c1-c4}, tier{jefe:n}, used{jefe:n}, day},
+  auto, autoMin, last, name.
+
+## Comprobar y migrar (`core/migrate.js`)
+- Toda partida que entra (al cargar y al importar) pasa por `parseSave(json)` → `migrate(d)`:
+  exige objeto con `team` y `pc` como listas (si no, lanza Error y no se toca nada); rellena los
+  campos nuevos (también los anidados de `farm`), acota números (oro ≥0, zona válida, forja 1-10…),
+  limpia cada criatura (`cleanMon`: especie existente, IV 0-31, EV 0-252…; las rotas se descartan),
+  repara ids repetidos, sube `uid` por encima del mayor id y pone `S.v = SAVE_VER`.
+- **Campo nuevo**: añadirlo a `newState()`. Si cambia el formato de algo que ya existe, subir
+  `SAVE_VER` y convertirlo en `migrate()` según `d.v`.
+
+## Copias (`core/backup.js`)
+| Clave | Qué es |
+|---|---|
+| `pokeforge_save_bak` (`BAK_KEY`) | Copia de seguridad: tras arrancar bien y cada hora (`backupSave`). |
+| `pokeforge_save_prev` (`PREV_KEY`) | La partida que había antes de importar. Ajustes → «↺ Volver a la partida anterior». |
+| `pokeforge_save_v1_rota` | Una partida dañada que no se pudo cargar (no se pierde). |
+
+- Al cargar: si la partida está dañada se usa la copia de seguridad (aviso ⚠). Si tampoco vale, o si
+  `boot()` falla, `init` muestra la **pantalla de recuperación** (`showRecovery`, `#recover`):
+  restaurar copia (si vale), ver el código de la partida para copiarlo o empezar de cero. Con
+  `BROKEN = true` no se guarda nada mientras tanto. El service worker se registra igual, para que
+  lleguen las versiones con el arreglo.
+- `askPersist()` pide almacenamiento persistente (`navigator.storage.persist`).
+
+## Exportar / importar (Ajustes)
+- Código base64 (`exportCode`/`importCode`) o archivo `.txt` («💾 Descargar archivo» `downloadSave`,
+  «📂 Cargar archivo» `pickSaveFile`). Importar comprueba el código antes (`askImport`): si no vale,
+  avisa y no toca nada; si vale, pide confirmación. Ajustes muestra la fecha de la última exportación.
+- Pendiente: nube (Firebase/Supabase); el usuario debe crear la cuenta (fase 6 de `auditoria.md`).

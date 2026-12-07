@@ -1,5 +1,7 @@
 // Constantes globales y utilidades comunes
-const SAVE_KEY = 'pokeforge_save_v1';
+// partida, copia de seguridad (cada hora) y la que había antes de importar
+const SAVE_KEY = 'pokeforge_save_v1', BAK_KEY = 'pokeforge_save_bak';
+const PREV_KEY = 'pokeforge_save_prev';
 const TEAM_MAX = 6, TICK = 1200; // ms por turno de combate a velocidad x1
 // Velocidad del combate (x1 por ahora; aquí se enchufará el selector x1/x3): divide todas las esperas
 const gameSpeed = () => (typeof S === 'object' && S && S.speed) || 1;

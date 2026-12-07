@@ -7,7 +7,7 @@ cargados en orden desde `index.html`. **La misma lista va en `sw.js`.**
 | Carpeta | Qué contiene |
 |---|---|
 | `js/data/` | Contenido editable: `config` (DONATE_URL, STAT_NAMES, NATURES), `types`, `species`, `zones` |
-| `js/core/` | `util` ($, $$, rnd, sum, toast, constantes), `state` (S, guardar/cargar/exportar), `main` (init, bucles, offline, inicial) |
+| `js/core/` | `util` ($, $$, rnd, sum, toast, constantes), `state` (S, guardar/cargar/exportar), `migrate` (comprobar y migrar partidas), `backup` (copias, archivo, pantalla de recuperación), `main` (init, bucles, offline, inicial) |
 | `js/creatures/` | `creature` (makeMon, stats, IV/EV, XP, evolución, pickSpecies), `sprites` (pixel art: `sprite(id, shiny)`), `pixel/` (generador, ver `docs/datos.md`) |
 | `js/battle/` | `battle` (oleadas, daño, tick, recompensas), `pick` (elige al mejor luchador por tipos), `scenery` (decorado por zona), `battle-ui` (arena, caminar, daño flotante) |
 | `js/forge/` | `forge` (forjar, mejorar, keep/release), `auto` (forja automática), `compare` (dos tarjetas lado a lado: tu mejor vs la nueva), `forge-ui` (modal) |
@@ -24,7 +24,7 @@ El código que se ejecuta al cargar (p. ej. `SCREENS.x = ...`) debe ir después 
 
 ## Añadir una pantalla
 1. Crear `js/screens/nombre.js` con `SCREENS.nombre = { html(){...}, bind(){...} }`.
-2. Añadir `<script>` en `index.html` y la ruta en `sw.js` (y subir `C`).
+2. Añadir `<script>` en `index.html` y la ruta en `sw.js` (y subir `APP_VERSION`).
 3. Botón en `<nav>` con `data-s="nombre"`.
 
 
