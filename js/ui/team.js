@@ -1,6 +1,6 @@
 // Equipo: barra inferior y modal de detalle de una criatura
 
-// Barra superior: toque = pelea este; pulsación larga = detalle (ver bindTeam)
+// Barra superior: 1 clic = pelea este; 2 clics rápidos o pulsación larga = ficha (ver bindTeam)
 function renderTeam() {
   const sl = [];
   for (let i = 0; i < TEAM_MAX; i++) {
@@ -20,8 +20,9 @@ function renderTeam() {
 }
 
 // Delegación: la barra se repinta cada tick, así que no se atan eventos a cada casilla
+const DBL_MS = 400; // máx. entre dos clics para contar como doble
 function bindTeam() {
-  const t = $('#team'); let timer = 0, long = false;
+  const t = $('#team'); let timer = 0, long = false, lastU = '', lastT = 0;
   t.onpointerdown = e => {
     const s = e.target.closest('.slot[data-u]'); if (!s) return;
     long = false;
@@ -33,7 +34,11 @@ function bindTeam() {
     if (e.target.closest('.slot.add')) return showAddToTeam();
     const s = e.target.closest('.slot[data-u]');
     if (s && e.target.closest('.xs')) return toggleShare(+s.dataset.i);
-    if (s && !long) switchTo(+s.dataset.i);
+    if (!s || long) return;
+    // un clic: pelea ese; dos clics rápidos (mismo bicho): abre su ficha
+    const now = Date.now(), dbl = s.dataset.u === lastU && now - lastT < DBL_MS;
+    lastU = s.dataset.u; lastT = now;
+    if (dbl) { lastU = ''; showMon(+s.dataset.u); } else switchTo(+s.dataset.i);
   };
 }
 

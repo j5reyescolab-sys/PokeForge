@@ -35,7 +35,7 @@
   (fuego 🔥, planta 🍃, agua 🫧; otros: orbe del color del tipo). Sprites de ≤ 50 px.
 - Pantalla: en la arena solo se ve el que pelea (sprite 80 px) y el rival. Arriba, bajo la
   barra de oleadas, está el equipo (`#team`, 6 casillas): toque = ese pelea (`switchTo`, solo si
-  está vivo); pulsación larga (500 ms) = detalle/líder/PC. Activo resaltado, caídos grises. Cada casilla lleva barra de vida (verde) y de EXP (azul, `xpBar`).
+  está vivo); 2 clics rápidos (≤400 ms, `DBL_MS`) o pulsación larga (500 ms) = ficha (detalle/líder/PC). Activo resaltado, caídos grises. Cada casilla lleva barra de vida (verde) y de EXP (azul, `xpBar`).
 - Al caer el activo, pelea el primer vivo del equipo (por orden).
 - **La vida se arrastra entre oleadas**: los caídos siguen caídos y el daño no se cura hasta la
   10 (jefe). Solo se revive a todos al vencer al jefe, al caer todo el equipo (vuelve a la

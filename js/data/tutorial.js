@@ -2,7 +2,7 @@
 // ir (go) y elemento a resaltar (hl, selector CSS; si no existe en ese momento no se resalta)
 const TUTORIAL = [
   { go: 'game', t: '⚔ Combate', m: 'Tu equipo pelea solo por oleadas: 10 por zona, la 10ª es el jefe.', hl: '#bar' },
-  { t: 'Tu equipo', m: 'Toca un aliado para que pelee. Mantén pulsado para ver su ficha.', hl: '#team' },
+  { t: 'Tu equipo', m: '1 clic: ese aliado pelea. 2 clics rápidos: abre su ficha.', hl: '#team' },
   { t: '🔴 Bolita roja', m: 'Reparte EXP a ese bicho aunque no pelee. Solo una a la vez.', hl: '#team .xs' },
   { t: '＋ Hueco libre', m: 'Pulsa un «+» para meter un bicho del PC en el equipo.', hl: '#team .slot.add' },
   { t: '⚒ FORJAR', m: 'Gasta 1 💎 y crea un bicho nuevo. Los 💎 salen de ganar combates.', hl: '#forge' },

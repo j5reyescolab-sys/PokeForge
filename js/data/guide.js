@@ -19,7 +19,7 @@ const GUIDE = [
     'Con la línea llena y uno mejor, ves «Tu antiguo» frente a «Nueva»: liberar el antiguo o capturar al mejor.',
     'Liberar da oro y EXP. Si la nueva no mejora a nadie, se libera sola.'] },
   { t: '👥 Equipo', l: [
-    'Barra de arriba: toque = pelea; mantener = ficha. «+» = hueco libre.',
+    'Barra de arriba: 1 clic = pelea; 2 clics rápidos (o mantener) = ficha. «+» = hueco libre.',
     '🔴 Bolita roja: ese bicho gana EXP aunque no pelee (solo uno).',
     'Los caídos también ganan EXP; la vida se arrastra hasta el jefe.'] },
   { t: '💻 PC', l: [
