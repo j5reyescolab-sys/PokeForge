@@ -61,9 +61,16 @@ function showShiny(m, where) {
   $('#sy').onclick = closeModal;
 }
 
+// Auto: la nueva entra y sustituye a tu peor (IV): comparación con todas las estadísticas
+function showReplaced(worst, m) {
+  modal(`<h3>⬆ Sustituye a tu peor</h3>${cmpPair(worst, m, 'Tu peor')}
+    <div class="small">Tienes ${countSp(m.s)}/${maxSp(m.s)} de esta línea</div>
+    <div class="row"><button id="bt">Vale</button></div>`, true);
+  $('#bt').onclick = closeModal;
+}
+
 // Auto: la nueva supera en IV a tu mejor ejemplar (ya guardada): comparación informativa
 function showBetter(best, m) {
-  if (ivPct(m) < NOTIFY_IV) return;
   modal(`<h3>⭐ ¡Mejor que tu mejor!</h3>${cmpPair(best, m, 'Tu mejor')}
     <div class="small">Tienes ${countSp(m.s)}/${maxSp(m.s)} de esta línea</div>
     <div class="row"><button id="bt">Vale</button></div>`, true);

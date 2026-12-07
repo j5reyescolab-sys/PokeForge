@@ -41,7 +41,7 @@ function autoDecide(m) {
   if (worst && (m.sh || ivScore(m) > ivScore(worst))) {
     replaceMon(worst, m);
     if (m.sh) showShiny(m, S.team.includes(m) ? 'team' : 'pc');
-    else if (better) showBetter(best, m);
+    else showReplaced(worst, m);
     return;
   }
   S.gold += sellPrice(m); releaseXp(m);
