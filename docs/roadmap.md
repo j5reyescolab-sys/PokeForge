@@ -24,5 +24,6 @@
 - Ideas: sonido, entrenar EVs a propósito, intercambios, logros.
 
 - **Modos de aventura**: hechos (ver mecanicas.md); falta definir recompensas.
+- **Icono/portada**: `icon.svg` (+ `icon-192.png`, `icon-512.png`) = los 3 iniciales en pixel art, generados desde los sprites del juego.
 - **Clan** (pantalla `screens/clan.js`, pestaña 🛡 junto a Aventura): ahora solo «Próximamente».
   Ideas: guerras de clanes, jefe del clan entre sus miembros, jefes entre varios clanes.

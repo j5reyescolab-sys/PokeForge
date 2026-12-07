@@ -14,7 +14,7 @@ const JS = [
   'screens/screens', 'screens/farm', 'screens/bag', 'screens/clan', 'screens/map', 'screens/pc',
   'screens/dex', 'screens/options',
 ].map(f => `js/${f}.js`);
-const F = ['./', 'index.html', 'css/style.css', 'manifest.json', 'icon.svg', ...JS];
+const F = ['./', 'index.html', 'css/style.css', 'manifest.json', 'icon.svg', 'icon-192.png', 'icon-512.png', ...JS];
 
 // Instala saltándose la caché HTTP del navegador (si no, podría guardar copias viejas) y toma
 // el control sin esperar a que se cierren las pestañas
