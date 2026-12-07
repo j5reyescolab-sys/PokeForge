@@ -17,6 +17,7 @@ function toast(t) {
   // con una ficha abierta el aviso sube a la cabecera (arriba del todo) para no taparla
   if (ficha) $('#toasts').style.top = '6px';
   else if (p && p.offsetHeight) $('#toasts').style.top = p.getBoundingClientRect().bottom + 4 + 'px';
-  $('#toasts').append(d);
-  setTimeout(() => d.remove(), 2600);
+  $('#toasts').replaceChildren(d); // un solo aviso a la vez: el nuevo sustituye al anterior (no se apilan)
+  clearTimeout(toast.t);
+  toast.t = setTimeout(() => d.remove(), 2600);
 }
