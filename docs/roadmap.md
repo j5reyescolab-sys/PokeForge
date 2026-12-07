@@ -69,6 +69,16 @@ Detalle y criterios de aceptación de las fases en `auditoria.md`. ❓ = necesit
 - [ ] «Borrar partida» con la confirmación propia (`confirmSteps`) en vez de `confirm()`.
 - [ ] Respetar `prefers-reduced-motion`; sonido.
 
+**Forja avanzada**
+- [ ] Filtro de Habilidad (no hay habilidades todavía; sale con el sistema de habilidades).
+- [ ] Validación en servidor de IV/naturaleza y del límite de 10 (hace falta la Fase 6: el juego es
+  estático; ahora solo se sanea al cargar/importar).
+- [ ] Forja múltiple (varias posiciones): hoy la forja crea de una en una; si se añade, cada
+  resultado ya viaja con su propio `u`, IV, naturaleza y bloqueo, y `searchRoute` vale por criatura.
+- [ ] Resumen con filtros en verde también en el panel «Forjado» (ahora solo en el almacén) y
+  comparar criaturas del PC/equipo (ahora solo las acumuladas).
+- [ ] ❓ «Extravagante» no existe: el juego tiene «Amable» (sube DfE, baja Def) en su lugar.
+
 **Entrenador**
 - [ ] ❓ Más cosméticos (tienda con oro/💎, premios de rutas perfectas o de modos).
 - [ ] Animaciones del entrenador dentro de la arena (ahora: cabecera, VS, paneles, perfil).

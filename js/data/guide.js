@@ -20,6 +20,11 @@ const GUIDE = [
     'Cada bicho aprende movimientos al subir de nivel y lleva 4. En cada turno usa el que más daña.',
     'Ficha → 🧬 Info → «Elegir movimientos» para escoger los 4 (o déjalos en automático).',
     'Los de su tipo pegan ×1,5. Algunos suben tus stats o bajan los del rival durante la oleada.'] },
+  { t: '🔎 Búsqueda y acumuladas', l: [
+    'Forja Nv. → 🔎 Búsqueda: pide IV mínimos, naturalezas, rol, shiny… y guárdala como perfil.',
+    '🎯 Activar búsqueda: cada criatura forjada se comprueba; si cumple, aviso dorado y se 🔒 bloquea.',
+    '📦 Acumular: en vez de liberar, guarda hasta 10 en «Criaturas acumuladas» (nada se sustituye).',
+    'Desde ahí: ver, comparar 2-4 (IV, stats y rol), pasar a la colección, bloquear o descartar.'] },
   { t: '♻ Líneas llenas', l: [
     'Máx. por línea evolutiva = sus etapas: 1, 2 o 3 (equipo + PC).',
     'Con hueco, lo forjado entra solo al PC.',

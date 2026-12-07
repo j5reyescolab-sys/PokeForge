@@ -44,9 +44,7 @@ function autoDecide(m) {
     else showReplaced(worst, m);
     return;
   }
-  S.gold += sellPrice(m); const xp = releaseXp(m);
-  logAuto(m, `liberada ${relText(m, xp)}`, 'no');
-  renderTop();
+  releaseOrHold(m); // con «Acumular» y hueco, al almacén (forge/hold.js); si no, se libera
 }
 
 function replaceMon(old, m) {

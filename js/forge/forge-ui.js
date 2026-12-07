@@ -35,8 +35,12 @@ function showUpgrade() {
     <div class="small">Ahora: IV mínimo ≥${forgeStats(lv).ivPct}%</div>
     <div id="ftable" class="cmp up" style="text-align:left;font-weight:500;font-size:13px" hidden>${rows}</div>
     <div class="row">${act}<button class="sec" id="ui">ℹ Información</button>
+      <button class="sec" id="uf">🔎 Búsqueda${activeProf() ? ' 🎯' : ''}</button>
+      <button class="sec" id="uh">📦 ${S.hold.length}/${HOLD_MAX}</button>
       <button class="sec" id="ux">Cerrar</button></div>`, true, pend);
   $('#ux').onclick = closeModal;
+  $('#uf').onclick = () => openFilters();
+  $('#uh').onclick = () => showHold();
   $('#ui').onclick = () => { $('#ftable').hidden = !$('#ftable').hidden; dockModal(); };
   if ($('#uy')) $('#uy').onclick = () => {
     if (S.gold < c) return toast(`Necesitas ${c} oro`);
@@ -102,9 +106,8 @@ function showForge(m) {
   if (countSp(m.s) < maxSp(m.s)) return autoCapture(m);
   const worst = worstToReplace(m);
   if (!worst) {
-    S.gold += sellPrice(m); const xp = releaseXp(m);
-    save(); renderTop(); renderTeam();
-    logAuto(m, `liberada: no mejora a ninguno (${relText(m, xp)})`, 'no');
+    releaseOrHold(m, 'no mejora a ninguno'); // forge/hold.js
+    save();
     return;
   }
   modal(`<h3 class="${m.sh ? 'shinyT' : ''}">${trDuoHtml(m.sh ? 'cheer' : 'pop')}
@@ -116,7 +119,13 @@ function showForge(m) {
         <small>(libera la nueva: +${sellPrice(m)}💰 +${releaseXpAmt(m)} EXP)</small></button>
       <button class="grn" id="kw">Capturar al mejor<br>
         <small>(libera el antiguo: +${sellPrice(worst)}💰 +${releaseXpAmt(worst)} EXP)</small></button>
+      ${holdFull() ? '' : `<button class="sec" id="ka">📦 Acumular<br>
+        <small>(la guardas en el almacén ${S.hold.length}/${HOLD_MAX})</small></button>`}
     </div>`, true);
+  if ($('#ka')) $('#ka').onclick = () => { // a Criaturas acumuladas, sin liberar nada
+    if (holdAdd(m)) logAuto(m, `acumulada (${S.hold.length}/${HOLD_MAX})`, 'up');
+    save(); closeModal();
+  };
   if (m.sh) $('#modal .box').classList.add('shinyBox');
   $('#kw').onclick = () => { replaceMon(worst, m); save(); renderTop(); closeModal(); };
   $('#kr').onclick = () => { // se queda el antiguo: la nueva se libera (oro + EXP)

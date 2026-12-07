@@ -42,6 +42,10 @@ function migrate(d) {
   s.tr = { xp: clampN(tr.xp, 0, 1e9, 0), look: {} };
   Object.keys(lk).forEach(k => { s.tr.look[k] = intN(lk[k], 0, 9, 0); });
   s.pal = intN(d.pal, 0, 1e9, 0);
+  const fg = isObj(d.fg) ? d.fg : {};
+  const prof = (Array.isArray(fg.prof) ? fg.prof : []).filter(isObj).slice(0, FG_MAX_PROF).map(cleanProf);
+  s.fg = { prof, act: intN(fg.act, -1, prof.length - 1, -1), lock: fg.lock !== false,
+    stop: !!fg.stop, hold: !!fg.hold };
   s.mz = nums(s.mz, 3, 0, ZONES.length - 1);
   s.done = [0, 1, 2].map(i => !!(Array.isArray(d.done) && d.done[i]));
   Object.assign(s, {
@@ -70,8 +74,9 @@ function cleanMons(s) {
     return true;
   });
   s.team = fix(s.team); s.pc = fix(s.pc);
+  s.hold = fix(s.hold).slice(0, HOLD_MAX); // criaturas acumuladas (forge/hold.js)
   s.uid = Math.max(intN(s.uid, 1, 1e12, 1), top + 1);
-  s.team.concat(s.pc).forEach(m => { if (!m.u) m.u = s.uid++; });
+  s.team.concat(s.pc, s.hold).forEach(m => { if (!m.u) m.u = s.uid++; });
   if (s.team.length > TEAM_MAX) s.pc.push(...s.team.splice(TEAM_MAX));
   if (!s.team.length && s.pc.length) s.team.push(s.pc.shift());
 }

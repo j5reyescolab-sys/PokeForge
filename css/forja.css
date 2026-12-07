@@ -1,0 +1,39 @@
+/* Forja avanzada: panel de búsqueda, almacén de criaturas acumuladas y comparación */
+.ffbox{overflow-y:auto;max-height:92dvh}
+.ffbox details{margin:6px 0;border:1px solid #fff2;border-radius:8px;padding:4px 8px}
+.ffbox summary{cursor:pointer;font-weight:700;font-size:13px}
+.ffprof{flex-wrap:wrap}.ffprof button{padding:3px 8px;font-size:12px}
+#ffname{width:100%;margin:4px 0;padding:6px;border-radius:6px}
+.ffcount{margin:4px 0;font-size:13px;padding:4px 8px;border-radius:6px;background:#ffffff12}
+.ffiv{display:grid;grid-template-columns:5.5em 1fr 2.4em;align-items:center;gap:6px;font-size:12px}
+.ffiv input{width:100%;accent-color:var(--grn)}.ffiv b{text-align:right}
+.ffopt{display:grid;gap:3px;font-size:12px;margin:6px 0}.ffopt label{display:flex;gap:6px}
+.ffnat td{padding:2px;font-size:9px;cursor:pointer;text-align:center;border:1px solid #fff2}
+.ffnat td b{display:block;font-size:10px}.ffnat td i{display:block;font-style:normal;color:var(--mut)}
+.ffnat td.sel{background:#2f9a4a88;outline:2px solid var(--grn)}.ffnat td.neu{opacity:.75}
+/* Almacén */
+.holdcnt{font-size:15px;margin:2px 0}.holdcnt.full b,.holdcnt span{color:#ff7a7a}
+.rcgrid{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0}
+.rc{position:relative;background:var(--pn2);border:2px solid #fff2;border-radius:10px;
+  padding:4px 6px;font-size:11px;cursor:pointer;min-width:0}
+.rc.hit{border-color:#ffd84a;box-shadow:0 0 8px #ffd84a88;animation:hitp 1.6s infinite alternate}
+.rc.sel{outline:2px dashed #4a9cff;outline-offset:1px}
+.rch{display:flex;align-items:center;gap:4px}.rch .spr{width:40px;height:40px;flex:none}
+.rcn{min-width:0}.rcn b{font-size:12px}
+.rcsel{position:absolute;right:2px;top:2px;padding:0 4px;font-size:14px;background:none}
+.rcr{margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rct.ok b{color:var(--grn)}
+.rciv{display:grid;grid-template-columns:repeat(6,1fr);gap:2px;margin-top:3px;text-align:center}
+.rciv i{font-style:normal;background:#ffffff10;border-radius:4px;padding:1px 0;font-size:11px}
+.rciv i small{display:block;font-size:8px;color:var(--mut)}
+.rciv i.ok{background:#2f9a4a;color:#fff;font-weight:700}
+@keyframes hitp{to{box-shadow:0 0 14px #ffd84a}}
+#autolog .hit{border-left:3px solid #ffd84a;background:#4a3a0acc;font-weight:700;color:#ffe08a}
+/* Comparación */
+.cmpwrap{overflow-x:auto}
+.cmpn{width:100%;border-collapse:collapse;font-size:11px;text-align:center}
+.cmpn th{text-align:left;font-weight:600;color:var(--mut);padding:2px 3px;white-space:nowrap}
+.cmpn thead th,.cmpn tr:first-child th{text-align:center}
+.cmpn td{padding:2px 3px;border-top:1px solid #fff1}
+.cmpn .spr{width:36px;height:36px}.cmpn td.best{color:var(--grn);font-weight:700}
+@media (prefers-reduced-motion:reduce){.rc.hit{animation:none}}

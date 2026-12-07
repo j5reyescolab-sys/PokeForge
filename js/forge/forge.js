@@ -45,6 +45,7 @@ function forge() {
   const m = makeMon(s, lv, { minIv, shiny });
   markDex(m);
   renderTop();
+  if (searchRoute(m)) { save(); return; } // búsqueda activa (forge/search.js)
   if (S.auto) autoDecide(m);
   else if (countSp(m.s) < maxSp(m.s)) autoCapture(m); // con hueco en la línea: se captura sola
   else showForge(m); // línea llena: hay que decidir

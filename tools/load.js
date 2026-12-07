@@ -5,7 +5,8 @@ const root = path.join(__dirname, '..');
 const FILES = ['data/config', 'data/types', 'data/species', 'data/moves', 'creatures/sprites',
   'creatures/statcalc', 'creatures/roles', 'creatures/learn', 'creatures/creature', 'battle/attack',
   'data/zones', 'map/mapdata', 'data/encounters', 'battle/bosses', 'battle/rewards',
-  'trainer/trainer'];
+  'trainer/trainer', 'core/util', 'core/state', 'core/migrate', 'forge/forge', 'forge/filters',
+  'forge/hold'];
 
 function loadGame() {
   const ctx = { console, Math };
@@ -15,7 +16,9 @@ function loadGame() {
       .replace(/^(const|let) /gm, 'var '), ctx, { filename: f });
   }
   vm.runInContext('var S = { team: [], pc: [], uid: 1 }; var sum = a => a.reduce((x, y) => x + y, 0);'
-    + 'var rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));', ctx);
+    + 'var rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));'
+    + 'var B = null, toast = () => {}, logAuto = () => {}, logLine = () => {}, renderTop = () => {},'
+    + 'renderTeam = () => {}, save = () => {}, FD = () => S.farm;', ctx);
   return ctx;
 }
 

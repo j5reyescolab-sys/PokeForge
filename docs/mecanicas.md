@@ -422,3 +422,26 @@
 - **Dónde se ve**: cabecera del combate (`renderWho`), Perfil, PC (colección), paneles de
   forja (mejorar y forjado), pantalla VS. Animaciones: espera (balanceo), aparición (`pop`),
   selección (`jump`) y celebración (`cheer`, al vencer jefes, subir de nivel o shiny).
+
+## Forja avanzada: búsqueda, bloqueo y criaturas acumuladas (`forge/filters.js`, `search.js`, `hold.js`, `ui/forgefilter.js`, `holdui.js`, `holdcmp.js`; pruebas `tools/test-forge.js`)
+- La generación NO cambia: `forge()` sigue creando con `makeMon` (IV, naturaleza y shiny salen de ahí).
+  Todo lo nuevo solo LEE la criatura ya creada. (El juego es estático: no hay servidor que valide;
+  al cargar, `migrate.js` sanea IV 0-31, naturalezas 0-24, perfiles y almacén.)
+- **Perfiles de búsqueda** (`S.fg.prof`, máx. 10): IV total (0-186) y por stat (0-31), naturalezas
+  (una o varias, cuadrícula 5×5 con ▲/▼ de cada una), especie vista, tipo, rareza, shiny, rol y
+  nivel mínimo. `checkMon` da criterio a criterio true/false/null (no pedido). Habilidad: no existe.
+  Se abre en Forja Nv. → 🔎 Búsqueda; contador en vivo de cuántas tuyas cumplen.
+- **Búsqueda automática** (`S.fg.act`): cada forjada se comprueba (`searchRoute`). Si cumple: aviso
+  (toast + línea dorada del registro), 🔒 bloqueo automático (opción), ⏹ parar la forja Auto
+  (opción) y se guarda sin perderla: en su línea si cabe, si no en el almacén, y si todo está lleno
+  un panel te deja elegir (sustituir al peor no bloqueado, gestionar o soltar con confirmación).
+- **Criaturas acumuladas** (`S.hold`, `HOLD_MAX` = 10): con «📦 Acumular» activo, lo que la forja
+  iba a liberar (y las coincidencias con la línea llena) va al almacén; también el botón
+  «📦 Acumular» del panel de forja llena. Con 10/10 no entra nada más (aviso una vez) y nada se
+  sustituye. Acciones: ⬇ a la colección (respeta `maxSp`), 🔒/🔓, descartar (da oro/EXP; una
+  bloqueada no se descarta). Guardado con la partida, con `lk` y sus IV/naturaleza/shiny.
+- **Resumen de cada resultado**: imagen, nombre, naturaleza, rol, rareza, IV total, 6 IV (en verde
+  los que cumplen la búsqueda activa) y 🔒. «Solo coincidencias» filtra el almacén.
+- **Comparar** 2-4 acumuladas: IV y stats reales por stat, naturaleza, rol, % de perfección, IV de su
+  rol (`roleIvPct`) y aptitud para atacante físico / especial / tanque (`fitScore`, pesos por stat
+  con los stats reales): no decide solo por el IV total.
