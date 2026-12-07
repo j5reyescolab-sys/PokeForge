@@ -32,10 +32,15 @@ function autoDecide(m) {
     keep(m, isNew ? 'team' : 'pc');
     logAuto(m, isNew ? 'nueva, al equipo' : 'guardada en el PC', 'ok');
     if (isNew) showNew(m, S.team.includes(m) ? 'team' : 'pc');
+    else if (better) showBetter(best, m);
     return;
   }
   const worst = same.filter(x => !x.sh).sort((a, b) => ivScore(a) - ivScore(b))[0];
-  if (worst && (m.sh || ivScore(m) > ivScore(worst))) return replaceMon(worst, m);
+  if (worst && (m.sh || ivScore(m) > ivScore(worst))) {
+    replaceMon(worst, m);
+    if (better) showBetter(best, m);
+    return;
+  }
   S.gold += sellPrice(m); releaseXp(m);
   logAuto(m, `liberada +${sellPrice(m)}💰`, 'no');
   renderTop();

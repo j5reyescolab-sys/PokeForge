@@ -27,6 +27,14 @@ function showNew(m, where) {
   $('#nw').onclick = closeModal;
 }
 
+// Auto: la nueva supera en IV a tu mejor ejemplar (ya guardada): comparación informativa
+function showBetter(best, m) {
+  modal(`<h3>⭐ ¡Mejor que tu mejor!</h3>${cmpPair(best, m, 'Tu mejor')}
+    <div class="small">Tienes ${countSp(m.s)}/${maxSp(m.s)} de esta línea</div>
+    <div class="row"><button id="bt">Vale</button></div>`, true);
+  $('#bt').onclick = closeModal;
+}
+
 // Con el máximo de la línea: el peor ejemplar si la nueva lo supera (si no, null)
 function worstToReplace(m) {
   if (countSp(m.s) < maxSp(m.s)) return null;
