@@ -21,17 +21,18 @@ function fighter(m) {
 
 function waveFoes() {
   if (FARMRUN) return farmFoes(); // jefe de la granja
-  const z = ZONES[S.zone];
+  const z = ZONES[S.zone], md = MODES[S.mode];
+  const up = l => Math.min(100, Math.round(l * md.lv)); // modos difíciles: rivales de más nivel
   if (S.wave === 10) {
-    return z.boss.team.map(([s, l]) => makeMon(s, l, { minIv: BOSS_MIN_IV, shiny: 0 }));
+    return z.boss.team.map(([s, l]) => makeMon(s, up(l), { minIv: Math.max(BOSS_MIN_IV, md.iv), shiny: 0 }));
   }
   const n = S.wave > 6 && !z.solo ? 2 : 1, foes = [];
   for (let i = 0; i < n; i++) {
     const t = (S.wave - 1) / 8;
     const lv = Math.round(z.lv[0] + (z.lv[1] - z.lv[0]) * t) + rnd(-1, 0);
-    const L = Math.max(2, lv);
+    const L = up(Math.max(2, lv));
     const s = pickSpecies(z.pool);
-    foes.push(makeMon(s, L, { shiny: 0 }));
+    foes.push(makeMon(s, L, { minIv: md.iv, shiny: 0 }));
   }
   return foes;
 }

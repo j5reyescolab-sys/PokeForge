@@ -250,4 +250,6 @@
   pelean ni ganan EXP (`f.off`, `modeOk`). Hace falta ≥1 válida para entrar al modo.
 - Avance propio por modo: `S.mz[modo]` (zona más lejana) y `S.zone`; `S.maxZone` = el mejor de todos
   (forja, Dex, offline). Un modo se abre al vencer al jefe de la última zona del anterior (`S.done[]`).
+- Idea: en Difícil/Experto juegas con las criaturas que ya capturaste (por eso importan los mejores IV
+  en cada etapa). Rivales más duros: nivel x`lv` (1.2 / 1.4, tope 100) e IV mín. `iv` (10 / 20).
 - Pendiente: recompensas/motivo de los modos difíciles (el usuario lo decidirá).

@@ -1,10 +1,10 @@
 // Modos de aventura (dificultad): 0 normal (todas las etapas), 1 difícil (hasta 2.ª etapa),
 // 2 experto (solo 1.ª etapa). Cada modo tiene su propio avance (S.mz); S.maxZone = el mejor de todos
-// (lo usan la forja, el Dex y las recompensas offline). Un modo se abre al terminar el anterior.
+// lv/iv = escalado de los rivales (más nivel y IV mínimo) en ese modo. (lo usan la forja, el Dex y las recompensas offline). Un modo se abre al terminar el anterior.
 const MODES = [
-  { n: 'Normal', d: 'Todas las criaturas', st: 3 },
-  { n: 'Difícil', d: 'Hasta la 2.ª etapa', st: 2 },
-  { n: 'Experto', d: 'Solo 1.ª etapa', st: 1 },
+  { n: 'Normal', d: 'Todas las criaturas', st: 3, lv: 1, iv: 0 },
+  { n: 'Difícil', d: 'Hasta la 2.ª etapa; rivales +20 % nivel e IV ≥10', st: 2, lv: 1.2, iv: 10 },
+  { n: 'Experto', d: 'Solo 1.ª etapa; rivales +40 % nivel e IV ≥20', st: 1, lv: 1.4, iv: 20 },
 ];
 
 const modeOk = m => FARMRUN || stageOf(m.s) + 1 <= MODES[S.mode].st; // ¿puede pelear en este modo?
