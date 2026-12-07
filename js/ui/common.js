@@ -132,9 +132,9 @@ function closeModal() {
 
 function statRow(m, st, i) {
   const w = m.iv[i] / 31 * 100;
-  return `<tr><td class="${natCls(m, i)}">${STAT_NAMES[i]}${natMark(m, i)}</td><td>${st[i]}</td>
+  return `<tr><td class="${natCls(m, i)}">${STAT_NAMES[i]}${natMark(m, i)}</td><td class="pw">${st[i]}</td>
     <td><div class="ivb"><i style="width:${w}%"></i></div></td>
-    <td>${m.iv[i]}</td><td class="ev">+${m.ev[i]}</td></tr>`;
+    <td class="ivn">${m.iv[i]}</td><td class="ev">+${m.ev[i]}</td></tr>`;
 }
 
 // Barra azul de EXP hacia el siguiente nivel (va bajo la de vida)
@@ -152,6 +152,7 @@ function monCard(m) {
   return `<div class="card">${img(m, 'big')}<div>
     <b>${m.sh ? '✨' : ''}${SPECIES[m.s].n}</b> Nv.${m.lv} ${rarTag(m.s)} ${typeTags(m.s)}
     ${xpBar(m)}<div class="small xpt">${xpText(m)}</div>
-    <div class="small">Naturaleza ${natLabel(m)} · <b>Poder ${power(m)}</b></div>
-    <table><tr class="ivh"><td colspan="2"></td><td colspan="2">IV ${ivPct(m)}%</td><td></td></tr>${rows}</table></div></div>`;
+    <div class="small">Naturaleza ${natLabel(m)}</div>
+    <table><tr class="ivh"><td colspan="2" class="pw">Poder ${power(m)}</td><td colspan="2"
+      class="ivn">IV ${ivPct(m)}%</td><td></td></tr>${rows}</table></div></div>`;
 }
