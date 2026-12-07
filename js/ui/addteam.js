@@ -5,8 +5,8 @@ function showAddToTeam() {
   if (!$('#modal').hidden) return; // hay otro panel abierto (p. ej. una criatura recién forjada)
   const list = S.pc.slice().sort((a, b) => power(b) - power(a)).slice(0, 30);
   if (!list.length) return toast('Aún no hay bichos en el PC: forja más con ⚒ FORJAR');
-  const cells = list
-    .map(m => slotHtml(m, SPECIES[m.s].n, `Nv.${m.lv} · ${ivPct(m)}%`)).join('');
+  const sub = m => `Nv.${m.lv} · ${ivPct(m)}%`;
+  const cells = list.map(m => slotHtml(m, SPECIES[m.s].n, sub(m))).join('');
   modal(`<h3>Añadir al equipo (${S.team.length}/${TEAM_MAX})</h3>
     <div class="small">Toca un bicho para ponerlo en tu equipo. Salen primero los más fuertes del PC.
       Para elegir otro, ve a la pestaña PC.</div>

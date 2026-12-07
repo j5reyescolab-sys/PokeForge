@@ -88,20 +88,25 @@ function banner() {
   setTimeout(() => d.remove(), 1800);
 }
 
-// Combate siempre centrado entre la barra del equipo y donde queda el panel de forja
-// (altura fija PANEL_H), esté abierto o cerrado: así no se mueve al abrir/cerrar
-const PANEL_H = 320; // alto real del panel de forjado (tarjetas compactas + botones)
+// Hueco que se deja abajo con el panel de forja CERRADO (≈ lo que mide el panel): así el combate
+// queda en la parte media-alta y apenas se mueve al abrirlo
+const PANEL_H = 320;
 
+// Combate centrado entre la barra del equipo y ese hueco. Con un panel de forja ABIERTO la arena
+// se acorta lo que mide el panel (body.panelopen), así que el panel queda DEBAJO del combate sin
+// tapar nada. La posición base se lee con offsetTop (no depende de la transformación)
 function centerCombat() {
-  const al = $('#al');
-  if (!al || !$('#team').offsetHeight) return;
-  const cur = parseFloat(al.dataset.dy) || 0;
-  const r = al.getBoundingClientRect();
+  const al = $('#al'), fld = $('.field');
+  if (!al || !fld || !$('#team').offsetHeight) return;
   const ar = $('#arena').getBoundingClientRect();
-  const top = Math.max($('#team').getBoundingClientRect().bottom,
-    ar.top + ar.height * 0.35 + 24); // por debajo del cartel de oleada
-  const panelTop = ar.bottom - 8 - PANEL_H;
-  const dy = Math.round((top + panelTop) / 2 - ((r.top - cur) + (r.bottom - cur)) / 2);
+  const h = al.offsetHeight, base = fld.getBoundingClientRect().top + al.offsetTop;
+  const cl = document.body.classList;
+  const open = cl.contains('panelopen') && !cl.contains('away');
+  const bottom = ar.bottom - 8 - (open ? 0 : Math.min(PANEL_H, ar.height * 0.5));
+  const low = ar.top + ar.height * 0.35 + 24; // por debajo del cartel de oleada
+  const top = Math.max($('#team').getBoundingClientRect().bottom + 4,
+    open ? Math.min(low, bottom - h) : low);
+  const dy = Math.round((top + bottom) / 2 - (base + h / 2));
   for (const id of ['al', 'en']) {
     const el = $('#' + id);
     el.dataset.dy = dy;

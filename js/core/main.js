@@ -56,7 +56,7 @@ function init() {
   startLoops();
   const sw = 'serviceWorker' in navigator && location.protocol.startsWith('http');
   if (sw) {
-    // Si ya había una versión instalada, al llegar una nueva se recarga sola (si no hay panel abierto)
+    // Si ya había una versión instalada, al llegar una nueva se recarga sola (sin panel abierto)
     const had = !!navigator.serviceWorker.controller;
     navigator.serviceWorker.addEventListener('controllerchange', () => {
       if (had && $('#modal').hidden) location.reload();

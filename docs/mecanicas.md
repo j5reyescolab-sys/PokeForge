@@ -43,9 +43,13 @@
   vida completa (recién llegado). `keepHp`/`startWave(fresh)` en `battle.js`. No aplica a la granja.
 - Panel de forja (`modal(..., true)`, clase `#modal.top`): compacto y sin scroll (altura libre,
   sprite 52px). `centerCombat` (en cada `renderBattle` y al redimensionar) deja el combate
-  siempre centrado entre el cartel de oleada (el cartel `.banner` está al 26% de la arena; el cartel de zona nueva, al 35%;
-  el combate se coloca por debajo del 35%) y el hueco del panel (`PANEL_H`), abierto o cerrado:
-  no se mueve al abrir/cerrar. **Móvil (≤500px)**: el combate se
+  centrado entre el cartel de oleada (el cartel `.banner` está al 26% de la arena; el cartel de zona nuevo, al 35%;
+  el combate se coloca por debajo del 35%) y un hueco `PANEL_H` (320 px) al fondo si el panel está
+  cerrado. **Con el panel abierto la arena se acorta lo que mide el panel** (`body.panelopen` +
+  `--panel-h`, fijado en `dockModal`): el resumen queda **debajo del combate** y no lo tapa; el
+  combate sube solo lo justo. En pantallas bajas (alto < 730 px) el resumen oculta la tabla de
+  stats para dejar sitio al combate. Al redimensionar con el panel abierto se vuelve a acoplar.
+  **Móvil (≤500px)**: el combate se
   coloca igual que en el ordenador (mismo `centerCombat`, sin reglas propias de posición); solo
   cambian los tamaños: estilos compactos (cabecera, barra de oleada, equipo, botones de forja) en el
   bloque `@media(max-width:500px)` de `css/style.css`.
@@ -64,8 +68,8 @@
   **Liberar la nueva**. Si la nueva no mejora a nadie, **no se enseña**: se libera sola (+oro) con
   un aviso. Tarjetas compactas. Los paneles
   "top" (forjado, mejora de forja) se apoyan justo encima de la barra de forja
-  (`dockModal` en `ui/common.js`); el combate no se encoge y la barra queda libre. `centerCombat` (`battle-ui.js`) centra
-  los bichos entre el cartel de oleada y el panel; `PANEL_H` (292) = alto del panel de forjado. Especie nueva: tarjeta única.
+  (`dockModal` en `ui/common.js`); la arena se acorta lo que mide el panel (nunca lo tapa) y la barra
+  queda libre. `centerCombat` (`battle-ui.js`) recoloca los bichos. Especie nueva: tarjeta única.
 - **Cómo entran los bichos al equipo (jugador nuevo)**: al forjar, una especie **nueva** entra sola al
   equipo si hay hueco (`autoCapture`, forge.js); las repetidas van al PC. Los huecos «+» libres del
   equipo se pueden **pulsar** (`showAddToTeam`, `ui/addteam.js`): abre una lista de los 30 más

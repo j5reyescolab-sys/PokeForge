@@ -59,29 +59,42 @@ function modal(html, top = false) {
     stash = md.firstElementChild; // se conserva con sus eventos
   }
   md.classList.toggle('top', top);
+  document.body.classList.toggle('panelopen', top);
   $('#modal').style.paddingBottom = '';
   $('#modal').innerHTML = `<div class="box">${html}</div>`;
   $('#modal').hidden = false;
   if (top) dockModal();
+  else centerCombat();
 }
 
-// El panel "top" se apoya justo encima de la barra de forja (sin taparla). El combate NO se
-// mueve ni se encoge: el panel solo cubre la parte baja del campo, donde no hay bichos
+// El panel "top" se apoya justo encima de la barra de forja (sin taparla) y el combate se
+// acorta lo que mide el panel (--panel-h, ver body.panelopen en el CSS): queda debajo del combate
 function dockModal() {
   const md = $('#modal');
   md.style.paddingBottom = innerHeight - $('#bottom').getBoundingClientRect().top + 4 + 'px';
+  const h = md.querySelector('.box').getBoundingClientRect().height;
+  document.documentElement.style.setProperty('--panel-h', Math.round(h + 8) + 'px');
+  centerCombat();
 }
+
+// Si cambia el tamaño (girar el móvil...) con un panel de forja abierto, se vuelve a acoplar
+addEventListener('resize', () => {
+  if (document.body.classList.contains('panelopen') && !$('#modal').hidden) dockModal();
+});
 
 function closeModal() {
   const md = $('#modal');
   if (stash) { // vuelve el panel de forja que estaba pendiente
     md.classList.add('top');
+    document.body.classList.add('panelopen');
     md.replaceChildren(stash);
     stash = null;
     dockModal();
     return;
   }
   md.hidden = true;
+  document.body.classList.remove('panelopen');
+  centerCombat();
   const cur = $('nav .on');
   // PC y Granja se repintan al cerrar un panel (equipo/guardadas/objetos cambian)
   if (cur && ['pc', 'farm'].includes(cur.dataset.s)) screen(cur.dataset.s);

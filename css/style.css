@@ -293,6 +293,9 @@ td.nu,td.nd{white-space:nowrap}
   padding:12px;
 }
 #modal[hidden],#panel[hidden],body.away #modal.top{display:none}
+/* Panel de forja abierto: la arena se acorta lo que mide el panel, que queda debajo del combate */
+body.panelopen:not(.away) #arena{margin-bottom:var(--panel-h,0)}
+@media(max-height:729px){#modal.top table{display:none}} /* pantallas bajas: resumen sin tabla */
 #modal.top{
   background:none;
   pointer-events:none;
