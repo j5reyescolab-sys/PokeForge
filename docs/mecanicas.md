@@ -76,7 +76,7 @@
   fuertes del PC y pulsar uno lo mete en el equipo. Laten (clase `.can`) si hay bichos en el PC. La
   primera vez que un bicho va al PC con huecos libres sale un aviso 💡 (`teamTip`, `S.tipTeam`).
   Desde el PC se sigue pudiendo con la ficha → «Toca un hueco del equipo». En la pestaña PC,
-  el cuadro «Equipo» también muestra los huecos «+» libres (laten si hay bichos): tocarlos abre
+  el cuadro «Equipo» queda fijado arriba (`position:sticky`) al bajar por los bichos guardados, para poder arrastrar/intercambiar sin subir, y también muestra los huecos «+» libres (laten si hay bichos): tocarlos abre
   el mismo selector (`showAddToTeam`). Además se arrastran bichos (ratón; dedo con pulsación
   de 250 ms) entre «Equipo» y «Pokédex · guardadas» (`screens/pc-drag.js`); el botón de la
   ficha es «Mover al PC». **Intercambiar** (equipo ↔ PC) de dos formas: arrastrando un bicho
