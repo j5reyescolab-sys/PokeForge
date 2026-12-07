@@ -7,6 +7,10 @@
   y `tabla naturaleza/`: material externo, solo en el PC local. En la nube no existen.
 
 ## Subir cambios (PC)
+**Regla: cada cambio se sube a `main` al terminarlo, sin preguntar** (autorizado por el usuario).
+Orden: verificar → subir `APP_VERSION` (si cambió algo del juego) → commit en español con
+`Co-Authored-By` → push → comprobar en Pages. En la terminal de Claude `git` no está en el PATH:
+usar `C:\Program Files\Git\cmd\git.exe -C E:\PokeForge …`.
 ```
 git add -A
 git commit -m "mensaje"
