@@ -81,6 +81,9 @@ header{display:flex;gap:6px;padding:8px;padding-top:max(8px,env(safe-area-inset-
 @keyframes bob{to{translate:0 -4px}}
 .hp{height:8px;background:#0008;border:2px solid #000;border-radius:4px;overflow:hidden}
 .hp i{display:block;height:100%;background:var(--grn);transition:width .2s}
+.xp{height:5px;background:#0008;border:1px solid #000;border-radius:3px;overflow:hidden;margin-top:2px}
+.xp i{display:block;height:100%;background:#3aa0ff;transition:width .3s}
+.xpt{margin:1px 0 3px}
 .nm{font-size:13px;font-weight:600;margin:3px 0;text-shadow:0 1px 2px #000a}
 .dots{display:flex;gap:3px;justify-content:center;margin-top:4px}
 .dots b{width:8px;height:8px;border-radius:50%;background:var(--red);border:1px solid #000}
@@ -98,13 +101,13 @@ header{display:flex;gap:6px;padding:8px;padding-top:max(8px,env(safe-area-inset-
 }
 .dmg.sup{color:#ffd84a;font-size:26px}.dmg.low{color:#aaa}
 .banner{
-  position:absolute;top:35%;left:50%;z-index:9;transform:translate(-50%,-50%);
+  position:absolute;top:26%;left:50%;z-index:9;transform:translate(-50%,-50%);
   background:#000b;border:2px solid var(--acc);border-radius:10px;padding:8px 18px;
   font-size:20px;font-weight:700;text-align:center;pointer-events:none;
   animation:ban 1.8s forwards;
 }
 body.away .banner{display:none}
-.banner.zone{font-size:24px;border-color:#ffd84a;color:#ffd84a}
+.banner.zone{top:35%;font-size:24px;border-color:#ffd84a;color:#ffd84a}
 @keyframes ban{0%{opacity:0}15%,80%{opacity:1}100%{opacity:0}}
 @keyframes up{to{transform:translate(-50%,-40px);opacity:0}}
 #bottom{background:var(--pn);padding:8px}
@@ -233,6 +236,24 @@ td.nu,td.nd{white-space:nowrap}
 .pcf select{flex:1;min-width:0;padding:6px;border-radius:6px;background:var(--pn2);color:inherit;
   border:1px solid #000}
 @media(min-width:700px){.teamBox .grid{grid-template-columns:repeat(6,1fr)}}
+/* Móvil (≤500px): todo más compacto; criaturas abajo; forja y botones más pequeños */
+@media(max-width:500px){
+  header{gap:4px;padding:6px;padding-top:max(6px,env(safe-area-inset-top))}
+  .res{font-size:12px;padding:3px 6px;border-radius:6px}
+  #stage{font-size:16px;padding-top:3px}
+  #stage small{font-size:11px}
+  .prog{height:6px;margin:3px 32%}
+  #team{gap:3px;padding:4px}
+  #team .slot .spr{max-width:34px}
+  .field{align-items:flex-end;padding-top:0;padding-bottom:4%}
+  .side .spr{max-width:68px}
+  .nm{font-size:12px;margin:2px 0}
+  #bottom{padding:6px}
+  .forgeRow{gap:5px;margin-top:5px}
+  button,.btn{font-size:13px;padding:4px 6px;border-bottom-width:4px;border-radius:8px}
+  #forge{font-size:17px}
+  button small{font-size:10px}
+}
 .zone{
   background:var(--pn);
   border:2px solid;

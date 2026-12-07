@@ -7,6 +7,7 @@ function newState() {
     team: [], pc: [], dex: {}, uid: 1, teamNo: 1, teams: {},
     farm: { inv: { candy: 0, mint: 0 }, tier: {}, used: {}, day: '' },
     auto: false, autoMin: 60, last: 0,
+    hp: {}, // vida arrastrada entre oleadas {uid: vida} (ver keepHp en battle.js)
   };
 }
 

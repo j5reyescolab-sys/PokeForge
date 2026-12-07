@@ -33,10 +33,13 @@ function bindTeam() {
   };
 }
 
-// Bolita roja: repartir EXP a esta criatura aunque no esté peleando
+// Bolita roja: repartir EXP a esta criatura aunque no esté peleando. Solo una a la vez:
+// al activarla en una, se quita de la que la tenía
 function toggleShare(i) {
   const m = S.team[i]; if (!m) return;
-  m.xs = !m.xs;
+  const on = !m.xs;
+  S.team.forEach(f => { f.xs = false; });
+  m.xs = on;
   save(); renderTeam();
 }
 

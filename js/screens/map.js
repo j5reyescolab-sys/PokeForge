@@ -18,7 +18,7 @@ SCREENS.map = {
       const i = +e.dataset.z;
       if (i > S.maxZone) return;
       S.zone = i; S.wave = 1;
-      save(); startWave(); screen('game');
+      save(); startWave(true); screen('game'); // cambiar de ruta revive al equipo
     });
   },
 };

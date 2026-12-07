@@ -43,6 +43,7 @@ function modal(html, top = false) {
   $('#modal').innerHTML = `<div class="box">${html}</div>`;
   $('#modal').hidden = false;
   if (top) dockModal();
+  centerCombat(); // en móvil el combate sube al abrir el panel
 }
 
 // El panel "top" se apoya justo encima de la barra de forja (sin taparla). El combate NO se
@@ -59,9 +60,11 @@ function closeModal() {
     md.replaceChildren(stash);
     stash = null;
     dockModal();
+    centerCombat();
     return;
   }
   md.hidden = true;
+  centerCombat(); // en móvil el combate baja al cerrar el panel
   const cur = $('nav .on');
   // PC y Granja se repintan al cerrar un panel (equipo/guardadas/objetos cambian)
   if (cur && ['pc', 'farm'].includes(cur.dataset.s)) screen(cur.dataset.s);
@@ -74,11 +77,21 @@ function statRow(m, st, i) {
     <td>${m.iv[i]}</td><td class="ev">+${m.ev[i]}</td></tr>`;
 }
 
+// Barra azul de EXP hacia el siguiente nivel (va bajo la de vida)
+const xpBar = m => `<div class="xp"><i style="width:${xpFrac(m) * 100}%"></i></div>`;
+
+function xpText(m) {
+  if (m.lv >= 100) return 'Nivel máximo';
+  if (m.lv >= levelCap()) return `Tope de la zona (Nv.${levelCap()}): sube de zona para seguir`;
+  return `Faltan ${xpNeed(m)} EXP para Nv.${m.lv + 1}`;
+}
+
 function monCard(m) {
   const st = stats(m);
   const rows = STAT_NAMES.map((_, i) => statRow(m, st, i)).join('');
   return `<div class="card">${img(m, 'big')}<div>
     <b>${m.sh ? '✨' : ''}${SPECIES[m.s].n}</b> Nv.${m.lv} ${rarTag(m.s)} ${typeTags(m.s)}
+    ${xpBar(m)}<div class="small xpt">${xpText(m)}</div>
     <div class="small">Naturaleza ${natLabel(m)} · IV ${ivPct(m)}%
       · Poder ${power(m)}</div>
     <table>${rows}</table></div></div>`;

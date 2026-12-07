@@ -3,6 +3,8 @@
 const DONATE_URL = 'https://ko-fi.com/';
 // Ritmo de progresión (ajustar aquí; ver docs/mecanicas.md "Ritmo")
 const XP_RATE = 0.06;       // multiplicador de EXP por KO
+const LV_POW = 3;           // peso de la diferencia de nivel en el daño: (nivelAtq/nivelDef)^LV_POW
+const LV_MUL = [0.15, 5];   // límites [mín, máx] de ese multiplicador de nivel
 const RELEASE_XP = 4;        // liberar un bicho da la EXP de este nº de KOs a su nivel
 const SAME_XP = 0.5;       // el del equipo de la misma familia que el rival caído gana este %
 const BENCH_XP = 0.5;     // los que no están peleando ganan este % de la EXP

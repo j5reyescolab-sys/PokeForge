@@ -36,11 +36,25 @@ function waveFoes() {
   return foes;
 }
 
-function startWave() {
+// Vida entre oleadas: nadie se revive hasta vencer a la 10 (jefe), caer todo el equipo o
+// cambiar de ruta. S.hp = {uid: vida}; sin entrada = vida completa (recién llegado al equipo)
+function keepHp() {
+  if (!B || FARMRUN) return;
+  S.hp = S.hp || {};
+  B.al.forEach(f => { S.hp[f.m.u] = f.hp; });
+}
+
+// fresh = true: revive a todos (empieza de cero)
+function startWave(fresh) {
+  if (!FARMRUN) { if (fresh) S.hp = {}; else keepHp(); }
   const foes = waveFoes();
   S.uid -= foes.length; // los rivales no consumen ids
   foes.forEach(f => { if (!S.dex[f.s]) S.dex[f.s] = 1; });
   B = { al: S.team.map(fighter), en: foes.map(fighter), ai: 0, ei: 0, t0: 0 };
+  if (!FARMRUN && S.hp) {
+    B.al.forEach(f => { const h = S.hp[f.m.u]; if (h !== undefined) f.hp = Math.min(h, f.st[0]); });
+    save();
+  }
   if (FARMRUN && FARMRUN.hp) { // granja: la vida se arrastra de una oleada a la siguiente
     B.al.forEach((f, i) => { f.hp = FARMRUN.hp[i] ?? f.hp; });
     B.ai = Math.max(0, B.al.findIndex(f => f.hp > 0));
@@ -61,7 +75,9 @@ function damage(a, d) {
   const A = phys ? a.st[1] : a.st[3], D = phys ? d.st[2] : d.st[4];
   const base = ((2 * a.m.lv / 5 + 2) * 60 * A / D) / 50 + 2;
   const roll = 0.85 + Math.random() * 0.15;
-  const dmg = Math.max(1, Math.floor(base * 1.5 * be * roll));
+  // Diferencia de nivel: un bicho mucho más bajo hace poco daño aunque tenga ventaja de tipo
+  const lvMul = Math.min(LV_MUL[1], Math.max(LV_MUL[0], (a.m.lv / d.m.lv) ** LV_POW));
+  const dmg = Math.max(1, Math.floor(base * 1.5 * be * roll * lvMul));
   return { dmg, e: be, t: best };
 }
 
@@ -131,7 +147,8 @@ function endWave(win) {
     if (boss) toast('El jefe te ha vencido. ¡Mejora tu equipo!');
     S.wave = 1;
   }
-  save(); renderTop(); renderTeam(); startWave();
+  save(); renderTop(); renderTeam();
+  startWave(boss || !win); // solo se revive al vencer al jefe o al caer todo el equipo
 }
 
 function bossBeaten() {

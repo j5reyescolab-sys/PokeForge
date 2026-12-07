@@ -3,7 +3,8 @@
 function sideHtml(f, list, cls) {
   if (!f) return '';
   const dots = list.map(x => `<b class="${x.hp > 0 ? '' : 'off'}"></b>`).join('');
-  return `<div class="hp"><i style="width:${f.hp / f.st[0] * 100}%"></i></div>
+  const xp = cls === 'flip' ? xpBar(f.m) : ''; // EXP solo de los aliados, bajo la vida
+  return `<div class="hp"><i style="width:${f.hp / f.st[0] * 100}%"></i></div>${xp}
     <div class="nm">${typeIcons(f.m.s)} ${SPECIES[f.m.s].n} Nv.${f.m.lv}</div>
     ${img(f.m, cls)}<div class="dots">${dots}</div>`;
 }
@@ -99,7 +100,11 @@ function centerCombat() {
   const ar = $('#arena').getBoundingClientRect();
   const top = Math.max($('#team').getBoundingClientRect().bottom,
     ar.top + ar.height * 0.35 + 24); // por debajo del cartel de oleada
-  const panelTop = ar.bottom - 8 - PANEL_H;
+  // En móvil, con el panel de forja cerrado, el combate baja al fondo; al abrirlo sube
+  const md = $('#modal');
+  const panelOpen = !md.hidden && md.classList.contains('top');
+  const low = matchMedia('(max-width:500px)').matches && !panelOpen;
+  const panelTop = low ? ar.bottom - 8 : ar.bottom - 8 - PANEL_H;
   const dy = Math.round((top + panelTop) / 2 - ((r.top - cur) + (r.bottom - cur)) / 2);
   for (const id of ['al', 'en']) {
     const el = $('#' + id);

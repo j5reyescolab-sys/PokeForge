@@ -54,11 +54,21 @@ function owned() { return S.team.concat(S.pc); }
 const sameLine = s => owned().filter(m => lineRoot(m.s) === lineRoot(s));
 const countSp = s => sameLine(s).length;
 
+// Progreso de EXP hacia el siguiente nivel: fracción 0-1 y EXP que falta
+const xpNeed = m => Math.max(0, (m.lv + 1) ** 3 - m.xp);
+const xpFrac = m => m.lv >= 100 ? 1
+  : Math.max(0, Math.min(1, (m.xp - m.lv ** 3) / ((m.lv + 1) ** 3 - m.lv ** 3)));
+
+// Nivel máximo ahora: en aventura, el tope de la zona actual; en granja, 100.
 // Subir de nivel NO evoluciona: la evolución es manual (evolveMon)
+const levelCap = () => (FARMRUN ? 100 : ZONES[S.zone].lv[1]);
+
+// La EXP que sobra por el tope se guarda: al pasar de zona, sube de nivel
 function gainXp(m, xp) {
   if (m.lv >= 100) return;
   m.xp += xp;
-  while (m.lv < 100 && m.xp >= (m.lv + 1) ** 3) m.lv++;
+  const cap = levelCap();
+  while (m.lv < cap && m.xp >= (m.lv + 1) ** 3) m.lv++;
 }
 
 // ¿Puede evolucionar ya? (tiene siguiente etapa y ha llegado a su nivel)

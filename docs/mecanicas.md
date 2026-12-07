@@ -12,6 +12,13 @@
   «Evolucionar» de la ficha (`evolveMon`, `ui/team.js`) pasa a la siguiente etapa. Las apariciones
   (combate, granja, forja) salen en su forma base. Las demás de la línea quedan como se capturaron.
 - Máx. 4 por línea evolutiva (`MAX_SPECIES`, cuenta equipo + PC). Equipo de 6.
+- **Tope de nivel por zona** (`levelCap` en `creature.js`): en aventura nadie pasa del nivel
+  máximo de la zona actual (`ZONES[S.zone].lv[1]`; Ruta 1 = 7, Dojo Psíquico = 52). La EXP
+  sobrante se guarda y sube de nivel al cambiar a una zona con tope mayor. En granja el tope es 100.
+  No baja el nivel de quien ya lo tenía por encima.
+- **Barra de EXP (azul)** hacia el siguiente nivel: `xpFrac`/`xpNeed` (`creature.js`), `xpBar`/
+  `xpText` (`ui/common.js`, clase `.xp`). Sale en la ficha (`monCard`, con «Faltan N EXP para Nv.X»
+  o el aviso de tope de zona) y en el combate bajo la barra de vida del aliado (no del rival).
 - Liberar da `sellPrice` = 10 + nivel·2 oro. Desde la ficha pide **doble confirmación**
   (`releaseAsk` en `ui/team.js` → `confirmSteps` en `ui/confirm.js`): ventana propia en la parte
   alta (`#cfm`), 2 pasos; cancelar en cualquiera no libera. No usa `confirm()` nativo.
@@ -19,16 +26,27 @@
 ## Combate (`js/battle/`)
 - Cada `TICK` (550 ms) atacan ambos; el más rápido primero.
 - Daño: físico o especial según Atq vs AtE; usa el tipo más eficaz; potencia 60, x1.5.
+  **Factor de nivel**: el daño se multiplica por `(nivelAtq/nivelDef)^LV_POW` (`config.js`,
+  `LV_POW`=3, acotado a `LV_MUL`=[0.15, 5]) en `damage()`. Simulado (ventaja de tipo ≥2x): Nv.35
+  vs 54 gana ~2.5 % (antes 27 %), 45 vs 54 ~24 %, 50 vs 54 ~59 %. Subir `LV_POW` = el nivel pesa más.
 - Animación (`battle-ui.js` `fireShot`): el atacante lanza un proyectil según el tipo usado
   (fuego 🔥, planta 🍃, agua 🫧; otros: orbe del color del tipo). Sprites de ≤ 50 px.
 - Pantalla: en la arena solo se ve el que pelea (sprite 80 px) y el rival. Arriba, bajo la
   barra de oleadas, está el equipo (`#team`, 6 casillas): toque = ese pelea (`switchTo`, solo si
   está vivo); pulsación larga (500 ms) = detalle/líder/PC. Activo resaltado, caídos grises.
 - Al caer el activo, pelea el primer vivo del equipo (por orden).
+- **La vida se arrastra entre oleadas**: los caídos siguen caídos y el daño no se cura hasta la
+  10 (jefe). Solo se revive a todos al vencer al jefe, al caer todo el equipo (vuelve a la
+  oleada 1) o al elegir otra ruta en el mapa. `S.hp = {uid: vida}` (se guarda); sin entrada =
+  vida completa (recién llegado). `keepHp`/`startWave(fresh)` en `battle.js`. No aplica a la granja.
 - Panel de forja (`modal(..., true)`, clase `#modal.top`): compacto y sin scroll (altura libre,
   sprite 52px). `centerCombat` (en cada `renderBattle` y al redimensionar) deja el combate
-  siempre centrado entre el cartel de oleada (35% de la arena) y el hueco del panel (`PANEL_H`), abierto o cerrado:
-  no se mueve al abrir/cerrar.
+  siempre centrado entre el cartel de oleada (el cartel `.banner` está al 26% de la arena; el cartel de zona nueva, al 35%;
+  el combate se coloca por debajo del 35%) y el hueco del panel (`PANEL_H`), abierto o cerrado:
+  no se mueve al abrir/cerrar. **Móvil (≤500px)**: con el panel cerrado el combate baja al fondo
+  de la arena y sube sobre el panel al abrirlo (`centerCombat` se llama también desde `modal`/
+  `closeModal`). Estilos compactos (cabecera, barra de oleada, equipo, botones de forja) en el
+  bloque `@media(max-width:500px)` de `css/style.css`; el escritorio no cambia.
 - Al salir de Combate a otra pantalla, el panel de forja se oculta (`body.away`); al volver
   al combate reaparece tal cual, y la forja sigue pausada hasta decidir.
 - Avisos (`toast`): salen justo bajo la barra del equipo (entre ella y el cartel de oleada).
@@ -80,7 +98,8 @@
 
 ## Ritmo (Nv.1 → 100) — constantes en `js/data/config.js`
 - EXP por KO = `sum(base)·nivelRival/28 · XP_RATE` (0.06); quien pelea 100 %. El banquillo
-  solo gana (`BENCH_XP`, 50 %) si tiene la **bolita roja** activa (`m.xs`, botón en la esquina
+  solo gana (`BENCH_XP`, 50 %) si tiene la **bolita roja** activa (`m.xs`; **solo una a la vez**:
+  activarla en otra se la quita a la anterior; `toggleShare` en `ui/team.js`; botón en la esquina
   de su casilla del equipo; también afecta a `releaseXp`). Además, quien sea de la **misma
   familia evolutiva** (`lineRoot`) que el rival derrotado gana `SAME_XP` (50 %) aunque esté en el banquillo sin bolita.
 - Niveles de zonas y jefes van de 3 a 100 (Ruta 1: 3-7 … Cueva Origen: 94-100).
