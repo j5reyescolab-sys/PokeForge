@@ -10,7 +10,7 @@ Monetización solo donación. Publicación: GitHub Pages (estático, sin build).
   de `referencias/` salvo que haga falta (de una en una).
 - **Criaturas y región ORIGINALES**: nada de nombres, sprites ni mapas de Pokémon.
   Única excepción (decidida por el usuario, 2026-12-07): abreviaturas de referencia visibles
-  tipo `Char 1` (`js/data/refs.js`). Nada más de Pokémon en el juego.
+  tipo `Char I` (etapa en romanos; `js/data/refs.js`). Nada más de Pokémon en el juego.
 - Código: ver `docs/convenciones.md` (líneas ≤ 100, archivos ≤ ~150 líneas, una carpeta
   por función, lógica y UI separadas).
 - **Mantener la documentación al día sin que lo pidan**: al terminar un cambio, actualizar

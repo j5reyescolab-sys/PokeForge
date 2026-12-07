@@ -1,5 +1,5 @@
 // PWA: subir la versión de C cada vez que cambien archivos
-const C = 'pf-v78';
+const C = 'pf-v79';
 const JS = [
   'data/config', 'data/types', 'data/species', 'data/refs', 'data/zones',
   'core/util', 'core/state', 'core/main',

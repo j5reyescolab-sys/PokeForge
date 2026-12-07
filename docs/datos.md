@@ -13,7 +13,7 @@
     `ev` = [índiceStat, cantidad].
   - `e` = nivel desde el que se **puede** evolucionar al **id siguiente** (líneas seguidas);
     la evolución la decide el jugador con el botón de la ficha, no es automática.
-- `refs.js`: `REF[nombre original]` = abreviatura (`Char 1/2/3`; una etapa = sin número).
+- `refs.js`: `REF[nombre original]` = abreviatura (`Char I/II/III`, etapa en romanos; una etapa = sin número).
   Al cargar, **reemplaza `SPECIES[i].n` por la abreviatura**, así que el juego solo muestra
   abreviaturas. Sin entrada (Hielín, Hielarca, Volcarito, Volcarrón, Sombrío) conserva su nombre.
   Duplicados (`Clef 1`, `Geod 1`…) se distinguen solo por el número de Dex.

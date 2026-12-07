@@ -1,4 +1,4 @@
-// Abreviaturas de referencia: nombre de nuestra especie -> "Abrev n" (n = etapa de la línea).
+// Abreviaturas de referencia: nombre de nuestra especie -> "Abrev N" (N = etapa en romanos).
 // Una sola etapa = sin número. Formato: Nombre:Ref;Nombre:Ref;...
 const REF = {};
 `Brotín:Bulb 1;Brotalo:Bulb 2;Florvaldo:Bulb 3;Chispón:Char 1;Ascuardo:Char 2;Volcanodon:Char 3;
@@ -27,7 +27,10 @@ Magmón:Magm;Escarabón:Pins;Torazo:Taur;Pezlento:Magi 1;Draguarón:Magi 2;Lomar
 Copión:Ditt;Evolín:Eeve 1;Evolúmen:Eeve 2;Digitín:Pory;Caracolín:Oman 1;Caracolarca:Oman 2;
 Trilobín:Kabu 1;Trilobarca:Kabu 2;Pterón:Aero;Dormilón:Snor;Gelidave:Arti;Rayave:Zapd;
 Llamave:Molt;Dracolín:Drat 1;Dracoral:Drat 2;Dracorrey:Drat 3;Psiclón:Mewt;Origen:Mew`
-  .split(';').forEach(p => { const [n, r] = p.trim().split(':'); REF[n] = r; });
+  .split(';').forEach(p => {
+    const [n, r] = p.trim().split(':');
+    REF[n] = r.replace(/ (\d)$/, (_, d) => ' ' + ['', 'I', 'II', 'III'][d]); // etapa en romanos
+  });
 // Sustituye el nombre visible de cada especie por su abreviatura (sin fallback si no tiene).
 // Las que no tienen abreviatura conservan su nombre.
 SPECIES.forEach(sp => { if (sp && REF[sp.n]) sp.n = REF[sp.n]; });
