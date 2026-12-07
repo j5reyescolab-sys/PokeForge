@@ -171,7 +171,7 @@
 ## Forja (`js/forge/`)
 - 1 💎 por forja. Pool = especies de zonas desbloqueadas (+ iniciales con forja Nv.3).
 - Nivel = nivel medio del equipo × 0.6-0.9 (`forgeLevel`, `FORGE_LV`), no el de la zona. IV mín = min(20, (forjaNv-1)·2).
-  Shiny = SHINY_BASE (1/10000, fijo). Mejora cuesta 50·1.6^(Nv-1) oro.
+  Forja máx. Nv.`FORGE_MAX`=10. Por nivel: IV mín. +2 %, la rareza pesa menos (`1/r^(1.6-0.12·(Nv-1))`) y las especies que aún no tienes (Dex≠2) pesan x(1+0.3·(Nv-1)) (`forgeStats`). Shiny = SHINY_BASE (1/10000) hasta Nv.10, donde es x`SHINY_FORGE_MAX`=4 (late game). Mejora cuesta 50·1.6^(Nv-1) oro.
 - Auto: guarda especies nuevas/shinies, guarda si IV ≥ `autoMin`,
   si no cabe captura la nueva y libera al peor no-shiny si la nueva es mejor; si no, vende.
 
@@ -235,7 +235,7 @@
   detalle de la criatura. Para añadir un objeto nuevo: inventario en `S.farm.inv`, fila aquí.
 
 ## Forja: interfaz
-- Botón Forja Nv.N abre un panel con lo que da el siguiente nivel (IV mínimo, `forgeStats`).
+- Botón Forja Nv.N abre un panel con lo que da el siguiente nivel (IV mínimo, bonus de raras/nuevas y el shiny del Nv.10, `forgeStats`; al máximo solo informa).
 - El resultado de forjar y los paneles de forja usan `modal(html, true)`: el combate va arriba (bajo el equipo) y el panel se apoya sobre la barra de forja. **El combate no se mueve al abrir o cerrar un panel**: `centerCombat` usa siempre la misma posición (deja `PANEL_H` libre abajo) y la arena ya no se acorta.
 - `#autolog` muestra las últimas 4 decisiones de la forja (guardada, sustituye, liberada), en Auto y en manual.
 - Captura: mientras la línea tenga hueco (<4) lo forjado **se captura solo al PC** (aviso con ▲/▼ frente a tu

@@ -17,6 +17,8 @@ const ONLINE_URL = '';      // servidor que devuelve {"online": N}; vacío = sol
 const ONLINE_POLL_MS = 60000;
 const NOTIFY_IV = 80;     // fichas de «mejor que tu mejor» solo desde este % de IVs (nueva especie y shiny: siempre)
 const SHINY_BASE = 1 / 10000; // prob. de shiny por forja (fija: la forja ya no la sube); ~1-2 en toda la aventura. Vallas/huevos la multiplicarán
+const FORGE_MAX = 10;      // nivel máximo de la forja
+const SHINY_FORGE_MAX = 4; // al nivel máximo de forja el shiny es x4 (late game); antes, base fija
 const SHINY_MIN_IV = 0.95; // un shiny nace con al menos este % de IVs
 const BENCH_XP = 0.5;     // los que no están peleando ganan este % de la EXP
 const FORGE_LV = [0.6, 0.9]; // nivel forjado = nivel medio del equipo x este rango

@@ -110,8 +110,9 @@ function gainEv(m, ev) {
 }
 
 // Elige especie de un pool; las raras aparecen menos
-function pickSpecies(pool) {
-  const w = pool.map(s => 1 / (SPECIES[s].r ** 1.6));
+// exp: cuánto pesa la rareza (menor = salen más raras); boost(s): multiplicador extra por especie
+function pickSpecies(pool, exp = 1.6, boost = () => 1) {
+  const w = pool.map(s => boost(s) / (SPECIES[s].r ** exp));
   let t = Math.random() * sum(w);
   for (let i = 0; i < pool.length; i++) {
     t -= w[i];

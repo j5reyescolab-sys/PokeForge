@@ -3,13 +3,19 @@
 // Panel de la forja: lo que da ahora y lo que dará al subir de nivel
 function showUpgrade() {
   if (!$('#modal').hidden) return;
+  if (forgeMaxed()) return modal(`<h3>⚒ Forja Nv.${S.forgeLv} (máx.)</h3>
+    <div class="cmp up" style="text-align:left;font-weight:500">Forja al máximo: sale lo más raro y las
+      especies que no tienes, y el shiny es x${SHINY_FORGE_MAX} más probable.</div>
+    <div class="row"><button class="sec" id="ux">Cerrar</button></div>`, true)
+    || ($('#ux').onclick = closeModal);
   const lv = S.forgeLv, a = forgeStats(lv), b = forgeStats(lv + 1), c = forgeCost();
   const iv = b.minIv > a.minIv ? `${a.minIv}% → <b>${b.minIv}%</b>` : `${a.minIv}% (máx.)`;
   const st = lv + 1 === 3 ? '<br>🌟 Los iniciales empiezan a salir de la forja' : '';
   modal(`<h3>⚒ Forja Nv.${lv} → Nv.${lv + 1}</h3>
     <div class="cmp up" style="text-align:left;font-weight:500">
       IV mínimo de lo forjado: ${iv}<br>
-      ${st}</div>
+      Más raras y especies nuevas: x${a.newBoost.toFixed(1)} → <b>x${b.newBoost.toFixed(1)}</b>
+      ${lv + 1 >= FORGE_MAX ? `<br>✨ Nv.${FORGE_MAX}: shiny x${SHINY_FORGE_MAX}` : ''}${st}</div>
     <div class="row"><button id="uy">Mejorar (${c} 💰)</button>
       <button class="sec" id="ux">Cerrar</button></div>`, true);
   $('#ux').onclick = closeModal;

@@ -1,6 +1,7 @@
 // Forja: crear criaturas con 💎, mejorar la forja, guardar o liberar
 
 function forgeCost() { return Math.floor(50 * 1.6 ** (S.forgeLv - 1)); }
+const forgeMaxed = () => S.forgeLv >= FORGE_MAX;
 
 // Especies que puede dar la forja según el progreso
 // Raras de zona (`rare` en zones.js): salen con FORGE_RARE en cada forja, solo de zonas desbloqueadas
@@ -8,8 +9,8 @@ function forgeRares() {
   return [...new Set(ZONES.slice(0, S.maxZone + 1).flatMap(z => z.rare || []))];
 }
 function forgePick() {
-  const r = forgeRares();
-  return r.length && Math.random() < FORGE_RARE ? r[rnd(0, r.length - 1)] : pickSpecies(forgePool());
+  const r = forgeRares(), fs = forgeStats(S.forgeLv);
+  return r.length && Math.random() < FORGE_RARE ? r[rnd(0, r.length - 1)] : pickSpecies(forgePool(), fs.rarExp, s => (S.dex[s] === 2 ? 1 : fs.newBoost));
 }
 
 function forgePool() {
@@ -63,12 +64,16 @@ function autoCapture(m) {
   if (where === 'pc') teamTip();
 }
 
-// Qué da la forja en un nivel: IV mínimo y probabilidad de shiny (%)
+// Qué da la forja en un nivel: IV mínimo, peso de la rareza (más nivel = salen más raras), bonus a
+// especies que aún no tienes y shiny (%; solo mejora al nivel máximo)
 function forgeStats(lv) {
-  return { minIv: Math.min(20, (lv - 1) * 2), shiny: SHINY_BASE * 100 };
+  lv = Math.min(lv, FORGE_MAX);
+  return { minIv: Math.min(20, (lv - 1) * 2), rarExp: 1.6 - 0.12 * (lv - 1),
+    newBoost: 1 + 0.3 * (lv - 1), shiny: SHINY_BASE * (lv >= FORGE_MAX ? SHINY_FORGE_MAX : 1) * 100 };
 }
 
 function upgradeForge() {
+  if (forgeMaxed()) return;
   const c = forgeCost();
   if (S.gold < c) return toast(`Necesitas ${c} oro`);
   S.gold -= c; S.forgeLv++;
