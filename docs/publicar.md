@@ -1,7 +1,8 @@
 # Publicar y trabajar desde la nube
 
-- Repo GitHub **público** `PokeForge`, rama `main`. GitHub Pages sirve `main` / raíz.
-- URL del juego: `https://<usuario>.github.io/PokeForge/` (rutas relativas, sin build).
+- Repo **público** https://github.com/j5reyescolab-sys/PokeForge , rama `main`.
+  GitHub Pages sirve `main` / raíz (`.nojekyll` presente).
+- URL del juego: https://j5reyescolab-sys.github.io/PokeForge/ (rutas relativas, sin build).
 - `.gitignore` excluye `referencias/`, `Prototipo pantalla inicial/`, `Tabla de tipos/`
   y `tabla naturaleza/`: material externo, solo en el PC local. En la nube no existen.
 
