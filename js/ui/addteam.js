@@ -23,5 +23,5 @@ function showAddToTeam() {
 function teamTip() {
   if (S.tipTeam || S.team.length >= TEAM_MAX) return;
   S.tipTeam = true;
-  toast('💡 Pulsa un hueco «+» del equipo (arriba) para añadir bichos del PC');
+  logLine('💡 Pulsa un hueco «+» del equipo (arriba) para añadir bichos del PC', 'up');
 }

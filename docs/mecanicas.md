@@ -111,7 +111,10 @@
   `BENCH_XP` (solo con bolita roja). Ajustar en `config.js`.
 - Forja auto: si lo forjado supera en IV a tu mejor ejemplar y hay hueco, se guarda siempre;
   si la línea está llena, sustituye a la de menos IV si la nueva tiene más; si no, la libera.
-- El registro de la forja auto (`#autolog`) flota sobre el borde inferior de la arena: no mueve nada.
+- El registro de la forja (`#autolog`, `logLine`/`logAuto` en `forge/auto.js`) flota sobre el borde
+  inferior de la arena: no mueve nada. **Todo el resultado de forjar sale ahí, nunca como `toast`
+  arriba** (captura, «liberada: no mejora», «sin cristales», «máximo de la línea», 💡 del equipo).
+  Con la forja manual cada línea se borra sola a los 8 s (`LOG_MS`); con Auto ON se quedan las 4 últimas.
 - Escenario (`scenery.js`, `SCENE` por nombre de zona; por defecto camino de tierra con árboles):
   `renderScene` pinta suelo, camino y adornos en `#scene`; el camino se desplaza al caminar.
 - Entrada (`walkIn`, `WALK_MS`): el equipo camina desde la izquierda solo al entrar en una zona
@@ -180,7 +183,7 @@
 ## Forja: interfaz
 - Botón Forja Nv.N abre un panel con lo que da el siguiente nivel (IV mínimo y % shiny, `forgeStats`).
 - El resultado de forjar y los paneles de forja usan `modal(html, true)`: el combate va arriba (bajo el equipo) y el panel se apoya sobre la barra de forja.
-- Auto ON: `#autolog` muestra las últimas 4 decisiones (guardada, sustituye, liberada).
+- `#autolog` muestra las últimas 4 decisiones de la forja (guardada, sustituye, liberada), en Auto y en manual.
 - Captura: mientras la línea tenga hueco (<4) lo forjado **se captura solo al PC** (aviso con ▲/▼ frente a tu
   mejor, sin ventana); la ventana de decisión solo sale con la línea llena y solo si la nueva mejora
   al de menos IV (ver "Forja con la línea llena"). Lo liberado da oro y EXP como siempre.

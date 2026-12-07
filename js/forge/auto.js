@@ -1,23 +1,29 @@
 // Forja automática: guarda especies nuevas y shinies,
 // captura la nueva y libera al peor si la nueva es mejor y libera el resto
 
-const AUTO_LOG = []; // últimas decisiones (solo en pantalla, no se guarda)
+const AUTO_LOG = []; // últimos avisos de la forja (solo en pantalla, no se guarda)
+const LOG_MS = 8000; // en forja manual cada aviso se borra solo a los 8 s
+
+// Línea del registro de abajo del combate (forja manual y automática; sin mensajes flotantes)
+function logLine(html, cls) {
+  AUTO_LOG.unshift({ cls, html, t: Date.now() });
+  AUTO_LOG.length = Math.min(AUTO_LOG.length, 4);
+  renderAutoLog();
+  setTimeout(renderAutoLog, LOG_MS + 100);
+}
 
 function logAuto(m, txt, cls) {
   const star = m.sh ? '✨' : '';
-  AUTO_LOG.unshift({ cls, html: `${star}${SPECIES[m.s].n} Nv.${m.lv} · IV ${ivPct(m)}% — ${txt}` });
-  AUTO_LOG.length = Math.min(AUTO_LOG.length, 4);
-  renderAutoLog();
+  logLine(`${star}${SPECIES[m.s].n} Nv.${m.lv} · IV ${ivPct(m)}% — ${txt}`, cls);
 }
 
 function renderAutoLog() {
-  $('#autolog').innerHTML = S.auto
-    ? AUTO_LOG.map(l => `<div class="${l.cls}">${l.html}</div>`).join('') : '';
+  const list = S.auto ? AUTO_LOG : AUTO_LOG.filter(l => Date.now() - l.t < LOG_MS);
+  $('#autolog').innerHTML = list.map(l => `<div class="${l.cls}">${l.html}</div>`).join('');
 }
 
 function autoDecide(m) {
   const same = sameLine(m.s), p = ivPct(m);
-  const star = m.sh ? '✨ ' : '';
   const isNew = !same.length;
   const best = [...same].sort((a, b) => ivScore(b) - ivScore(a))[0];
   const better = best && ivScore(m) > ivScore(best); // supera a tu mejor: se guarda siempre
@@ -25,7 +31,6 @@ function autoDecide(m) {
   if (canKeep && (isNew || m.sh || better || p >= S.autoMin)) {
     keep(m, isNew ? 'team' : 'pc');
     logAuto(m, isNew ? 'nueva, al equipo' : 'guardada en el PC', 'ok');
-    if (isNew || m.sh) toast(`${star}${SPECIES[m.s].n} guardado`);
     return;
   }
   const worst = same.filter(x => !x.sh).sort((a, b) => ivScore(a) - ivScore(b))[0];
@@ -40,9 +45,7 @@ function replaceMon(old, m) {
   if (ti >= 0) S.team[ti] = m;
   else S.pc[S.pc.indexOf(old)] = m;
   S.gold += sellPrice(old); releaseXp(old);
-  const star = m.sh ? '✨ ' : '';
   logAuto(m, `captura y libera al peor IV ${ivPct(old)}% (+${sellPrice(old)}💰)`, 'up');
-  toast(`${star}${SPECIES[m.s].n} capturado: IV ${ivPct(m)}% (liberado el de ${ivPct(old)}%)`);
   renderTeam();
   if (ti >= 0) startWave();
 }

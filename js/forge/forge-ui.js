@@ -36,7 +36,8 @@ function showForge(m) {
   if (!worst) {
     S.gold += sellPrice(m); releaseXp(m);
     save(); renderTop(); renderTeam();
-    return toast(`${SPECIES[m.s].n} liberado: IV ${ivPct(m)}% no mejora a ninguno (+${sellPrice(m)}💰)`);
+    logAuto(m, `liberada: no mejora a ninguno (+${sellPrice(m)}💰)`, 'no');
+    return;
   }
   modal(`<h3>⚒ Forjado</h3>${cmpPair(worst, m, 'Tu peor')}
     <div class="small">Tienes ${countSp(m.s)}/${maxSp(m.s)} de esta línea</div>

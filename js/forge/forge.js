@@ -21,7 +21,7 @@ function forge() {
   if (!$('#modal').hidden) return; // hay una criatura pendiente de decidir
   if (FARMRUN) return; // modo granja: la forja (también la automática) está en OFF
   if (S.cry < 1) {
-    if (!S.auto) toast('Sin cristales. Gana combates para conseguir más.');
+    if (!S.auto) logLine('Sin cristales 💎: gana combates para conseguir más', 'no');
     return;
   }
   S.cry--;
@@ -43,12 +43,12 @@ function forge() {
 function autoCapture(m) {
   const best = sameLine(m.s).sort((a, b) => ivScore(b) - ivScore(a))[0];
   const cmp = !best ? '¡especie nueva!'
-    : ivScore(m) > ivScore(best) ? `▲ mejor IV que tu mejor (${ivPct(m)}% vs ${ivPct(best)}%)`
-    : `▼ peor IV que tu mejor (${ivPct(m)}% vs ${ivPct(best)}%)`;
+    : ivScore(m) > ivScore(best) ? `▲ mejor que tu mejor (${ivPct(best)}%)`
+    : `▼ peor que tu mejor (${ivPct(best)}%)`;
   const where = !best && S.team.length < TEAM_MAX ? 'team' : 'pc';
   keep(m, where);
   const n = `${countSp(m.s)}/${maxSp(m.s)}`;
-  toast(`${m.sh ? '✨ ' : ''}${SPECIES[m.s].n} capturado (${n}) → ${where === 'team' ? 'Equipo' : 'PC'} · ${cmp}`);
+  logAuto(m, `capturado (${n}) → ${where === 'team' ? 'Equipo' : 'PC'} · ${cmp}`, 'ok');
   if (where === 'pc') teamTip();
 }
 
@@ -67,7 +67,7 @@ function upgradeForge() {
 
 function keep(m, where) {
   if (countSp(m.s) >= maxSp(m.s)) {
-    toast(`Máximo ${maxSp(m.s)} de esta línea. Libera uno antes.`);
+    logLine(`Máximo ${maxSp(m.s)} de esta línea: libera uno antes`, 'no');
     return false;
   }
   if (where === 'team' && S.team.length < TEAM_MAX) S.team.push(m);
