@@ -21,7 +21,6 @@ function showUpgrade() {
 
 // Primera criatura de una especie: ficha con sus stats y la etiqueta «NUEVO» (una sola)
 function showNew(m, where) {
-  if (ivPct(m) < NOTIFY_IV) return; // por debajo del umbral solo queda el aviso del registro
   modal(`<h3>🆕 ¡NUEVO!</h3>${monCard(m)}
     <div class="small">Va al ${where === 'team' ? 'Equipo' : 'PC'}</div>
     <div class="row"><button id="nw">Vale</button></div>`, true);
