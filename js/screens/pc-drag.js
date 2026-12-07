@@ -32,6 +32,12 @@ function dragMove(e) {
   const g = DRG.ghost;
   g.style.transform = `translate(${dx}px,${dy}px) scale(1.08)`;
   const t = dragTarget(e);
+  // Bicho del lado contrario bajo el puntero: borde amarillo = soltar aquí intercambia
+  const over = document.elementFromPoint(e.clientX, e.clientY)?.closest('.slot[data-u]');
+  const inTeam = S.team.some(x => x.u === +DRG.s.dataset.u);
+  $$('#panel .swapOver').forEach(x => x.classList.remove('swapOver'));
+  const ok = over && over !== DRG.s && S.team.some(x => x.u === +over.dataset.u) !== inTeam;
+  if (ok) over.classList.add('swapOver');
   $$('#panel .teamBox, #panel .dexBox').forEach(b =>
     b.classList.toggle('dropOk', (t === 'team' && b.classList.contains('teamBox')) ||
       (t === 'pc' && b.classList.contains('dexBox'))));
@@ -42,6 +48,7 @@ function dragEnd(cancel, e) {
   clearTimeout(DRG.timer);
   const d = DRG; DRG = null;
   $$('#panel .dropOk').forEach(b => b.classList.remove('dropOk'));
+  $$('#panel .swapOver').forEach(x => x.classList.remove('swapOver'));
   if (!d.on) return;
   d.ghost.remove(); d.s.classList.remove('dragging');
   dragBlockClick = true; setTimeout(() => { dragBlockClick = false; }, 50);
