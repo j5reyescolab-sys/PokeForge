@@ -34,7 +34,7 @@ const TUT_AUTO = [
     when: () => S.pc.length >= 3 },
   { id: 'evo', t: 'Evolucionar',
     m: 'Un bicho ya puede evolucionar: abre su ficha y pulsa «Evolucionar».',
-    when: () => owned().some(canEvolve) },
+    when: () => owned().some(canEvolveNow) },
   { id: 'nombre', hl: '#who', t: 'Tu nombre',
     m: 'Toca «Pon tu nombre» para elegirlo. Solo se elige una vez.',
     when: () => !S.name && S.wave >= 3 },

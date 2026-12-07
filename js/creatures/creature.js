@@ -116,9 +116,13 @@ function gainXp(m, xp) {
 // ¿Puede evolucionar ya? (tiene siguiente etapa y ha llegado a su nivel)
 const canEvolve = m => !!SPECIES[m.s].e && m.lv >= SPECIES[m.s].e;
 
+// Solo puede haber UNO por etapa en la línea: no se evoluciona si ya tienes otro en la etapa siguiente
+const evoTaken = m => owned().some(o => o !== m && o.s === m.s + 1);
+const canEvolveNow = m => canEvolve(m) && !evoTaken(m);
+
 // Evolución manual: pasa a la siguiente etapa de la línea
 function evolveMon(m) {
-  if (!canEvolve(m)) return false;
+  if (!canEvolveNow(m)) return false;
   const from = SPECIES[m.s].n;
   m.s++;
   markDex(m);

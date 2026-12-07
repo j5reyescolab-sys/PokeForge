@@ -71,7 +71,9 @@ function showMon(u, list = null, keep = false) {
     ? `<button id="mlead">Líder</button><button id="mswap">Intercambiar</button>
        <button id="mmove">Mover al PC</button>`
     : '';
-  const evo = canEvolve(m) ? `<button id="mevo">Evolucionar → ${SPECIES[m.s + 1].n}</button>` : '';
+  const evo = !canEvolve(m) ? ''
+    : evoTaken(m) ? `<button id="mevo" class="sec" disabled>Ya tienes un ${SPECIES[m.s + 1].n}</button>`
+    : `<button id="mevo">Evolucionar → ${SPECIES[m.s + 1].n}</button>`;
   modal(`${monCard(m)}${useButtonsHtml(m)}${inTeam ? '' : pickerHtml()}<div class="row">${evo}${btns}
     <button id="mlock">${m.lk ? '🔓 Desbloquear' : '🔒 Bloquear'}</button>
     <button class="red" id="mrel">${m.lk ? '🔒 Liberar' : 'Liberar'}</button>
@@ -79,7 +81,7 @@ function showMon(u, list = null, keep = false) {
   $('#modal .box').classList.add('ficha'); // misma medida para todas las fichas
   $('#mx').onclick = closeModal;
   bindNav(list, u, nu => showMon(nu, list.filter(x => owned().some(o => o.u === x)), true));
-  if (canEvolve(m)) {
+  if (canEvolveNow(m)) {
     $('#mevo').onclick = () => {
       evolveMon(m); save(); renderTeam(); closeModal(); showMon(u, list);
     };
