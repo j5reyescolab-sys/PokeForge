@@ -49,6 +49,13 @@ function dragEnd(cancel, e) {
   const t = dragTarget(e), m = owned().find(x => x.u === +d.s.dataset.u);
   if (!m) return;
   const inTeam = S.team.includes(m);
+  // Soltado encima de otro bicho del lado contrario: se intercambian
+  const el = document.elementFromPoint(e.clientX, e.clientY);
+  const over = el && el.closest('.slot[data-u]');
+  const o = over && owned().find(x => x.u === +over.dataset.u);
+  if (o && o !== m && S.team.includes(o) !== inTeam) {
+    return inTeam ? swapMon(m, o) : swapMon(o, m);
+  }
   if (t === 'pc' && inTeam && moveMon(m, true)) afterTeamChange(m, true);
   else if (t === 'team' && !inTeam && moveMon(m, false)) afterTeamChange(m, false);
 }

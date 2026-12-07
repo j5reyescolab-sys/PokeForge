@@ -79,7 +79,9 @@
   el cuadro «Equipo» también muestra los huecos «+» libres (laten si hay bichos): tocarlos abre
   el mismo selector (`showAddToTeam`). Además se arrastran bichos (ratón; dedo con pulsación
   de 250 ms) entre «Equipo» y «Pokédex · guardadas» (`screens/pc-drag.js`); el botón de la
-  ficha es «Mover al PC».
+  ficha es «Mover al PC». **Intercambiar** (equipo ↔ PC) de dos formas: arrastrando un bicho
+  encima de otro del lado contrario, o desde la ficha: la de un bicho del PC enseña los huecos del
+  equipo (`pickerHtml`) y la de uno del equipo tiene «Intercambiar» (`showSwapPicker`, swap.js).
 - **Aventura – info del jefe**: cada zona muestra solo el tipo principal del jefe (el más repetido en su equipo) y las debilidades de ese tipo (`bossInfo` en `map.js`).
 - **Aventura** (`screens/map.js`): cada zona desbloqueada muestra a la vista sus dos botones
   (las bloqueadas 🔒 no): **▶ Entrar** (azul; modo normal: al vencer al jefe de la zona más

@@ -56,7 +56,8 @@ function showMon(u, list = null, keep = false) {
   if (!m) return;
   const inTeam = S.team.includes(m);
   const btns = inTeam
-    ? `<button id="mlead">Líder</button><button id="mmove">Mover al PC</button>`
+    ? `<button id="mlead">Líder</button><button id="mswap">Intercambiar</button>
+       <button id="mmove">Mover al PC</button>`
     : '';
   const evo = canEvolve(m) ? `<button id="mevo">Evolucionar → ${SPECIES[m.s + 1].n}</button>` : '';
   modal(`${monCard(m)}${useButtonsHtml(m)}${inTeam ? '' : pickerHtml()}<div class="row">${evo}${btns}
@@ -72,6 +73,7 @@ function showMon(u, list = null, keep = false) {
   }
   bindUse(m);
   if (inTeam) $('#mlead').onclick = () => { makeLeader(m); afterTeamChange(m, true); };
+  if (inTeam) $('#mswap').onclick = () => showSwapPicker(m);
   if (inTeam) $('#mmove').onclick = () => { if (moveMon(m, true)) afterTeamChange(m, true); };
   else bindPicker(m);
   $('#mlock').onclick = () => {
