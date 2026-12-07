@@ -10,10 +10,10 @@ function fmtT(sec) {
 // Una fila por nivel de forja: lo que da y lo que tarda en mejorarse al siguiente
 function forgeRow(n) {
   const f = forgeStats(n), cur = n === S.forgeLv;
-  const sh = n === FORGE_MAX ? ` · ✨x${SHINY_FORGE_MAX}` : '', ini = n === 3 ? ' · 🌟 iniciales' : '';
+  const sh = n === FORGE_MAX ? ` · ✨x${SHINY_FORGE_MAX}` : '', ini = n === FORGE_STARTERS ? ' · 🌟 iniciales' : '';
   const t = n > 1 ? `<br><span class="small">&nbsp; 🗺 ${ZONES[FORGE_REQ[n - 2]].n} · 💰${FORGE_COST[n - 2]} · ⏱ ${fmtT(FORGE_TIME[n - 2])}</span>` : '';
   return `<div class="${cur ? 'on' : ''}" style="${cur ? 'color:#ffd84a;font-weight:700' : n > S.forgeLv ? 'opacity:.7' : ''}">
-    ${cur ? '▶' : '·'} Nv.${n}: IV ≥${f.ivPct}% · raras/nuevas x${f.newBoost.toFixed(1)}${sh}${ini}${t}</div>`;
+    ${cur ? '▶' : '·'} Nv.${n}: IV ≥${f.ivPct}%${sh}${ini}${t}</div>`;
 }
 
 // Panel de la forja: info de todos los niveles + mejorar (cuesta oro y TIEMPO)

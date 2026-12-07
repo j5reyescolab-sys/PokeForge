@@ -17,6 +17,7 @@ const ONLINE_URL = '';      // servidor que devuelve {"online": N}; vacío = sol
 const ONLINE_POLL_MS = 60000;
 const NOTIFY_IV = 80;     // fichas de «mejor que tu mejor» solo desde este % de IVs (nueva especie y shiny: siempre)
 const SHINY_BASE = 1 / 10000; // prob. de shiny por forja (fija: la forja ya no la sube); ~1-2 en toda la aventura. Vallas/huevos la multiplicarán
+const FORGE_STARTERS = 8; // nivel de forja desde el que salen los iniciales (para farmearlos)
 const FORGE_MAX = 10;      // nivel máximo de la forja
 // Segundos que tarda mejorar la forja del Nv.n al n+1 (índice n-1)
 // Por mejora Nv.n → n+1 (índice n-1): zona máxima alcanzada necesaria (índice en ZONES), oro y %IV mín.

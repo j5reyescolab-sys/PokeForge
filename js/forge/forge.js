@@ -19,7 +19,7 @@ function forgePick() {
 function forgePool() {
   const zones = ZONES.slice(0, S.maxZone + 1);
   const pool = [...new Set(zones.flatMap(z => z.pool))];
-  if (S.forgeLv >= 3) pool.push(...STARTERS); // forja alta: iniciales
+  if (S.forgeLv >= FORGE_STARTERS) pool.push(...STARTERS); // forja alta: iniciales
   return pool;
 }
 

@@ -155,9 +155,10 @@ button,.btn{
 }
 button:active{border-bottom-width:2px;margin-top:3px}
 button small{display:block;font-size:11px;opacity:.85}
-#forge{flex:2;background:var(--acc);font-size:22px;font-weight:700}
-#up{flex:1}
-#auto{flex:.7}
+#forge{flex:1.4;background:var(--acc);font-size:18px;font-weight:700;padding:6px 8px}
+#up{flex:1;min-width:0}
+#up small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#auto{flex:.6}
 #auto.on{background:var(--grn)}
 .red{background:var(--red)}
 .sec{background:#4a5170}
@@ -273,7 +274,7 @@ td.nu,td.nd{white-space:nowrap}
   #bottom{padding:6px}
   .forgeRow{gap:5px;margin-top:5px}
   button,.btn{font-size:13px;padding:4px 6px;border-bottom-width:4px;border-radius:8px}
-  #forge{font-size:17px}
+  #forge{font-size:15px}
   button small{font-size:10px}
 }
 .zone{
