@@ -51,7 +51,7 @@ function init() {
   syncDexShiny();
   bindEvents();
   renderAuto();
-  forgeTick();
+  modeInit(); forgeTick();
   offlineRewards();
   renderTop(); $('#who').onclick = askName; startOnline(); renderTeam(); bindTeam();
   if (!S.team.length) chooseStarter(); else startWave();

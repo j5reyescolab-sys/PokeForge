@@ -46,6 +46,9 @@ function keepHp() {
 
 // fresh = true: revive a todos (empieza de cero)
 function startWave(fresh) {
+  if (!FARMRUN && S.mode && !S.team.some(modeOk)) { // el equipo ya no vale para este modo
+    S.mode = 0; toast('Ninguna criatura del equipo vale para ese modo: vuelves al Normal');
+  }
   if (!FARMRUN) { if (fresh) S.hp = {}; else keepHp(); }
   const foes = waveFoes();
   S.uid -= foes.length; // los rivales no consumen ids
@@ -55,6 +58,7 @@ function startWave(fresh) {
     B.al.forEach(f => { const h = S.hp[f.m.u]; if (h !== undefined) f.hp = Math.min(h, f.st[0]); });
     save();
   }
+  B.al.forEach(f => { f.off = !modeOk(f.m); if (f.off) f.hp = 0; }); // no válidas en este modo: fuera
   if (FARMRUN && FARMRUN.hp) { // granja: la vida se arrastra de una oleada a la siguiente
     B.al.forEach((f, i) => { f.hp = FARMRUN.hp[i] ?? f.hp; });
     B.ai = Math.max(0, B.al.findIndex(f => f.hp > 0));
@@ -127,6 +131,7 @@ function rewardKo(e) {
     // (o SAME_XP si es de la misma familia que el rival caído, lo que sea mayor)
     const same = lineRoot(f.m.s) === root;
     const k = i === B.ai || f.m.xs ? 1 : Math.max(BENCH_XP, same ? SAME_XP : 0);
+    if (f.off) return;
     gainXp(f.m, xp * k);
     if (i === B.ai) floatXp(xp * k);
     if (f.hp > 0) gainEv(f.m, sp.ev);
@@ -165,10 +170,14 @@ function healTeam(p) {
 
 function bossBeaten() {
   toast(`¡Has vencido a ${ZONES[S.zone].boss.n}!`);
-  if (S.repeat) return; // modo Repetir: te quedas en esta zona
   const last = ZONES.length - 1;
-  if (S.zone === S.maxZone && S.maxZone < last) {
-    S.maxZone++; S.zone++;
+  if (S.zone === last && !S.done[S.mode]) {
+    S.done[S.mode] = true;
+    if (S.mode < MODES.length - 1) toast(`¡Modo ${MODES[S.mode + 1].n} desbloqueado!`);
+  }
+  if (S.repeat) return; // modo Repetir: te quedas en esta zona
+  if (S.zone === modeMax() && modeMax() < last) {
+    S.mz[S.mode]++; S.zone++; S.maxZone = Math.max(S.maxZone, S.mz[S.mode]);
     toast(`Nueva zona: ${ZONES[S.zone].n}`);
     if ($('nav .on')?.dataset.s === 'map') screen('map'); // repinta sin sacarte de la pantalla
   }

@@ -3,6 +3,7 @@ let S;
 
 function newState() {
   return {
+    mode: 0, mz: [0, 0, 0], done: [false, false, false], // modos de aventura (battle/modes.js)
     gold: 0, cry: 0, forgeLv: 1, forgeUp: null, forgePaid: 0, // forgePaid = aportaciones pagadas de la mejora actual
      // forgeUp {end: ms} = mejora en curso
      zone: 0, maxZone: 0, wave: 1,

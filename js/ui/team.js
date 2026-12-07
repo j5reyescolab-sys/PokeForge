@@ -9,7 +9,7 @@ function renderTeam() {
       sl.push(`<div class="slot empty add ${S.pc.length ? 'can' : ''}">+</div>`);
       continue;
     }
-    const cls = !f ? '' : i === B.ai ? 'act' : f.hp <= 0 ? 'ko' : '';
+    const cls = !f ? '' : f.off ? 'off' : i === B.ai ? 'act' : f.hp <= 0 ? 'ko' : '';
     const hp = f ? f.hp / f.st[0] * 100 : 100;
     sl.push(`<div class="slot r${SPECIES[m.s].r} ${m.sh ? 'sh' : ''} ${cls}" data-u="${m.u}" data-i="${i}">
       <b class="xs ${m.xs ? 'on' : ''}"></b>

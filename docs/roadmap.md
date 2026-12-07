@@ -23,5 +23,6 @@
   habrá criaturas de doble tipo (fuego-volador, fuego-dragón…).
 - Ideas: sonido, entrenar EVs a propósito, intercambios, logros.
 
+- **Modos de aventura**: hechos (ver mecanicas.md); falta definir recompensas.
 - **Clan** (pantalla `screens/clan.js`, pestaña 🛡 junto a Aventura): ahora solo «Próximamente».
   Ideas: guerras de clanes, jefe del clan entre sus miembros, jefes entre varios clanes.

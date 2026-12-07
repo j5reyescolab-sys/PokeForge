@@ -11,7 +11,7 @@ function bossInfo(z) {
 }
 
 function zoneHtml(z, i) {
-  const lock = i > S.maxZone;
+  const lock = i > modeMax();
   const cls = (lock ? 'lock ' : '') + (i === S.zone ? 'cur' : '');
   const mons = z.pool.map(s => S.dex[s]
     ? `<img class="mini" data-s="${s}" src="${sprite(s)}">`
@@ -35,15 +35,29 @@ function goZone(i, repeat) {
   screen('map'); // solo repinta el mapa para marcar la ruta activa
 }
 
+// Pestañas de modo: Normal / Difícil / Experto (cada uno con su avance; se abren en orden)
+function modeTabs() {
+  return '<div class="row dexTabs">' + MODES.map((m, k) => `<button data-k="${k}"
+    class="${k === S.mode ? '' : 'sec'}">${modeUnlocked(k) ? '' : '🔒 '}${m.n}</button>`).join('')
+    + `</div><p class="small"><b>${MODES[S.mode].n}</b>: ${MODES[S.mode].d}. Las demás no pelean.
+    ${S.mode < MODES.length - 1 && !S.done[S.mode]
+      ? 'Vence al jefe final para abrir el siguiente modo.' : ''}</p>`;
+}
+
 SCREENS.map = {
-  html: () => `<h3>Aventura</h3>
+  html: () => `<h3>Aventura</h3>${modeTabs()}
     <p class="small"><b>▶ Entrar</b>: al vencer al jefe pasas a la zona siguiente.
       <b>🔁 Repetir</b>: te quedas en la zona repitiéndola sin parar.</p>`
     + ZONES.map(zoneHtml).join(''),
   bind() {
+    $$('#panel .dexTabs button').forEach(b => b.onclick = () => {
+      const k = +b.dataset.k;
+      if (!modeUnlocked(k)) return toast('Vence al jefe final del modo anterior');
+      setMode(k); screen('map');
+    });
     $$('#panel .zbtn button').forEach(b => b.onclick = () => {
       const i = +b.dataset.z;
-      if (i <= S.maxZone) goZone(i, b.dataset.r === '1');
+      if (i <= modeMax()) goZone(i, b.dataset.r === '1');
     });
     $$('#panel .mini[data-s]').forEach(m => m.onclick = () => showSpecies(+m.dataset.s));
   },

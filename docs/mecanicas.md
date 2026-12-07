@@ -243,3 +243,11 @@
   al de menos IV (ver "Forja con la línea llena"). Lo liberado da oro y EXP como siempre.
   **Ya no existen** los botones Equipar / Al PC / Liberar: para equipar, desde el PC.
   En Auto, una nueva que supera a tu mejor se guarda siempre (si hay hueco), sin ventana.
+
+## Modos de aventura (`js/battle/modes.js`, pestañas en Aventura)
+- 3 modos (`MODES`): **Normal** (todas las criaturas), **Difícil** (solo hasta la 2.ª etapa evolutiva),
+  **Experto** (solo 1.ª etapa). Las que no valen salen atenuadas en el equipo (`.slot.off`) y no
+  pelean ni ganan EXP (`f.off`, `modeOk`). Hace falta ≥1 válida para entrar al modo.
+- Avance propio por modo: `S.mz[modo]` (zona más lejana) y `S.zone`; `S.maxZone` = el mejor de todos
+  (forja, Dex, offline). Un modo se abre al vencer al jefe de la última zona del anterior (`S.done[]`).
+- Pendiente: recompensas/motivo de los modos difíciles (el usuario lo decidirá).
