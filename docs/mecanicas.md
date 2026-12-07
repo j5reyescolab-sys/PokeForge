@@ -202,7 +202,9 @@
 
 ## Números flotantes del combate
 - El golpe sale en **blanco** sobre quien lo recibe (amarillo y grande si es superefectivo, gris si
-  es poco eficaz) y la EXP del luchador al caer un rival, en **azul** («+N EXP», `floatXp`). Cuelgan
+  es poco eficaz) y la EXP del luchador al caer un rival, en **azul** («+N EXP», `floatXp`): un
+  único cartel pequeño fijo abajo a la izquierda del campo (`#xpTag`) que se SUSTITUYE con cada KO
+  (no se apila ni tapa a los bichos). Cuelgan
   del campo (`floatAt` en `battle/battle-ui.js`), no de `#al`/`#en`, porque `renderBattle` repinta
   esos bloques cada tick (antes los números desaparecían al instante).
 

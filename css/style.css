@@ -427,7 +427,6 @@ textarea{
   border-radius:8px;padding:6px 10px;margin:4px 0}
 .bagRow .bi{font-size:24px}.bagRow>div{flex:1}.bagRow .bn{font-weight:700;color:var(--acc)}
 .bagRow.zero{opacity:.55}
-.dmg.xpf{color:#4db3ff;font-size:16px;z-index:3}
 /* Fila de la ruta: nombre + Dex (izq.) · ruta (centro) · jugadores en línea (der.) */
 #topRow{display:flex;align-items:flex-start;gap:4px;padding:0 8px}
 #topRow>#who,#topRow>#online{flex:0 0 27%;min-width:0}
@@ -442,3 +441,8 @@ textarea{
 #online b{color:var(--tx)}
 #nmIn{width:100%;padding:10px;border-radius:8px;border:2px solid #000;background:var(--pn2);
   color:var(--tx);font-size:16px;margin:8px 0}
+/* EXP ganada: cartel pequeño fijo abajo a la izquierda del campo; no tapa a los bichos */
+#xpTag{position:absolute;left:8px;bottom:6px;z-index:3;font-size:13px;font-weight:700;color:#4db3ff;
+  text-shadow:1px 1px 0 #000;opacity:0;pointer-events:none}
+#xpTag.show{animation:xpfade 1.6s forwards}
+@keyframes xpfade{0%{opacity:0;transform:translateY(4px)}10%{opacity:1;transform:none}75%{opacity:1}100%{opacity:0}}

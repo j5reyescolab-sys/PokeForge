@@ -121,8 +121,13 @@ function floatDmg(side, n, e) {
 }
 
 // EXP ganada por el luchador al derrotar a un rival (azul, sube sobre el aliado)
+// Un único cartel fijo en la esquina del campo: cada EXP nueva SUSTITUYE al anterior (no se apilan)
 function floatXp(xp) {
-  floatAt('al', `+${Math.max(1, Math.round(xp))} EXP`, 'dmg xpf', 0.55);
+  const field = $('#al').parentElement;
+  let d = $('#xpTag');
+  if (!d) { d = document.createElement('div'); d.id = 'xpTag'; field.append(d); }
+  d.textContent = `+${Math.max(1, Math.round(xp))} EXP`;
+  d.classList.remove('show'); void d.offsetWidth; d.classList.add('show'); // reinicia el fundido
 }
 
 // El texto flota sobre `#al`/`#en` pero cuelga del campo: renderBattle repinta esos bloques
