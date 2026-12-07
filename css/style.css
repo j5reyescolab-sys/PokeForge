@@ -175,7 +175,7 @@ nav button.on span{color:var(--acc)}
 nav button:active{margin:0}
 #panel{
   position:absolute;
-  inset:48px 0 58px 0;
+  inset:37px 0 51px 0; /* ajustado por fitPanel() */
   background:var(--bg);
   overflow:auto;
   padding:10px;
