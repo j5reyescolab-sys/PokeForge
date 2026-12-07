@@ -99,7 +99,7 @@ function showForge(m) {
     return;
   }
   modal(`<h3 class="${m.sh ? 'shinyT' : ''}">${m.sh ? '✨ ¡¡SHINY!! ✨' : '⚒ Forjado'}</h3>
-    ${cmpPair(worst, m, 'Tu peor')}
+    ${cmpPair(worst, m, 'Tu antiguo')}
     <div class="small">Tienes ${countSp(m.s)}/${maxSp(m.s)} de esta línea</div>
     <div class="row">
       <button class="red" id="kr">Liberar el antiguo<br>
