@@ -13,7 +13,7 @@ function renderTeam() {
     const hp = f ? f.hp / f.st[0] * 100 : 100;
     sl.push(`<div class="slot r${SPECIES[m.s].r} ${cls}" data-u="${m.u}" data-i="${i}">
       <b class="xs ${m.xs ? 'on' : ''}"></b>
-      <div class="hp"><i style="width:${hp}%"></i></div>${img(m)}
+      <div class="hp"><i style="width:${hp}%"></i></div>${xpBar(m)}${img(m)}
       <span>${typeIcons(m.s)}${m.lv}</span></div>`);
   }
   $('#team').innerHTML = sl.join('');
