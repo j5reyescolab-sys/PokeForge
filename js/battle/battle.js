@@ -123,10 +123,11 @@ function rewardKo(e) {
   const xp = sum(sp.b) * e.m.lv / 28 * XP_RATE;
   const root = lineRoot(e.m.s);
   B.al.forEach((f, i) => {
-    // banquillo: gana con la bolita roja o si es de la misma familia que el rival caído
+    // todo el equipo gana: luchador y portador de la bolita roja 100 %; el resto BENCH_XP
+    // (o SAME_XP si es de la misma familia que el rival caído, lo que sea mayor)
     const same = lineRoot(f.m.s) === root;
-    if (i !== B.ai && !f.m.xs && !same) return;
-    gainXp(f.m, xp * (i === B.ai ? 1 : same ? SAME_XP : BENCH_XP));
+    const k = i === B.ai || f.m.xs ? 1 : Math.max(BENCH_XP, same ? SAME_XP : 0);
+    gainXp(f.m, xp * k);
     if (f.hp > 0) gainEv(f.m, sp.ev);
   });
   // los guardados en el PC de la misma familia también suben

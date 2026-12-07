@@ -107,8 +107,8 @@
 - Desde PC/otras pantallas, tocar un bicho abre su detalle aunque haya una forja pendiente: el
   panel de forja se guarda (`stash` en `common.js`) y vuelve al cerrar el detalle.
 - Liberar (manual, auto, sustituir o desde el PC) da EXP al equipo (`releaseXp`): lo que darían
-  `RELEASE_XP` (4) KOs de un rival de ese nivel/especie; el que pelea la recibe entera, el resto
-  `BENCH_XP` (solo con bolita roja). Ajustar en `config.js`.
+  `RELEASE_XP` (4) KOs de un rival de ese nivel/especie; el que pelea la recibe entera, el portador
+  de la bolita roja también entera, el resto `BENCH_XP`. Ajustar en `config.js`.
 - Forja auto: si lo forjado supera en IV a tu mejor ejemplar y hay hueco, se guarda siempre;
   si la línea está llena, sustituye a la de menos IV si la nueva tiene más; si no, la libera.
 - El registro de la forja (`#autolog`, `logLine`/`logAuto` en `forge/auto.js`) flota sobre el borde
@@ -132,11 +132,10 @@
   sigue permitiendo elegir a mano hasta el siguiente rival. En granja pelean todos a la vez.
 
 ## Ritmo (Nv.1 → 100) — constantes en `js/data/config.js`
-- EXP por KO = `sum(base)·nivelRival/28 · XP_RATE` (0.06); quien pelea 100 %. El banquillo
-  solo gana (`BENCH_XP`, 50 %) si tiene la **bolita roja** activa (`m.xs`; **solo una a la vez**:
-  activarla en otra se la quita a la anterior; `toggleShare` en `ui/team.js`; botón en la esquina
-  de su casilla del equipo; también afecta a `releaseXp`). Además, quien sea de la **misma
-  familia evolutiva** (`lineRoot`) que el rival derrotado gana `SAME_XP` (50 %) aunque esté en el banquillo sin bolita.
+- EXP por KO = `sum(base)·nivelRival/28 · XP_RATE` (0.06). **Todo el equipo gana EXP**: quien
+  pelea y quien lleve la **bolita roja** (`m.xs`; **solo una a la vez**: `toggleShare` en
+  `ui/team.js`; botón en la esquina de su casilla; también afecta a `releaseXp`) 100 %; el resto
+  del equipo `BENCH_XP` (50 %), o `SAME_XP` (50 %) si es de la misma familia evolutiva (`lineRoot`) que el rival.
   **Los caídos también ganan EXP** (con las mismas reglas; los EVs solo los vivos) y los de la
   misma familia **guardados en el PC** ganan `SAME_XP` (`rewardKo` en `battle.js`; respeta el tope de zona).
 - Niveles de zonas y jefes van de 3 a 100 (Ruta 1: 3-7 … Cueva Origen: 94-100).
