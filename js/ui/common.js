@@ -63,7 +63,6 @@ function modal(html, top = false) {
   $('#modal').innerHTML = `<div class="box">${html}</div>`;
   $('#modal').hidden = false;
   if (top) dockModal();
-  centerCombat(); // en móvil el combate sube al abrir el panel
 }
 
 // El panel "top" se apoya justo encima de la barra de forja (sin taparla). El combate NO se
@@ -80,11 +79,9 @@ function closeModal() {
     md.replaceChildren(stash);
     stash = null;
     dockModal();
-    centerCombat();
     return;
   }
   md.hidden = true;
-  centerCombat(); // en móvil el combate baja al cerrar el panel
   const cur = $('nav .on');
   // PC y Granja se repintan al cerrar un panel (equipo/guardadas/objetos cambian)
   if (cur && ['pc', 'farm'].includes(cur.dataset.s)) screen(cur.dataset.s);

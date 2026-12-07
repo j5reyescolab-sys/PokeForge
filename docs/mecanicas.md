@@ -45,10 +45,10 @@
   sprite 52px). `centerCombat` (en cada `renderBattle` y al redimensionar) deja el combate
   siempre centrado entre el cartel de oleada (el cartel `.banner` está al 26% de la arena; el cartel de zona nueva, al 35%;
   el combate se coloca por debajo del 35%) y el hueco del panel (`PANEL_H`), abierto o cerrado:
-  no se mueve al abrir/cerrar. **Móvil (≤500px)**: con el panel cerrado el combate baja al fondo
-  de la arena y sube sobre el panel al abrirlo (`centerCombat` se llama también desde `modal`/
-  `closeModal`). Estilos compactos (cabecera, barra de oleada, equipo, botones de forja) en el
-  bloque `@media(max-width:500px)` de `css/style.css`; el escritorio no cambia.
+  no se mueve al abrir/cerrar. **Móvil (≤500px)**: el combate se
+  coloca igual que en el ordenador (mismo `centerCombat`, sin reglas propias de posición); solo
+  cambian los tamaños: estilos compactos (cabecera, barra de oleada, equipo, botones de forja) en el
+  bloque `@media(max-width:500px)` de `css/style.css`.
 - Al salir de Combate a otra pantalla, el panel de forja se oculta (`body.away`); al volver
   al combate reaparece tal cual, y la forja sigue pausada hasta decidir.
 - Avisos (`toast`): salen justo bajo la barra del equipo (entre ella y el cartel de oleada).
