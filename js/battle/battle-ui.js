@@ -89,6 +89,14 @@ function centerCombat() {
   }
 }
 addEventListener('resize', centerCombat);
+// Si el diseño cambia después de pintar (fuentes, barras del móvil, imágenes), se recoloca al instante:
+// así los bichos nunca aparecen en un sitio y luego «suben» a su posición
+if (window.ResizeObserver) {
+  const ro = new ResizeObserver(() => requestAnimationFrame(centerCombat));
+  ['#arena', '#team', '#bottom'].forEach(s => $(s) && ro.observe($(s)));
+}
+if (document.fonts) document.fonts.ready.then(centerCombat);
+addEventListener('load', centerCombat);
 
 // Número de daño flotante (sup = eficaz, low = poco eficaz)
 function floatDmg(side, n, e) {
