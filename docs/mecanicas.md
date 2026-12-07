@@ -278,6 +278,9 @@
   que sigue al elemento) y muestra una tarjeta `#tut` con mensaje corto, ◀ / Siguiente / ✕. La
   tarjeta va arriba si lo resaltado está en la mitad baja. Para añadir un paso: una línea en `TUTORIAL`.
 
+## Ficha de un bicho (misma medida para todos)
+- monCard (ui/common.js) separa .mhead (nombre, nivel, rareza) y .mtypes (tipos). En la ficha (#modal .box.ficha) van cada uno en su línea, el sprite es mayor (92 px) y la caja tiene alto mínimo 530 px: todas miden igual (tarjeta 228 px) tengan 1 o 2 tipos. En los paneles compactos de la forja siguen en línea.
+
 ## Navegar entre fichas
 - Dentro de una ficha (equipo, PC o barra de combate) se pasa al anterior/siguiente de la lista con las flechas ◀ ▶ o **deslizando a los lados** (indNav en ui/common.js; desde la barra de combate la lista es el equipo, 	eamList).
 

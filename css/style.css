@@ -246,8 +246,11 @@ body.farmmode #farmbar{display:flex;align-items:center;gap:8px;justify-content:c
 .post .tier{margin-left:auto;font-size:12px;color:var(--acc);font-weight:700}
 .post .tk{flex:1;font-size:18px;letter-spacing:2px}
 .pickgrid{max-height:50vh;overflow:auto}
+/* Ficha de un bicho: misma estructura y medida para todos (nombre / tipos en líneas fijas) */
 #modal .box.ficha{min-height:min(530px,94dvh)}
-#modal .box.ficha .card{min-height:224px}
+#modal .box.ficha .mhead,#modal .box.ficha .mtypes{display:block;margin-bottom:3px}
+#modal .box.ficha .card{align-items:center}
+#modal .box.ficha .card .big{width:92px}
 #modal .box{touch-action:pan-y} /* el deslizar a los lados lo recibe la ficha */
 #modal select{width:100%;padding:8px;border-radius:6px;background:var(--pn2);color:inherit;
   border:1px solid #000;margin:6px 0}

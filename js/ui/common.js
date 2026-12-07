@@ -161,7 +161,8 @@ function monCard(m) {
   const st = stats(m);
   const rows = STAT_NAMES.map((_, i) => statRow(m, st, i)).join('');
   return `<div class="card">${img(m, 'big')}<div>
-    <b>${m.sh ? '✨' : ''}${SPECIES[m.s].n}</b> Nv.${m.lv} ${rarTag(m.s)} ${typeTags(m.s)}
+    <span class="mhead"><b>${m.sh ? '✨' : ''}${SPECIES[m.s].n}</b> Nv.${m.lv} ${rarTag(m.s)}</span>
+    <span class="mtypes">${typeTags(m.s)}</span>
     ${xpBar(m)}<div class="small xpt">${xpText(m)}</div>
     <div class="small">Naturaleza ${natLabel(m)}</div>
     <table><tr class="ivh"><td colspan="2" class="pw">Poder ${power(m)}</td><td colspan="2"
