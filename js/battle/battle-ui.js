@@ -34,15 +34,13 @@ const WALK_MS = 1800;
 
 // Velocidad x1 / x3 (S.speed; gameSpeed() en util.js la lee en todo el combate)
 function renderSpeed() {
-  const b = $('#spd'); if (!b) return;
-  b.textContent = '⏩ x' + gameSpeed();
-  b.classList.toggle('fast', gameSpeed() > 1);
+  $$('#spd button').forEach(b => b.classList.toggle('on', +b.dataset.v === gameSpeed()));
 }
 
-function toggleSpeed() {
-  S.speed = gameSpeed() === 1 ? 3 : 1;
+function setSpeed(v) {
+  if (gameSpeed() === v) return;
+  S.speed = v;
   save(); renderSpeed();
-  toast(S.speed === 3 ? 'Velocidad x3' : 'Velocidad x1');
 }
 
 function walkIn(side) {
