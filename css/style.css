@@ -73,8 +73,9 @@ header{display:flex;gap:6px;padding:8px;padding-top:max(8px,env(safe-area-inset-
 .xs{position:absolute;top:-6px;right:-6px;width:20px;height:20px;border-radius:50%;
   border:2px solid #000;background:#555;z-index:2}
 .xs.on{background:#e33;box-shadow:0 0 6px #f55}
-/* luchador activo: verde fosforito (no choca con el dorado legendario ni con el shiny) */
-#team .slot.act{border-color:#3dff8a;box-shadow:0 0 0 2px #3dff8a,0 0 12px #3dff8acc;z-index:2}
+/* luchador activo: TODO verde (marco y fondo), sea cual sea su rareza o shiny: sin naranja/dorado */
+#team .slot.act{border-color:#3dff8a;background:#1c5a38;animation:none;
+  box-shadow:0 0 0 2px #3dff8a,0 0 12px #3dff8acc;z-index:2}
 #team .slot.ko .spr{filter:grayscale(1);opacity:.4} /* solo el bicho: la bolita roja sigue iluminada */
 #team .slot.ko .xs.on{box-shadow:0 0 10px #f55,0 0 3px #fff}
 #team .hp{height:5px;border-width:1px;margin-bottom:1px}

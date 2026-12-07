@@ -210,8 +210,8 @@
 - Toda casilla de criatura (PC, equipo, combate) se tiñe entera según la rareza de la especie
   (`.slot.r1-r4`): gris Común, azul Poco común, lila Raro, dorado Legendario (borde + fondo).
   Un **shiny** (`.slot.sh`) gana a la rareza: marco blanco y fondo arcoíris que se anima.
-  El **luchador activo** de la barra del equipo lleva un marco **verde fosforito** con brillo
-  (`#team .slot.act`); no toca el fondo, así que se ve a la vez su rareza o su shiny.
+  El **luchador activo** de la barra del equipo va **todo en verde** (marco fosforito, brillo y
+  fondo verde; `#team .slot.act`), sea cual sea su rareza o shiny: nada de naranja/dorado.
 
 ## Barra inferior y Mochila
 - Orden: ⚔ Combate · 🗺 Aventura · 🌾 Granja · 💻 PC · 🎒 Mochila · 📖 Dex · ⚙ Ajustes.
