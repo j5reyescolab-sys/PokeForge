@@ -30,10 +30,14 @@ function showUpgrade() {
     : S.maxZone < forgeReq() ? `<div class="small">🔒 Para Nv.${lv + 1}: llega a ${ZONES[forgeReq()].n}</div>`
     : `<div class="small">Nv.${lv + 1}: aportado <b>${S.forgePaid}/${FORGE_PARTS}</b> · al completar, ⏱ ${fmtT(FORGE_TIME[lv - 1])}</div>
       <button id="uy">Aportar ${c} 💰</button>`;
+  // La tabla con todos los niveles solo se enseña al pulsar «ℹ Información»
   modal(`<h3>⚒ Forja Nv.${lv}</h3>
-    <div id="ftable" class="cmp up" style="text-align:left;font-weight:500;font-size:13px">${rows}</div>
-    <div class="row">${act}<button class="sec" id="ux">Cerrar</button></div>`, true, pend);
+    <div class="small">Ahora: IV mínimo ≥${forgeStats(lv).ivPct}%</div>
+    <div id="ftable" class="cmp up" style="text-align:left;font-weight:500;font-size:13px" hidden>${rows}</div>
+    <div class="row">${act}<button class="sec" id="ui">ℹ Información</button>
+      <button class="sec" id="ux">Cerrar</button></div>`, true, pend);
   $('#ux').onclick = closeModal;
+  $('#ui').onclick = () => { $('#ftable').hidden = !$('#ftable').hidden; dockModal(); };
   if ($('#uy')) $('#uy').onclick = () => {
     if (S.gold < c) return toast(`Necesitas ${c} oro`);
     upgradeForge(); closeModal(); showUpgrade();
