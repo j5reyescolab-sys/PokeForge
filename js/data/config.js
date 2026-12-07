@@ -13,6 +13,8 @@ const CANDY_BOSS = 0.35;  // ídem en la oleada del jefe
 const BOSS_MIN_IV = 8;    // IV mínimo de los rivales jefe (0-31); sus niveles nunca superan el tope de su zona
 const WAVE_HEAL = 0.3;    // al vencer una oleada (no jefe) el equipo vivo recupera este % de su vida máx.
 const KEEP_LV_W = 0.25;   // peso del nivel al elegir a quién sustituir (puntos de IV por nivel); manda el IV
+const ONLINE_URL = '';      // servidor que devuelve {"online": N}; vacío = solo cuenta a este jugador
+const ONLINE_POLL_MS = 60000;
 const NOTIFY_IV = 80;     // fichas de «mejor que tu mejor» solo desde este % de IVs (nueva especie y shiny: siempre)
 const SHINY_BASE = 1 / 1500; // prob. base de shiny por forja (x(1+0.25·nivel forja)); ~1-2 en toda la aventura
 const SHINY_MIN_IV = 0.95; // un shiny nace con al menos este % de IVs

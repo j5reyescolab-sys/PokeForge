@@ -48,6 +48,7 @@ function renderTop() {
   $('#fcost').textContent = forgeCost();
   const caught = Object.values(S.dex).filter(v => v === 2).length;
   $('#dexc').textContent = caught + '/' + (SPECIES.length - 1);
+  if (typeof renderWho === 'function') renderWho();
 }
 
 // top = panel en la mitad superior: el combate sigue visible y pulsable debajo

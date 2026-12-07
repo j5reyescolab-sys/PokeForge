@@ -428,8 +428,17 @@ textarea{
 .bagRow .bi{font-size:24px}.bagRow>div{flex:1}.bagRow .bn{font-weight:700;color:var(--acc)}
 .bagRow.zero{opacity:.55}
 .dmg.xpf{color:#4db3ff;font-size:16px;z-index:3}
-/* Nombre del entrenador (bajo el dinero) */
-#who{padding:0 10px 4px;font-size:13px;font-weight:600;color:var(--mut);cursor:pointer}
-#who.set{color:var(--tx);cursor:default}
+/* Fila de la ruta: nombre + Dex (izq.) · ruta (centro) · jugadores en línea (der.) */
+#topRow{display:flex;align-items:flex-start;gap:4px;padding:0 8px}
+#topRow>#who,#topRow>#online{flex:0 0 27%;min-width:0}
+#topRow>#stage{flex:1;min-width:0}
+#who{padding-top:8px;line-height:1.25;cursor:pointer}
+#who b{display:block;font-size:13px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#who.set b{color:var(--tx)}#who.set{cursor:default}
+#who span{display:block;font-size:11px;color:var(--mut)}
+#online{padding-top:10px;text-align:right;font-size:12px;color:var(--mut);white-space:nowrap}
+#online .dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#3ddc6e;
+  box-shadow:0 0 6px #3ddc6e;margin-right:5px}
+#online b{color:var(--tx)}
 #nmIn{width:100%;padding:10px;border-radius:8px;border:2px solid #000;background:var(--pn2);
   color:var(--tx);font-size:16px;margin:8px 0}

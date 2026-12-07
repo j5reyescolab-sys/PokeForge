@@ -51,7 +51,7 @@ function init() {
   bindEvents();
   renderAuto();
   offlineRewards();
-  renderTop(); renderWho(); $('#who').onclick = askName; renderTeam(); bindTeam();
+  renderTop(); $('#who').onclick = askName; startOnline(); renderTeam(); bindTeam();
   if (!S.team.length) chooseStarter(); else startWave();
   startLoops();
   const sw = 'serviceWorker' in navigator && location.protocol.startsWith('http');
