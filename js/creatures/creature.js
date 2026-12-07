@@ -97,7 +97,7 @@ function fixLineCap() {
 }
 
 // Progreso de EXP hacia el siguiente nivel: fracción 0-1 y EXP que falta
-const xpNeed = m => Math.max(0, (m.lv + 1) ** 3 - m.xp);
+const xpNeed = m => Math.max(0, Math.ceil((m.lv + 1) ** 3 - m.xp));
 const xpFrac = m => m.lv >= 100 ? 1
   : Math.max(0, Math.min(1, (m.xp - m.lv ** 3) / ((m.lv + 1) ** 3 - m.lv ** 3)));
 

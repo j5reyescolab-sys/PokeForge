@@ -74,6 +74,7 @@ function showMon(u, list = null, keep = false) {
     <button id="mlock">${m.lk ? '🔓 Desbloquear' : '🔒 Bloquear'}</button>
     <button class="red" id="mrel">${m.lk ? '🔒 Liberar' : 'Liberar'}</button>
     <button id="mx">Cerrar</button></div>${navHtml(list, u)}`);
+  $('#modal .box').classList.add('ficha'); // misma medida para todas las fichas
   $('#mx').onclick = closeModal;
   bindNav(list, u, nu => showMon(nu, list.filter(x => owned().some(o => o.u === x)), true));
   if (canEvolve(m)) {
