@@ -22,3 +22,6 @@
 - Tipos siniestro, acero y hada ya existen en la tabla pero aún no hay criaturas de esos tipos;
   habrá criaturas de doble tipo (fuego-volador, fuego-dragón…).
 - Ideas: sonido, entrenar EVs a propósito, intercambios, logros.
+
+- **Clan** (pantalla `screens/clan.js`, pestaña 🛡 junto a Aventura): ahora solo «Próximamente».
+  Ideas: guerras de clanes, jefe del clan entre sus miembros, jefes entre varios clanes.
