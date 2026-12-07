@@ -12,7 +12,10 @@ const GUIDE = [
     'IV (0-100 %): la calidad del bicho. Es lo ÚNICO que no se cambia después. Elige IV altos.',
     'Naturaleza: ▲ sube un stat un 10 % y ▼ baja otro. Se cambia con mentas 🪽.',
     'Nivel y EV sí mejoran con combates y caramelos 🍬.',
-    'Compara Poder (stats totales) e IV de cada stat en la ficha y en la comparación al forjar.'] },
+    'Ficha → 📊 Stats: base, IV, EV y final de cada stat (la barra muestra qué aporta cada parte).',
+    'Cada bicho tiene un rol (atacante, tanque, velocista…): elige naturaleza con ★ para su rol.',
+    'EV (máx. 252 por stat, 510 en total): los da combatir. En 🏋 Entrenar eliges a qué stat van,',
+    'usas pesas 🏋 (+10 donde quieras) o una esponja 🧽 para empezar de cero.'] },
   { t: '♻ Líneas llenas', l: [
     'Máx. por línea evolutiva = sus etapas: 1, 2 o 3 (equipo + PC).',
     'Con hueco, lo forjado entra solo al PC.',
@@ -34,7 +37,7 @@ const GUIDE = [
     'Liberar pide doble confirmación y da oro.',
     'Evolucionar es manual: sale el botón al llegar al nivel.'] },
   { t: '🍬 Objetos', l: [
-    'Caramelo: +1 nivel. Menta 🪽: cambia la naturaleza (eliges una de 25).',
+    'Caramelo: +1 nivel. Menta 🪽: cambia la naturaleza (cuadrícula 5×5 con vista previa).',
     'Se usan desde la ficha del bicho. La Mochila 🎒 solo enseña cuántos tienes.'] },
   { t: '🌾 Granja', l: [
     '5 jefes de farmeo (uno por tipo), 2 tickets al día cada uno.',

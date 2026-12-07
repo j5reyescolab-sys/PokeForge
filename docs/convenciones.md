@@ -20,4 +20,9 @@ llena el límite de 5 servidores por carpeta. Si no responde, arrancarlo de nuev
 comando de arriba (una sola vez, no uno por sesión). No usar `autoPort` ni otros puertos.
 Con file:// no funciona localStorage. Probar desde consola: `forge()`, `screen('pc')`, `S`.
 
+**Pruebas unitarias** (Node, sin navegador): `node tools/test-stats.js`. Cargan los archivos reales
+del juego en un contexto aislado y comprueban fórmulas de stats, naturalezas, límites de IV/EV,
+roles y que la fórmula de stats solo exista en `creatures/statcalc.js`. Pasarlas antes de subir
+cualquier cambio de stats/combate y añadir casos al cambiar una fórmula.
+
 - Tipografía: Inter (sans limpia, como pokecatch-online); el pixel art solo en sprites. Texto mínimo 11px, sin contornos negros duros salvo números de daño.

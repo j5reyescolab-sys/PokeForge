@@ -15,6 +15,7 @@ function cleanMon(m) {
     iv: nums(m.iv, 6, 0, 31), ev: nums(m.ev, 6, 0, 252), nat: intN(m.nat, 0, 24, 0), sh: !!m.sh };
   if (m.lk) c.lk = true;
   if (m.xs) c.xs = true;
+  if (m.evT === 'rol' || [0, 1, 2, 3, 4, 5].includes(m.evT)) c.evT = m.evT; // entrenamiento EV
   return c;
 }
 

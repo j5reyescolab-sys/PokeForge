@@ -8,13 +8,16 @@ cargados en orden desde `index.html`. **La misma lista va en `sw.js`.**
 |---|---|
 | `js/data/` | Contenido editable: `config` (DONATE_URL, STAT_NAMES, NATURES), `types`, `species`, `zones` |
 | `js/core/` | `util` ($, $$, rnd, sum, toast, constantes), `state` (S, guardar/cargar/exportar), `migrate` (comprobar y migrar partidas), `backup` (copias, archivo, pantalla de recuperación), `main` (init, bucles, offline, inicial) |
-| `js/creatures/` | `creature` (makeMon, stats, IV/EV, XP, evolución, pickSpecies), `sprites` (pixel art: `sprite(id, shiny)`), `pixel/` (generador, ver `docs/datos.md`) |
+| `js/creatures/` | `statcalc` (ÚNICA fórmula de stats, IV/EV, naturalezas; sin DOM), `roles` (rol automático y encaje de naturaleza), `creature` (makeMon, XP, evolución, pickSpecies), `sprites` (pixel art: `sprite(id, shiny)`), `pixel/` (generador, ver `docs/datos.md`) |
 | `js/battle/` | `battle` (oleadas, daño, tick, recompensas), `pick` (elige al mejor luchador por tipos), `scenery` (decorado por zona), `battle-ui` (arena, caminar, daño flotante) |
 | `js/forge/` | `forge` (forjar, mejorar, keep/release), `auto` (forja automática), `compare` (dos tarjetas lado a lado: tu mejor vs la nueva), `forge-ui` (modal) |
-| `js/ui/` | `common` (cabecera, modal, monCard, slotHtml), `confirm` (doble confirmación), `species` (ficha del Dex), `team` (equipo y detalle), `addteam` (hueco «+» del equipo), `swap` (selector de hueco PC → equipo) |
+| `js/ui/` | `common` (cabecera, modal, monCard, slotHtml), `confirm` (doble confirmación), `species` (ficha del Dex), `team` (equipo y showMon), `ficha` + `ficha-train` (ficha con pestañas Stats/Entrenar/Info), `natgrid` (cuadrícula 5x5 de naturalezas), `addteam` (hueco «+» del equipo), `swap` (selector de hueco PC → equipo) |
 | `js/map/` | mapa de aventura en pixel art (`mapdata`, `mapsprites`, `mapart`, `mapui`) |
 | `js/screens/` | `screens` (router `SCREENS`), una pantalla por archivo: farm, map, pc (+ `pc-drag`: arrastrar bichos entre Equipo y PC con ratón o dedo), bag (Mochila), clan (próximamente), dex, options |
 | `js/farm/` | `farm` (jefes, tickets, recompensas, objetos), `farm-use` (botones y ventanas de objetos en el detalle de la criatura), `farm-battle` (combate en masa) |
+| `js/farm/evitems.js` | Objetos de EV (pesa, esponja) |
+| `css/` | `style.css` (general) y `ficha.css` (ficha y naturalezas): nuevos estilos en archivos por pantalla |
+| `tools/` | Pruebas en Node (`node tools/test-stats.js`), no se publican en el juego |
 | `docs/` | Documentación por función (este archivo y los demás) |
 
 ## Orden de carga

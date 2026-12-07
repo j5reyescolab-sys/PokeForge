@@ -25,6 +25,47 @@
   (`releaseAsk` en `ui/team.js` → `confirmSteps` en `ui/confirm.js`): ventana propia en la parte
   alta (`#cfm`), 2 pasos; cancelar en cualquiera no libera. No usa `confirm()` nativo.
 
+## Estadísticas competitivas (`creatures/statcalc.js`, `roles.js`; pruebas `tools/test-stats.js`)
+- **Un único cálculo** para combate, ficha, comparación, previsualizaciones y pruebas: `calcStats(m, o)`
+  (`o` = cambios para previsualizar sin tocar la criatura, p. ej. `{nat: 11}`). `stats(m)` la llama.
+- Fórmula de cada stat (`calcStat`), con B = base de la especie, IV 0-31, EV 0-252, L = nivel:
+  - `core = ⌊(2·B + IV + ⌊EV/4⌋) · L / 100⌋`
+  - PS = `core + L + 10` · resto = `⌊(core + 5) · N⌋` con N = 1,1 (sube) / 0,9 (baja) / 1
+  - shiny: el resultado ×1,1 (`⌊·⌋`). La naturaleza nunca toca PS.
+- `statParts(m)`: de dónde sale cada stat final = base (con nivel) + IV + EV ± naturaleza + shiny
+  (las partes suman exactamente el final; es lo que pinta la barra de la ficha).
+- IV: `ivTotal` (0-186), `ivPct`, `ivPerfect` (cuántos a 31, ★ en la ficha).
+- EV: máx. 252 por stat y 510 en total (`addEv`/`evRoom`, nunca se pasa). Se ganan:
+  - **Combate** (`gainEv`): cada KO da los EV de la especie rival (`SPECIES[].ev`) a los vivos. Con
+    **entrenamiento automático** (`m.evT`, pestaña Entrenar) van al stat elegido, o a `'rol'` = el plan
+    del rol (`roleEvPlan`: sus stats buenos en orden y luego PS…); si ese stat está lleno, al de la especie.
+  - **Pesa 🏋** (+`PESA_EV`=10 en el stat que elijas; botones +10 / Máx): reparto manual.
+  - **Esponja 🧽**: pone todos los EV a 0 (pide confirmación). Ambos caen de los rivales
+    (`EV_DROP` 4 %, jefe `EV_DROP_BOSS` 30 %; `farm/evitems.js`). Se ven en la Mochila.
+- **Roles automáticos** (`roleOf(especie)`): con las stats base relativas a su media (no solo la más
+  alta): Velocista si Vel ≥1,25× y supera a su ataque y aguante; Atacante (físico/especial/mixto si
+  los dos ataques están a ≥90 %) si su mejor ataque ≥1,1× y supera al aguante (`(PS+Def)/2` o
+  `(PS+DfE)/2`); Tanque físico/especial o Defensor mixto (Def≈DfE ±0,15) si el aguante ≥1,03×;
+  si no, Equilibrado. El ataque que usa la especie (su tipo; físico o especial según Atq/AtE) va
+  ligado al rol. Reparto actual: 43 físicos, 38 especiales, 27 velocistas, 13+12 tanques, 7 def. mixtos,
+  6 mixtos, 5 equilibrados.
+- **Encaje naturaleza/rol** (`natFit`): ★ ideal (sube un stat del rol y baja el ataque que no usa;
+  mixto: baja su defensa más floja), ✓ buena (sube un stat del rol), ✗ mala (baja un stat que el rol usa),
+  sin marca = indiferente o neutra.
+- **Cuadrícula de naturalezas** (`ui/natgrid.js`, ficha → Entrenar → 🪽 Naturaleza): 5×5 (filas ▲ sube
+  +10 %, columnas ▼ baja −10 %, diagonal neutra en gris), marca la actual (azul), la elegida (dorado) y
+  ★/✓/✗ según el rol. Al tocar una se ve la previsualización (stats ahora → con ella, diferencia) y
+  solo al confirmar se gasta 1 menta. Se puede abrir sin mentas para consultar.
+- **Ficha** (`ui/ficha.js`, `ficha-train.js`): cabecera (imagen, nombre, nivel, rareza, tipos, rol,
+  naturaleza con ★/✓/✗, EXP) y 3 pestañas de alto fijo (290 px, lo que no cabe se desplaza):
+  📊 Stats (Base · IV · EV · Final + barra apilada base/IV/EV/naturaleza; resumen IV total, %, ★
+  perfectas, EV, base total, Poder; «⚖ Comparar» con el mejor de su línea), 🏋 Entrenar (EV, pesas,
+  automático, esponja, caramelos y naturaleza) y 🧬 Info (movimientos = ataque de cada tipo con su
+  categoría, habilidad «próximamente», familia evolutiva con niveles: verde si la tienes, dorada la
+  actual, ??? si no la has visto). La pestaña se recuerda (`FICHA_TAB`).
+- Pendiente (no existe aún en el juego): movimientos propios y habilidades, crianza y PvP. Cuando
+  existan deben usar `calcStats`; `roleOf` podrá tener en cuenta los movimientos.
+
 ## Combate (`js/battle/`)
 - Cada `TICK` (1200 ms a x1) hay un turno: pega el más rápido y, 0,45·TICK después, el otro (cada golpe actualiza su barra de vida al momento, `setHp`); tras caer un rival o un aliado hay una pausa con fundido (450 ms; 900 ms si acaba la oleada) antes del siguiente / de cambiar de oleada (`resolveTurn`, `tickBusy`). Entrada caminando `WALK_MS`=1800. **Velocidad**: todas las esperas pasan por `gameSpeed()` (`core/util.js`, lee `S.speed`, por defecto 1): el selector con los dos botones «x1» «x3» (esquina de la arena; el elegido en azul, `setSpeed` en `battle-ui.js`) fija `S.speed` 1 o 3 (se guarda); afecta a turnos, pausas, entradas, efectos de ataque y desplazamiento del fondo. Un aliado que cae se desvanece y entra el relevo con un fundido (`resolveTurn`). Antes: TICK 550 y todo a la vez.
 - Daño: físico o especial según Atq vs AtE; usa el tipo más eficaz; potencia 60, x1.5.

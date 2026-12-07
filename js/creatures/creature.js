@@ -17,12 +17,8 @@ function makeMon(s, lv, opt = {}) {
   return { u: S.uid++, s, lv, xp: lv ** 3, iv, ev: [0, 0, 0, 0, 0, 0], nat: rnd(0, 24), sh };
 }
 
-// Naturaleza: sube un stat x1.1 y baja otro x0.9 (si coinciden, neutra)
-function natMod(m, i) {
-  const up = 1 + Math.floor(m.nat / 5), dn = 1 + m.nat % 5;
-  if (up === dn) return 1;
-  return i === up ? 1.1 : i === dn ? 0.9 : 1;
-}
+// Naturaleza: sube un stat x1.1 y baja otro x0.9 (si coinciden, neutra). Cálculo en statcalc.js
+const natMod = (m, i) => natMulOf(m.nat, i);
 
 // Clase/marca de un stat según la naturaleza (sube = verde +, baja = rojo −)
 const natCls = (m, i) => natMod(m, i) > 1 ? 'nu' : natMod(m, i) < 1 ? 'nd' : '';
@@ -36,19 +32,10 @@ function natLabel(m) {
     <span class="nu">▲${STAT_NAMES[up]}</span> <span class="nd">▼${STAT_NAMES[dn]}</span></span>`;
 }
 
-// Shiny: todas las stats (HP incluido) x1.1
-function stats(m) {
-  const b = SPECIES[m.s].b;
-  const shMul = m.sh ? 1.1 : 1;
-  return b.map((bs, i) => {
-    const ev = Math.floor(m.ev[i] / 4);
-    const core = Math.floor((2 * bs + m.iv[i] + ev) * m.lv / 100);
-    const base = i === 0 ? core + m.lv + 10 : Math.floor((core + 5) * natMod(m, i));
-    return Math.floor(base * shMul);
-  });
-}
+// Stats finales: SIEMPRE por calcStats (statcalc.js), el mismo cálculo en todo el juego
+const stats = m => calcStats(m);
 
-const ivPct = m => Math.round(sum(m.iv) / 186 * 100);
+const ivPct = m => Math.round(ivTotal(m) / (IV_MAX * 6) * 100);
 // Calidad de una criatura = suma de IVs (0-186). Es lo ÚNICO que no se puede cambiar después
 // (el nivel, la naturaleza y los stats sí), así que es lo que decide si una es mejor que otra
 const ivScore = m => sum(m.iv);
@@ -130,11 +117,18 @@ function evolveMon(m) {
   return true;
 }
 
-// ev = [índiceStat, cantidad]. Límite 252 por stat y 510 en total
+// EV de un combate: ev = [stat de la especie, cantidad]. Con entrenamiento (m.evT) van al stat
+// elegido (o al plan del rol, 'rol'); si ese ya está lleno, al de la especie. Límites: addEv
 function gainEv(m, ev) {
   const [i, n] = ev;
-  const add = Math.min(n, 252 - m.ev[i], 510 - sum(m.ev));
-  if (add > 0) m.ev[i] += add;
+  const t = evTarget(m);
+  if (t >= 0 && addEv(m, t, n) > 0) return;
+  addEv(m, i, n);
+}
+// Stat al que va el entrenamiento automático ahora (-1 = el de la especie)
+function evTarget(m) {
+  if (m.evT === 'rol') return roleEvPlan(m.s).find(i => evRoom(m, i) > 0) ?? -1;
+  return Number.isInteger(m.evT) && evRoom(m, m.evT) > 0 ? m.evT : -1;
 }
 
 // Elige especie de un pool; las raras aparecen menos

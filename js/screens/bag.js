@@ -22,6 +22,7 @@ SCREENS.bag = {
       <div class="small">Se usan desde el detalle de cada criatura (toca una en el PC o en el equipo).</div>
       <h4>Caramelos</h4>${candies}
       <h4>Objetos</h4>${bagRow('🪽', 'Menta', 'Cambia la naturaleza de una criatura', invN('mint'))}
+      ${EV_ITEMS.map(x => bagRow(x.ico, x.n, x.d, invN(x.k))).join('')}
       <h4>Próximamente</h4>${soon}`;
   },
 };

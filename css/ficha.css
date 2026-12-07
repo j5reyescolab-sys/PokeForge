@@ -1,0 +1,56 @@
+/* Ficha de criatura (ui/ficha.js, ficha-train.js) y cuadrícula de naturalezas (ui/natgrid.js) */
+.frole{margin:2px 0}
+.role{display:inline-block;border:2px solid #5fb0ff;background:#123456;color:#d8ecff;
+  border-radius:6px;padding:0 5px;font-size:12px;font-weight:700;margin-right:3px}
+.fit{display:inline-block;margin-left:3px;font-weight:700}
+.fit.f2{color:#ffd84a}.fit.f1{color:#8ef58c}.fit.f-1{color:#ff8a8a}.fit.f0{color:#aaa}
+.ftabs{display:flex;gap:4px;margin:6px 0 4px}
+.ftab{flex:1;padding:5px 2px;font-size:13px;background:#2a3346;border:1px solid #445}
+.ftab.on{background:var(--acc,#3a7bff);color:#fff;border-color:#9cf}
+/* alto fijo: todas las fichas y pestañas miden igual (lo que no cabe, se desplaza dentro) */
+.fbody{height:290px;overflow-y:auto;text-align:left;overscroll-behavior:contain}
+.fbody h4{margin:6px 0 3px;font-size:13px}
+
+/* Tabla de stats: base · IV · EV · final + barra apilada */
+.fst,.fev{width:100%;border-collapse:collapse;font-size:12px}
+.fst td,.fev td{padding:1px 3px;white-space:nowrap}
+.fst td.fin{font-weight:700;color:#fff;text-align:right}
+.fsh td{color:var(--mut);font-size:10px}
+.sbw{width:100%}
+.sb{display:flex;height:8px;background:#0008;border-radius:4px;overflow:hidden;min-width:60px}
+.sb i{display:block;height:100%}
+.pb{background:#e07a24}.pi{background:#ffd84a}.pe{background:#3aa0ff}.pn{background:#5fd35c}
+.px{background:repeating-linear-gradient(45deg,#c33 0 3px,#611 3px 6px)}
+.lg{display:inline-block;width:8px;height:8px;border-radius:2px;margin:0 1px 0 4px}
+.fsum{margin-top:4px}
+.fev .evb{padding:1px 6px;font-size:11px}
+.fev select,#evt{font-size:12px}
+.mv{margin:2px 0;font-size:12px}
+
+/* Familia evolutiva */
+.famrow{display:flex;align-items:center;gap:4px;justify-content:center}
+.fam{flex:1;max-width:96px;border:2px solid #445;border-radius:8px;padding:3px;text-align:center;
+  font-size:11px;background:#1a2030}
+.fam.own{border-color:#3fa34d}.fam.cur{border-color:#ffd84a;background:#3a3420}
+.fam .spr{width:44px;height:44px;image-rendering:pixelated}
+.fam span,.fam em{display:block}.fam em{color:var(--mut);font-style:normal}
+.fam .unk{display:block;font-size:28px;color:#556;height:44px;line-height:44px}
+.fam-lv{font-size:10px;color:var(--mut);text-align:center}
+
+/* Cuadrícula 5x5 de naturalezas */
+.ngrid{width:100%;border-collapse:separate;border-spacing:2px;font-size:10px;margin:4px 0}
+.ngrid th{font-size:10px;padding:0}
+.ngrid td.ng{border:2px solid #334;border-radius:5px;background:#1d2433;text-align:center;
+  padding:2px 1px;cursor:pointer;position:relative;line-height:1.15}
+.ngrid td.ng b{display:block;font-size:10px}
+.ngrid td.ng i{display:block;font-style:normal;color:var(--mut);font-size:9px}
+.ngrid td.ng u{position:absolute;top:0;right:2px;text-decoration:none;font-weight:700}
+.ngrid td.neu{background:#2a2a2a;color:#aaa}
+.ngrid td.f2{background:#3a3418}.ngrid td.f2 u{color:#ffd84a}
+.ngrid td.f1{background:#173a20}.ngrid td.f1 u{color:#8ef58c}
+.ngrid td.f-1{background:#3a1a1a}.ngrid td.f-1 u{color:#ff8a8a}
+.ngrid td.cur,.ngk.cur{border-color:#5fb0ff}
+.ngrid td.sel,.ngk.sel{border-color:#ffd84a;box-shadow:0 0 6px #ffd84a}
+.ngk{border:2px solid;border-radius:4px;padding:0 3px}
+.npv{margin:2px auto;font-size:12px;border-collapse:collapse}
+.npv td{padding:0 5px;text-align:right}

@@ -74,7 +74,7 @@ function showMon(u, list = null, keep = false) {
   const evo = !canEvolve(m) ? ''
     : evoTaken(m) ? `<button id="mevo" class="sec" disabled>Ya tienes un ${SPECIES[m.s + 1].n}</button>`
     : `<button id="mevo">Evolucionar → ${SPECIES[m.s + 1].n}</button>`;
-  modal(`${monCard(m)}${useButtonsHtml(m)}${inTeam ? '' : pickerHtml()}<div class="row">${evo}${btns}
+  modal(`${fichaHtml(m)}${inTeam ? '' : pickerHtml()}<div class="row">${evo}${btns}
     <button id="mlock">${m.lk ? '🔓 Desbloquear' : '🔒 Bloquear'}</button>
     <button class="red" id="mrel">${m.lk ? '🔒 Liberar' : 'Liberar'}</button>
     <button id="mx">Cerrar</button></div>${navHtml(list, u)}`);
@@ -86,7 +86,7 @@ function showMon(u, list = null, keep = false) {
       evolveMon(m); save(); renderTeam(); closeModal(); showMon(u, list);
     };
   }
-  bindUse(m);
+  bindFicha(m, list);
   if (inTeam) $('#mlead').onclick = () => { makeLeader(m); afterTeamChange(m, true); };
   if (inTeam) $('#mswap').onclick = () => showSwapPicker(m);
   if (inTeam) $('#mmove').onclick = () => { if (moveMon(m, true)) afterTeamChange(m, true); };

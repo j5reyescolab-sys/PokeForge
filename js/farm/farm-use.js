@@ -7,7 +7,8 @@ function useButtonsHtml(m) {
     `<button class="sec" id="${id}"
       ${invN(k) < 1 || (id === 'uc' && atCap(m)) ? 'disabled' : ''}>${ico} ${txt} <b>×${invN(k)}</b></button>`;
   return `<div class="row useRow">${b('uc', '🍬', 'Subir nivel', 'candy')}
-    ${b('un', '🪽', 'Cambiar naturaleza', 'mint')}</div>${candyBtnsHtml(m)}`;
+    ${b('un', '🪽', 'Naturaleza', 'mint').replace('disabled', '')}</div>${candyBtnsHtml(m)}`;
+  // (la cuadrícula de naturalezas se abre siempre, para consultar, aunque no haya mentas)
 }
 
 // Vuelve al detalle de la criatura (ya con los cambios) y repinta el equipo
@@ -22,19 +23,4 @@ function bindUse(m) {
   bindCandies(m);
 }
 
-const natPlain = n => {
-  const up = 1 + Math.floor(n / 5), dn = 1 + n % 5;
-  return up === dn ? `${NATURES[n]} (neutra)` : `${NATURES[n]} ▲${STAT_NAMES[up]} ▼${STAT_NAMES[dn]}`;
-};
-
-function pickNature(m) {
-  const opts = NATURES.map((_, n) =>
-    `<option value="${n}" ${m.nat === n ? 'selected' : ''}>${natPlain(n)}</option>`).join('');
-  modal(`<h3>🪽 ${SPECIES[m.s].n}</h3><div class="small">Ahora: ${natLabel(m)}</div>
-    <select id="fnat">${opts}</select>
-    <div class="row"><button id="fok">Cambiar (1 🪽)</button><button class="sec" id="fx">Volver</button></div>`);
-  $('#fx').onclick = () => backToMon(m);
-  $('#fok').onclick = () => {
-    if (useMint(m, +$('#fnat').value)) { toast('Naturaleza cambiada'); backToMon(m); }
-  };
-}
+// La naturaleza se cambia en la cuadrícula 5x5 (pickNature, ui/natgrid.js)
