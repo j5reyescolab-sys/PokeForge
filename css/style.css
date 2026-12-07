@@ -51,19 +51,10 @@ header{display:flex;gap:6px;padding:8px;padding-top:max(8px,env(safe-area-inset-
 .prog i{display:block;height:100%;background:var(--acc);transition:width .3s}
 .field{flex:1;display:flex;justify-content:space-around;align-items:flex-start;padding-top:10px}
 .field{position:relative;align-items:flex-start;padding-top:50px;overflow:hidden}
-#scene{position:absolute;inset:0;z-index:0;overflow:hidden}
-#scene .deco{position:absolute;left:0;font-size:30px;line-height:1;white-space:nowrap;opacity:.9}
-#scene .deco.top{top:2%}#scene .deco.bot{bottom:2%}
-#scene .road{
-  position:absolute;left:0;right:0;top:14%;bottom:14%;
-  background:repeating-linear-gradient(90deg,var(--path) 0 40px,
-    color-mix(in srgb,var(--path) 85%,#000) 40px 80px);
-  border-top:4px solid #0005;border-bottom:4px solid #0005;
-}
-#scene.walk .road{animation:road .5s linear infinite}
-#scene.walk .deco{animation:deco .5s linear infinite}
-@keyframes road{to{background-position:-80px 0}}
-@keyframes deco{to{translate:-120px 0}}
+#scene{position:absolute;inset:0;z-index:0;overflow:hidden;background-repeat:repeat-x;
+  background-position:0 center;image-rendering:pixelated;background-color:#1b1d2b}
+#scene.walk{animation:sceneWalk 2s linear infinite} /* una vuelta de la imagen cada 2 s */
+@keyframes sceneWalk{to{background-position-x:calc(var(--tw) * -1)}}
 .side{position:relative;z-index:1;width:42%;text-align:center;transition:transform .25s}
 .shot{position:absolute;z-index:5;font-size:26px;line-height:1;pointer-events:none}
 .shot.orb{width:16px;height:16px;border-radius:50%;border:2px solid #000}

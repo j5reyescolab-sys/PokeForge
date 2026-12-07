@@ -1,35 +1,22 @@
-// Decorado de cada zona: d = adorno a los lados, p = color del camino
+// Fondo de cada zona: color del camino (el resto del paisaje lo dibuja sceneart.js según MAP_BIOME)
 const SCENE = {
-  'Bosque Verdín': { d: '🌲🌳🌲🍄', p: '#4a3a22' },
-  'Cueva Lunar': { d: '🪨🦇🪨💎', p: '#2a2840' },
-  'Puerto Cala': { d: '⚓🌴⛵🌴', p: '#d8c48a' },
-  'Central Eléctrica': { d: '⚡🏭⚡🔌', p: '#5a5a5a' },
-  'Jardín Flor': { d: '🌸🌷🌼🌺', p: '#c8a878' },
-  'Torre Fantasma': { d: '🪦🕯️🪦🌫️', p: '#2a2238' },
-  'Costa Brisa': { d: '🌴🐚🌊🌴', p: '#e0cc90' },
-  'Dojo Psíquico': { d: '🔮⛩️🔮🧘', p: '#5a3a5a' },
-  'Zona Safari': { d: '🌾🌳🌾🦒', p: '#b09a50' },
-  'Mansión Tóxica': { d: '☠️🍄🧪🍄', p: '#4a3a4a' },
-  'Islas Espuma': { d: '🌊🏝️🌊🐚', p: '#d0c090' },
-  'Volcán Ígneo': { d: '🌋🔥🪨🔥', p: '#4a2a1a' },
-  'Laboratorio Fósil': { d: '🦴🧪🔬🦴', p: '#707880' },
-  'Ruta Dragón': { d: '🏔️🐉🏔️🪨', p: '#6a5a8a' },
-  'Picos Helados': { d: '❄️🏔️⛄❄️', p: '#dce8f0' },
-  'Cumbre Tormenta': { d: '⛈️⚡🪨⚡', p: '#555a3a' },
-  'Cráter Llama': { d: '🌋🔥🌋🪨', p: '#5a2a18' },
-  'Liga Valdora': { d: '🏛️🏆🏛️⭐', p: '#d8c890' },
-  'Cueva Origen': { d: '🔮🪨✨🪨', p: '#3a2a50' }
+  'Bosque Verdín': '#4a3a22', 'Cueva Lunar': '#3a3858', 'Puerto Cala': '#d8c48a',
+  'Central Eléctrica': '#6a6a6a', 'Jardín Flor': '#c8a878', 'Torre Fantasma': '#3a3050',
+  'Costa Brisa': '#e0cc90', 'Dojo Psíquico': '#6a4a6a', 'Zona Safari': '#b09a50',
+  'Mansión Tóxica': '#5a4a5a', 'Islas Espuma': '#d0c090', 'Volcán Ígneo': '#5a3a2a',
+  'Laboratorio Fósil': '#808890', 'Ruta Dragón': '#7a6a9a', 'Picos Helados': '#dce8f0',
+  'Cumbre Tormenta': '#656a4a', 'Cráter Llama': '#6a3a28', 'Liga Valdora': '#d8c890',
+  'Cueva Origen': '#4a3a60',
 };
-const SCENE_DEF = { d: '🌳🌳🌿🌳', p: '#c8a064' }; // rutas: camino de tierra con árboles
+const SCENE_DEF = '#c8a064'; // rutas: camino de tierra
 
-// Pinta el fondo (suelo, camino y adornos) de la zona actual
+// Pinta el fondo de la zona actual: imagen repetible en horizontal (al caminar se desplaza)
 function renderScene() {
-  const z = ZONES[S.zone], sc = SCENE[z.n] || SCENE_DEF, el = $('#scene');
+  const z = ZONES[S.zone], el = $('#scene');
   if (!el) return;
-  const row = (sc.d.match(/\p{Extended_Pictographic}️?/gu) || []).join('');
-  const deco = (row.repeat(6));
-  el.style.setProperty('--path', sc.p);
-  el.style.background = `linear-gradient(${z.bg}, #1b1d2b)`;
-  el.innerHTML = `<div class="deco top">${deco}</div><div class="road"></div>
-    <div class="deco bot">${deco}</div>`;
+  const k = Math.max(3, Math.ceil(el.clientHeight / SC_H)); // ampliación entera (pixel art nítido)
+  el.style.backgroundImage = `url(${sceneImage(S.zone, SCENE[z.n] || SCENE_DEF)})`;
+  el.style.backgroundSize = `${SC_W * k}px ${SC_H * k}px`;
+  el.style.setProperty('--tw', SC_W * k + 'px');
+  el.innerHTML = '';
 }

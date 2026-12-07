@@ -7,7 +7,7 @@ const JS = [
   'creatures/pixel/draw', 'creatures/pixel/arch-a', 'creatures/pixel/arch-b',
   'creatures/pixel/features', 'creatures/pixel/designs',
   'creatures/sprites', 'creatures/creature', 'creatures/teams',
-  'battle/battle', 'battle/modes', 'battle/pick', 'battle/scenery', 'battle/battle-ui',
+  'battle/battle', 'battle/modes', 'battle/pick', 'battle/sceneart', 'battle/scenery', 'battle/battle-ui',
   'forge/forge', 'forge/auto', 'forge/compare', 'forge/forge-ui',
   'farm/farm', 'farm/farm-use', 'farm/candies', 'farm/farm-battle',
   'ui/common', 'ui/confirm', 'ui/species', 'ui/team', 'ui/addteam', 'ui/swap', 'ui/name', 'ui/online',

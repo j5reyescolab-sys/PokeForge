@@ -251,6 +251,9 @@
   **Ya no existen** los botones Equipar / Al PC / Liberar: para equipar, desde el PC.
   En Auto, una nueva que supera a tu mejor se guarda siempre (si hay hueco), sin ventana.
 
+## Fondo del combate (js/battle/sceneart.js, scenery.js)
+- Pixel art por código (como el mapa): cada zona tiene su fondo (sceneImage, 160×178 px, repetible en horizontal, caché por zona): cielo (día/noche/atardecer, SC_SKY), siluetas lejanas (colinas, montañas, árboles, ciudad, torres o mar), suelo con la paleta del paisaje (MAP_BIOME/MAP_PAL, MAP_DECO), camino con franjas (color en SCENE) y adornos grandes delante. Se amplía ×3 (entero) y al caminar se desplaza (#scene.walk, 2 s por vuelta). Depende de js/map/ (paleta y sprites).
+
 ## Mapa de aventura (`js/map/`, pestaña 🗺 Mapa en Aventura)
 - Mapa original de la región dibujado en pixel art por código (sin imágenes): `mapart.js` pinta
   una sola vez un canvas de `MAP_W`×`MAP_H` px (tierra = cerca del camino, mar = el resto; cada tramo
