@@ -111,6 +111,11 @@
   de la bolita roja también entera, el resto `BENCH_XP`. Ajustar en `config.js`.
 - Primera criatura de una especie (forja manual o auto): sale una ficha «🆕 ¡NUEVO!» con sus
   stats (`showNew` en `forge/forge-ui.js`); con Auto ON la forja espera a que pulses «Vale».
+- **Caramelos raros** (`js/farm/candies.js`, `CANDIES`): cada KO suelta uno con `CANDY_DROP` (5 %;
+  oleada del jefe `CANDY_BOSS` 35 %), según el nivel del rival (`min`) y pesos `w`. 🍡 S +500 EXP,
+  🍭 M +3000, 🍩 L +15000, 🍪 XL +60000 (EXP fija: para el final, donde un nivel cuesta decenas de
+  miles) y 🍬 ★ +1 nivel entero (rivales Nv.85+; también lo da la Granja). Se usan en el detalle
+  de la criatura (respetan el tope de zona: la EXP sobrante se guarda). Inventario en `S.farm.inv`.
 - Forja auto: si lo forjado supera en IV a tu mejor, sale también la comparación «⭐ ¡Mejor que tu
   mejor!» (`showBetter`; la forja espera a «Vale»). Plan futuro: acumular varios ejemplares por
   línea (hasta ~20) y elegir por IV/naturaleza.

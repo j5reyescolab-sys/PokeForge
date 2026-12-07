@@ -22,7 +22,7 @@ SCREENS.farm = {
           se arrastra entre oleadas.</div></section>
       <div class="small">Cada jefe da ${FARM_TICKETS} 🎟 al día. Cada victoria lo hace más fuerte y su
         recompensa mayor.</div>
-      <div class="small">Tus objetos: 🍬 ${i.candy} · 🪽 ${i.mint}. Se usan desde el
+      <div class="small">Tus objetos: 🍬 ${i.candy} · 🪽 ${i.mint}${CANDIES.filter(c => c.xp).map(c => ` · ${c.ico} ${invN(c.k)}`).join('')}. Se usan desde el
         detalle de cada criatura (toca una en el PC o en el equipo).</div>
       ${FARM_KEYS.map(bossHtml).join('')}`;
   },

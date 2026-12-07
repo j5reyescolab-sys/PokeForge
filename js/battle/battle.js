@@ -134,6 +134,7 @@ function rewardKo(e) {
   S.pc.forEach(m => { if (lineRoot(m.s) === root) gainXp(m, xp * SAME_XP); });
   S.gold += 2 + e.m.lv;
   S.cry += 1; // cada bicho derrotado da 1 💎 para forjar
+  if (!FARMRUN) dropCandy(e);
 }
 
 function endWave(win) {

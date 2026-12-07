@@ -9,7 +9,7 @@ const JS = [
   'creatures/sprites', 'creatures/creature', 'creatures/teams',
   'battle/battle', 'battle/pick', 'battle/scenery', 'battle/battle-ui',
   'forge/forge', 'forge/auto', 'forge/compare', 'forge/forge-ui',
-  'farm/farm', 'farm/farm-use', 'farm/farm-battle',
+  'farm/farm', 'farm/farm-use', 'farm/candies', 'farm/farm-battle',
   'ui/common', 'ui/confirm', 'ui/species', 'ui/team', 'ui/addteam', 'ui/swap',
   'screens/screens', 'screens/farm', 'screens/map', 'screens/pc',
   'screens/dex', 'screens/options',

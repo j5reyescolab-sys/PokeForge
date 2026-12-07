@@ -3,10 +3,10 @@
 
 // Filas de botones para el detalle de m; los que no tienen objetos salen apagados
 function useButtonsHtml(m) {
-  const inv = FD().inv, b = (id, ico, txt, k) =>
-    `<button class="sec" id="${id}" ${inv[k] < 1 ? 'disabled' : ''}>${ico} ${txt} <b>×${inv[k]}</b></button>`;
+  const b = (id, ico, txt, k) =>
+    `<button class="sec" id="${id}" ${invN(k) < 1 ? 'disabled' : ''}>${ico} ${txt} <b>×${invN(k)}</b></button>`;
   return `<div class="row useRow">${b('uc', '🍬', 'Subir nivel', 'candy')}
-    ${b('un', '🪽', 'Cambiar naturaleza', 'mint')}</div>`;
+    ${b('un', '🪽', 'Cambiar naturaleza', 'mint')}</div>${candyBtnsHtml()}`;
 }
 
 // Vuelve al detalle de la criatura (ya con los cambios) y repinta el equipo
@@ -17,6 +17,7 @@ function backToMon(m) {
 function bindUse(m) {
   $('#uc').onclick = () => { if (useCandy(m)) { toast(`${SPECIES[m.s].n} sube a Nv.${m.lv}`); backToMon(m); } };
   $('#un').onclick = () => pickNature(m);
+  bindCandies(m);
 }
 
 const natPlain = n => {
