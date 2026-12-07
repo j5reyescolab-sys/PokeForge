@@ -11,7 +11,9 @@
 - Shiny base 1/512; todas sus stats (PS incluido) x1.1 (`stats()`). Evolución **manual**: subir de nivel no evoluciona; cuando `lv ≥ e`, el botón
   «Evolucionar» de la ficha (`evolveMon`, `ui/team.js`) pasa a la siguiente etapa. Las apariciones
   (combate, granja, forja) salen en su forma base. Las demás de la línea quedan como se capturaron.
-- Máx. 4 por línea evolutiva (`MAX_SPECIES`, cuenta equipo + PC). Equipo de 6.
+- Máx. por línea evolutiva = **su nº de etapas** (1, 2 o 3; `maxSp`/`lineLen`, cuenta equipo +
+  PC). Una línea de 3 etapas admite 3 ejemplares, una de 2 admite 2, una sin evolución solo 1.
+  Si ya tienes más (partidas antiguas) se quedan, pero no entran más. Equipo de 6.
 - **Tope de nivel por zona** (`levelCap` en `creature.js`): en aventura nadie pasa del nivel
   máximo de la zona actual (`ZONES[S.zone].lv[1]`; Ruta 1 = 7, Dojo Psíquico = 52). La EXP
   sobrante se guarda y sube de nivel al cambiar a una zona con tope mayor. En granja el tope es 100.
@@ -55,7 +57,7 @@
   que tu mejor", quién es "el peor" de una línea (capturar/liberar), la forja Auto y el orden
   "IV" del PC. Aunque tenga más nivel, mejor naturaleza o más stats, manda el IV. El Poder
   (`power`) solo se muestra a título informativo.
-- Forja con la línea llena (4/4): **solo se enseña si la nueva mejora (IV) a la peor de la
+- Forja con la línea llena (tantos como etapas): **solo se enseña si la nueva mejora (IV) a la peor de la
   línea** (o es shiny). Entonces el modal muestra dos tarjetas, izquierda "Tu peor" y derecha
   "Nueva" (siempre ✅ MEJOR la nueva), y cada stat lleva su IV con ▲/▼ frente al otro
   (`forge/compare.js`). Botones: **Capturar al mejor** (entra la nueva, sale la peor) y
@@ -64,6 +66,19 @@
   "top" (forjado, mejora de forja) se apoyan justo encima de la barra de forja
   (`dockModal` en `ui/common.js`); el combate no se encoge y la barra queda libre. `centerCombat` (`battle-ui.js`) centra
   los bichos entre el cartel de oleada y el panel; `PANEL_H` (292) = alto del panel de forjado. Especie nueva: tarjeta única.
+- **Dos Dex** (pestañas «Normal» y «✨ Shiny» en `screens/dex.js`, con su contador x/151): `S.dex`
+  (1 visto / 2 capturado) y `S.dexS` (2 = shiny capturado alguna vez; los rivales nunca son shiny,
+  no hay «visto»). `markDex(m)` (`creature.js`) registra al forjar, elegir inicial y evolucionar; al
+  cargar, `syncDexShiny` añade los shiny que ya tengas. La pestaña shiny muestra el sprite shiny.
+- **Flechas ◀ ▶** (fila inferior de la ficha, `navHtml`/`bindNav` en `ui/common.js`): en el PC y en
+  el equipo pasan por las criaturas de **la misma cuadrícula** desde la que abriste (respeta filtro
+  y orden del PC); en el Dex, por las especies ya conocidas de la pestaña activa. Dan la vuelta.
+  No salen al abrir la ficha con pulsación larga desde la barra de combate.
+- **Dex**: pulsar una casilla vista/capturada abre la ficha de especie (`showSpecies`, `ui/species.js`):
+  stats base, evolución («Viene de»/«Evoluciona a … Nv.N») y «Dónde encontrarlo» con %: zonas
+  (`pickShare` = peso 1/rareza^1.6 dentro del `pool` de la zona), jefes (nivel fijo), forja
+  (`forgePool()` actual; 🔒 si aún no se desbloquea) y jefes de granja (`farmPool`/`farmTop`). Sin
+  fuentes = «Solo se consigue evolucionando». Las casillas `???` solo avisan con un aviso.
 - PC: cada casilla muestra nº de Dex (`N.º id`, el mismo que en la pantalla Dex), nombre, nivel e IV.
   Arriba el **Equipo** (caja azul, 6 casillas); abajo la **Pokédex** de guardadas con filtro por
   tipo y orden (N.º Dex, recientes = mayor `u`, nombre, rareza, nivel, suma de stats). El
@@ -102,6 +117,8 @@
   activarla en otra se la quita a la anterior; `toggleShare` en `ui/team.js`; botón en la esquina
   de su casilla del equipo; también afecta a `releaseXp`). Además, quien sea de la **misma
   familia evolutiva** (`lineRoot`) que el rival derrotado gana `SAME_XP` (50 %) aunque esté en el banquillo sin bolita.
+  **Los caídos también ganan EXP** (con las mismas reglas; los EVs solo los vivos) y los de la
+  misma familia **guardados en el PC** ganan `SAME_XP` (`rewardKo` en `battle.js`; respeta el tope de zona).
 - Niveles de zonas y jefes van de 3 a 100 (Ruta 1: 3-7 … Cueva Origen: 94-100).
 - Como lo forjado nace al nivel del equipo, el nivel solo sube peleando: si vas flojo
   contra el jefe, pierdes y vuelves a entrenar.
@@ -148,7 +165,7 @@
 - El resultado de forjar y los paneles de forja usan `modal(html, true)`: el combate va arriba (bajo el equipo) y el panel se apoya sobre la barra de forja.
 - Auto ON: `#autolog` muestra las últimas 4 decisiones (guardada, sustituye, liberada).
 - Captura: mientras la línea tenga hueco (<4) lo forjado **se captura solo al PC** (aviso con ▲/▼ frente a tu
-  mejor, sin ventana); la ventana de decisión solo sale con la línea llena (4/4) y solo si la nueva mejora
+  mejor, sin ventana); la ventana de decisión solo sale con la línea llena y solo si la nueva mejora
   al de menos IV (ver "Forja con la línea llena"). Lo liberado da oro y EXP como siempre.
   **Ya no existen** los botones Equipar / Al PC / Liberar: para equipar, desde el PC.
   En Auto, una nueva que supera a tu mejor se guarda siempre (si hay hueco), sin ventana.

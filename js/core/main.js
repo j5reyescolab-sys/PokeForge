@@ -9,7 +9,7 @@ function chooseStarter() {
   $$('.st').forEach(e => e.onclick = () => {
     const m = makeMon(+e.dataset.s, 5, { minIv: 10 });
     S.team.push(m);
-    S.dex[m.s] = 2;
+    markDex(m);
     save(); closeModal(); renderTeam(); renderTop(); startWave();
   });
 }
@@ -47,6 +47,7 @@ function startLoops() {
 
 function init() {
   S = load() || newState();
+  syncDexShiny();
   bindEvents();
   renderAuto();
   offlineRewards();

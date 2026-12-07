@@ -43,9 +43,11 @@ function toggleShare(i) {
   save(); renderTeam();
 }
 
-function showMon(u) {
+// list = ids (u) de la cuadrícula de origen (para las flechas); keep = llega desde una flecha
+function showMon(u, list = null, keep = false) {
   const md = $('#modal'); // no pisar otro panel; el de forja pendiente se guarda (ver modal)
-  if (!md.hidden && !(md.classList.contains('top') && document.body.classList.contains('away'))) return;
+  const topAway = md.classList.contains('top') && document.body.classList.contains('away');
+  if (!keep && !md.hidden && !topAway) return;
   const m = owned().find(x => x.u === u);
   if (!m) return;
   const inTeam = S.team.includes(m);
@@ -55,9 +57,14 @@ function showMon(u) {
   const evo = canEvolve(m) ? `<button id="mevo">Evolucionar → ${SPECIES[m.s + 1].n}</button>` : '';
   modal(`${monCard(m)}${useButtonsHtml(m)}${inTeam ? '' : pickerHtml()}<div class="row">${evo}${btns}
     <button class="red" id="mrel">Liberar</button>
-    <button id="mx">Cerrar</button></div>`);
+    <button id="mx">Cerrar</button></div>${navHtml(list, u)}`);
   $('#mx').onclick = closeModal;
-  if (canEvolve(m)) $('#mevo').onclick = () => { evolveMon(m); save(); renderTeam(); closeModal(); showMon(u); };
+  bindNav(list, u, nu => showMon(nu, list.filter(x => owned().some(o => o.u === x)), true));
+  if (canEvolve(m)) {
+    $('#mevo').onclick = () => {
+      evolveMon(m); save(); renderTeam(); closeModal(); showMon(u, list);
+    };
+  }
   bindUse(m);
   if (inTeam) $('#mlead').onclick = () => { makeLeader(m); afterTeamChange(m, true); };
   if (inTeam) $('#mmove').onclick = () => { if (moveMon(m, true)) afterTeamChange(m, true); };

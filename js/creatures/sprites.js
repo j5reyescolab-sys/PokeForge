@@ -3,6 +3,8 @@
 const SPR_CACHE = {};
 function lineRoot(id){ while(id>1 && SPECIES[id-1] && SPECIES[id-1].e) id--; return id; }
 function stageOf(id){ return id - lineRoot(id); }
+// Nº de etapas de la línea evolutiva (1-3)
+function lineLen(id){ const r = lineRoot(id); let n = 1; while(SPECIES[r+n-1] && SPECIES[r+n-1].e) n++; return n; }
 function rngFrom(seed){
   let s = seed*9301+49297;
   return ()=>{ s=(s*1103515245+12345)&0x7fffffff; return s/0x7fffffff; };
@@ -23,7 +25,7 @@ const PX_BASE = { normal:[26,46,62], roca:[32,22,52], tierra:[34,48,52] };
 function sprite(id, shiny){
   const key = id+(shiny?'s':''); if(SPR_CACHE[key]) return SPR_CACHE[key];
   const sp = SPECIES[id], root = lineRoot(id), st = stageOf(id);
-  let len = 1; while(SPECIES[root+len-1] && SPECIES[root+len-1].e) len++;
+  const len = lineLen(id);
   const k = len > 1 ? 0.8 + 0.2 * st / (len - 1) : 0.95; // escala por etapa
   const d = DESIGN[id] || DESIGN_DEF;
   const has = n => d.feats.some(f => f.n === n && st >= f.min);

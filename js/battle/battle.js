@@ -116,18 +116,21 @@ function switchTo(i) {
   renderBattle();
 }
 
-// Rival derrotado: EXP y EVs a los vivos, oro al jugador
+// Rival derrotado: EXP al equipo (también a los caídos) y al PC si son de su familia; EVs solo
+// a los vivos; oro al jugador
 function rewardKo(e) {
   const sp = SPECIES[e.m.s];
   const xp = sum(sp.b) * e.m.lv / 28 * XP_RATE;
+  const root = lineRoot(e.m.s);
   B.al.forEach((f, i) => {
-    if (f.hp <= 0) return;
     // banquillo: gana con la bolita roja o si es de la misma familia que el rival caído
-    const same = lineRoot(f.m.s) === lineRoot(e.m.s);
+    const same = lineRoot(f.m.s) === root;
     if (i !== B.ai && !f.m.xs && !same) return;
     gainXp(f.m, xp * (i === B.ai ? 1 : same ? SAME_XP : BENCH_XP));
-    gainEv(f.m, sp.ev);
+    if (f.hp > 0) gainEv(f.m, sp.ev);
   });
+  // los guardados en el PC de la misma familia también suben
+  S.pc.forEach(m => { if (lineRoot(m.s) === root) gainXp(m, xp * SAME_XP); });
   S.gold += 2 + e.m.lv;
   S.cry += 1; // cada bicho derrotado da 1 💎 para forjar
 }

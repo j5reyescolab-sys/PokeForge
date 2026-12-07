@@ -36,14 +36,19 @@ const farmReward = k => Math.ceil(FARM[k].base * (1 + (farmTier(k) - 1) * 0.5));
 
 // Rivales del jefe: especies del tipo (formas base, evolucionadas por nivel); las 3 oleadas
 // van un poco más fuertes cada una (x0.95, x1, x1.05)
+// Especies base (cabeza de línea) del tipo del jefe; las 3 más fuertes si el jefe es "strong"
+function farmPool(type) {
+  const pool = SPECIES.map((_, i) => i)
+    .filter(i => i && SPECIES[i].t.includes(type) && lineRoot(i) === i);
+  return pool.length ? pool : [1];
+}
+const farmTop = pool => pool.slice().sort((a, b) => sum(SPECIES[b].b) - sum(SPECIES[a].b)).slice(0, 3);
+
 function farmSpec(k) {
   const p = FARM[k], t = farmTier(k);
   const avg = sum(S.team.map(m => m.lv)) / Math.max(1, S.team.length);
   const lv = Math.max(5, Math.round(avg * (0.85 + 0.08 * t) * p.lvMul));
-  let pool = SPECIES.map((_, i) => i).filter(i => i && SPECIES[i].t.includes(p.type) && lineRoot(i) === i);
-  if (!pool.length) pool = [1];
-  const best = s => sum(SPECIES[s].b);
-  const top = pool.slice().sort((a, b) => best(b) - best(a)).slice(0, 3);
+  const pool = farmPool(p.type), top = farmTop(pool);
   const waves = p.waves.map((n, w) => {
     const l = Math.max(5, Math.round(lv * [0.95, 1, 1.05][w]));
     return Array.from({ length: n }, () => [p.strong ? top[rnd(0, top.length - 1)] : pickSpecies(pool), l]);

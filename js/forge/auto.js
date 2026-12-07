@@ -21,7 +21,7 @@ function autoDecide(m) {
   const isNew = !same.length;
   const best = [...same].sort((a, b) => ivScore(b) - ivScore(a))[0];
   const better = best && ivScore(m) > ivScore(best); // supera a tu mejor: se guarda siempre
-  const canKeep = same.length < MAX_SPECIES;
+  const canKeep = same.length < maxSp(m.s);
   if (canKeep && (isNew || m.sh || better || p >= S.autoMin)) {
     keep(m, isNew ? 'team' : 'pc');
     logAuto(m, isNew ? 'nueva, al equipo' : 'guardada en el PC', 'ok');

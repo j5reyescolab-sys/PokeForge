@@ -1,6 +1,6 @@
 // Constantes globales y utilidades comunes
 const SAVE_KEY = 'pokeforge_save_v1';
-const MAX_SPECIES = 4, TEAM_MAX = 6, TICK = 550;
+const TEAM_MAX = 6, TICK = 550;
 const $ = q => document.querySelector(q);
 const $$ = q => document.querySelectorAll(q);
 const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));

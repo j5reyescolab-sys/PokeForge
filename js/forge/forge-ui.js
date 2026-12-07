@@ -1,4 +1,4 @@
-// Modal tras forjar con la línea llena (4/4): solo se enseña si la nueva MEJORA a alguien
+// Modal tras forjar con la línea llena: solo se enseña si la nueva MEJORA a alguien
 
 // Panel de la forja: lo que da ahora y lo que dará al subir de nivel
 function showUpgrade() {
@@ -21,17 +21,17 @@ function showUpgrade() {
 
 // Con el máximo de la línea: el peor ejemplar si la nueva lo supera (si no, null)
 function worstToReplace(m) {
-  if (countSp(m.s) < MAX_SPECIES) return null;
+  if (countSp(m.s) < maxSp(m.s)) return null;
   const worst = sameLine(m.s).filter(x => !x.sh).sort((a, b) => ivScore(a) - ivScore(b))[0];
   return worst && (m.sh || ivScore(m) > ivScore(worst)) ? worst : null;
 }
 
-// Con hueco en la línea: se captura sola (autoCapture). Con la línea llena (4/4):
+// Con hueco en la línea: se captura sola (autoCapture). Con la línea llena (maxSp = etapas):
 //  - si la nueva NO mejora a nadie (IV): no se enseña, se libera sola (+oro) con un aviso;
 //  - si mejora a la peor: se enseña "Tu peor" frente a "Nueva" (siempre ✅ MEJOR la nueva),
 //    con "Capturar al mejor" (entra la nueva, sale la peor) o "Liberar la nueva".
 function showForge(m) {
-  if (countSp(m.s) < MAX_SPECIES) return autoCapture(m);
+  if (countSp(m.s) < maxSp(m.s)) return autoCapture(m);
   const worst = worstToReplace(m);
   if (!worst) {
     S.gold += sellPrice(m); releaseXp(m);
@@ -39,7 +39,7 @@ function showForge(m) {
     return toast(`${SPECIES[m.s].n} liberado: IV ${ivPct(m)}% no mejora a ninguno (+${sellPrice(m)}💰)`);
   }
   modal(`<h3>⚒ Forjado</h3>${cmpPair(worst, m, 'Tu peor')}
-    <div class="small">Tienes ${countSp(m.s)}/${MAX_SPECIES} de esta línea</div>
+    <div class="small">Tienes ${countSp(m.s)}/${maxSp(m.s)} de esta línea</div>
     <div class="row"><button id="kw">Capturar al mejor</button>
       <button class="red" id="kr">Liberar la nueva (+${sellPrice(m)})</button>
     </div>`, true);

@@ -53,6 +53,20 @@ const sellPrice = m => 10 + m.lv * 2;
 function owned() { return S.team.concat(S.pc); }
 const sameLine = s => owned().filter(m => lineRoot(m.s) === lineRoot(s));
 const countSp = s => sameLine(s).length;
+// Máximo de ejemplares de una línea (equipo + PC) = su nº de etapas: 1, 2 o 3
+const maxSp = s => lineLen(s);
+
+// Registra la criatura en la Dex normal (S.dex) y, si es shiny, también en la Dex shiny (S.dexS)
+function markDex(m) {
+  S.dex[m.s] = 2;
+  if (m.sh) S.dexS[m.s] = 2;
+}
+
+// Al cargar: los shiny que ya tienes cuentan en la Dex shiny (partidas anteriores a ella)
+function syncDexShiny() {
+  S.dexS = S.dexS || {};
+  owned().forEach(m => { if (m.sh) S.dexS[m.s] = 2; });
+}
 
 // Progreso de EXP hacia el siguiente nivel: fracción 0-1 y EXP que falta
 const xpNeed = m => Math.max(0, (m.lv + 1) ** 3 - m.xp);
@@ -79,7 +93,7 @@ function evolveMon(m) {
   if (!canEvolve(m)) return false;
   const from = SPECIES[m.s].n;
   m.s++;
-  S.dex[m.s] = 2;
+  markDex(m);
   toast(`¡${from} evolucionó a ${SPECIES[m.s].n}!`);
   return true;
 }

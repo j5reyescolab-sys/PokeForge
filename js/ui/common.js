@@ -15,10 +15,30 @@ const img = (m, cls = '') =>
 const slotHtml = (m, top, sub) =>
   `<div class="slot r${SPECIES[m.s].r}" data-u="${m.u}">${img(m)}<span>${top}</span><em>${sub}</em></div>`;
 
+// Al pulsar una casilla se abre su ficha, con flechas para pasar por las de su misma cuadrícula
 function bindSlots(root) {
   $$(root + ' .slot[data-u]').forEach(e => {
-    e.onclick = () => showMon(+e.dataset.u);
+    e.onclick = () => {
+      const grid = e.closest('.grid');
+      const list = grid ? [...grid.querySelectorAll('.slot[data-u]')].map(x => +x.dataset.u) : null;
+      showMon(+e.dataset.u, list);
+    };
   });
+}
+
+// Fila de flechas ◀ n/total ▶ para ir a la criatura anterior/siguiente de una lista (da la vuelta)
+function navHtml(list, cur) {
+  if (!list || list.length < 2) return '';
+  const pos = `${list.indexOf(cur) + 1} / ${list.length}`;
+  return `<div class="row navr"><button id="nvp">◀</button>
+    <span class="small">${pos}</span><button id="nvn">▶</button></div>`;
+}
+
+function bindNav(list, cur, go) {
+  if (!list || list.length < 2) return;
+  const i = list.indexOf(cur), n = list.length;
+  $('#nvp').onclick = () => go(list[(i + n - 1) % n]);
+  $('#nvn').onclick = () => go(list[(i + 1) % n]);
 }
 
 function renderTop() {

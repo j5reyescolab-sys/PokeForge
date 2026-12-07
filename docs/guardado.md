@@ -2,7 +2,7 @@
 
 - localStorage `pokeforge_save_v1`. Autoguardado cada 5 s y tras cada acción.
 - Campos de `S`: gold, cry, forgeLv, zone, maxZone, wave, team[], pc[],
-  dex{id: 1 visto / 2 capturado}, uid, teamNo (equipo activo 1-5), teams{n: [ids]}, farm{inv{candy,mint}, tier{jefe:n}, used{jefe:tickets gastados hoy}, day}, auto, autoMin, last.
+  dex{id: 1 visto / 2 capturado}, dexS{id: 2 = shiny capturado alguna vez}, hp{uid: vida arrastrada entre oleadas}, uid, teamNo (equipo activo 1-5), teams{n: [ids]}, farm{inv{candy,mint}, tier{jefe:n}, used{jefe:tickets gastados hoy}, day}, auto, autoMin, last.
 - Nuevos campos: añadirlos a `newState()`; `load()` hace merge, así las partidas viejas no rompen.
 - Exportar/importar: `exportCode()` / `importCode()` (JSON en base64) desde Ajustes.
 - Pendiente: nube (Firebase/Supabase); el usuario debe crear la cuenta.

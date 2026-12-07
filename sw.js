@@ -1,5 +1,5 @@
 // PWA: subir la versión de C cada vez que cambien archivos
-const C = 'pf-v71';
+const C = 'pf-v77';
 const JS = [
   'data/config', 'data/types', 'data/species', 'data/refs', 'data/zones',
   'core/util', 'core/state', 'core/main',
@@ -9,7 +9,7 @@ const JS = [
   'battle/battle', 'battle/pick', 'battle/scenery', 'battle/battle-ui',
   'forge/forge', 'forge/auto', 'forge/compare', 'forge/forge-ui',
   'farm/farm', 'farm/farm-use', 'farm/farm-battle',
-  'ui/common', 'ui/confirm', 'ui/team', 'ui/swap',
+  'ui/common', 'ui/confirm', 'ui/species', 'ui/team', 'ui/swap',
   'screens/screens', 'screens/farm', 'screens/map', 'screens/pc',
   'screens/dex', 'screens/options',
 ].map(f => `js/${f}.js`);

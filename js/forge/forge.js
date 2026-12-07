@@ -30,22 +30,22 @@ function forge() {
   const minIv = forgeStats(S.forgeLv).minIv;
   const shiny = forgeStats(S.forgeLv).shiny / 100;
   const m = makeMon(s, lv, { minIv, shiny });
-  S.dex[m.s] = 2;
+  markDex(m);
   renderTop();
   if (S.auto) autoDecide(m);
-  else if (countSp(m.s) < MAX_SPECIES) autoCapture(m); // con hueco en la línea: se captura sola
-  else showForge(m); // línea llena (4/4): hay que decidir
+  else if (countSp(m.s) < maxSp(m.s)) autoCapture(m); // con hueco en la línea: se captura sola
+  else showForge(m); // línea llena: hay que decidir
   save();
 }
 
-// Línea con hueco: la nueva va directa al PC hasta llegar a MAX_SPECIES; solo avisa
+// Línea con hueco: la nueva va directa al PC hasta llegar al máximo (maxSp); solo avisa
 function autoCapture(m) {
   const best = sameLine(m.s).sort((a, b) => ivScore(b) - ivScore(a))[0];
   const cmp = !best ? '¡especie nueva!'
     : ivScore(m) > ivScore(best) ? `▲ mejor IV que tu mejor (${ivPct(m)}% vs ${ivPct(best)}%)`
     : `▼ peor IV que tu mejor (${ivPct(m)}% vs ${ivPct(best)}%)`;
   keep(m, 'pc');
-  toast(`${m.sh ? '✨ ' : ''}${SPECIES[m.s].n} capturado (${countSp(m.s)}/${MAX_SPECIES}) → PC · ${cmp}`);
+  toast(`${m.sh ? '✨ ' : ''}${SPECIES[m.s].n} capturado (${countSp(m.s)}/${maxSp(m.s)}) → PC · ${cmp}`);
 }
 
 // Qué da la forja en un nivel: IV mínimo y probabilidad de shiny (%)
@@ -62,8 +62,8 @@ function upgradeForge() {
 }
 
 function keep(m, where) {
-  if (countSp(m.s) >= MAX_SPECIES) {
-    toast(`Máximo ${MAX_SPECIES} de la misma especie. Libera uno antes.`);
+  if (countSp(m.s) >= maxSp(m.s)) {
+    toast(`Máximo ${maxSp(m.s)} de esta línea. Libera uno antes.`);
     return false;
   }
   if (where === 'team' && S.team.length < TEAM_MAX) S.team.push(m);
