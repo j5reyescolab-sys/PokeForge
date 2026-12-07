@@ -112,12 +112,15 @@ function keep(m, where) {
   return true;
 }
 
-// Liberar da EXP al equipo (RELEASE_XP KOs de un rival de su nivel); el que pelea, entera
+// Liberar da EXP (RELEASE_XP KOs de un rival de su nivel): al mejor (IV) de su MISMA línea que
+// conserves, entera; y al equipo: el que pelea, entera, y el de la bolita roja
 function releaseXp(m) {
   const xp = sum(SPECIES[m.s].b) * m.lv / 28 * XP_RATE * RELEASE_XP;
+  const kin = sameLine(m.s).filter(f => f.u !== m.u).sort((a, b) => ivScore(b) - ivScore(a))[0];
+  if (kin) gainXp(kin, xp);
   S.team.forEach((f, i) => {
     const own = !B || i === B.ai;
-    if (f.u !== m.u && (own || f.xs)) gainXp(f, xp * (own ? 1 : BENCH_XP));
+    if (f.u !== m.u && f !== kin && (own || f.xs)) gainXp(f, xp * (own ? 1 : BENCH_XP));
   });
 }
 
