@@ -114,8 +114,9 @@ function keep(m, where) {
 
 // Liberar da EXP (RELEASE_XP KOs de un rival de su nivel): al mejor (IV) de su MISMA línea que
 // conserves, entera; y al equipo: el que pelea, entera, y el de la bolita roja
+const releaseXpOf = m => sum(SPECIES[m.s].b) * m.lv / 28 * XP_RATE * RELEASE_XP; // EXP sin repartir
 function releaseXp(m) {
-  const xp = sum(SPECIES[m.s].b) * m.lv / 28 * XP_RATE * RELEASE_XP;
+  const xp = releaseXpOf(m);
   const kin = sameLine(m.s).filter(f => f.u !== m.u).sort((a, b) => ivScore(b) - ivScore(a))[0];
   if (kin) gainXp(kin, xp);
   S.team.forEach((f, i) => {
