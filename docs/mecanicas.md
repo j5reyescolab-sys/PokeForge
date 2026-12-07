@@ -212,7 +212,7 @@
 
 ## Fila de la ruta (nombre · Dex · jugadores en línea)
 - `#topRow`, sobre el equipo: **izquierda** `#who` (`ui/name.js`): nombre del entrenador y, debajo,
-  «📖 Dex tengo/151» y «faltan N»; **centro** `#stage` (ruta y oleada); **derecha** `#online`
+  «⬆ Nivel máx. N» (tope de nivel de la zona, `levelCap`; el Dex ya sale arriba a la derecha); **centro** `#stage` (ruta y oleada); **derecha** `#online`
   (`ui/online.js`): 🟢 N jugando.
 - Nombre: al tocarlo se pide (2-14 letras, sin `<>&"'`); **solo se elige una vez** (`S.name`);
   después toca = aviso. Borrar la partida lo reinicia.
