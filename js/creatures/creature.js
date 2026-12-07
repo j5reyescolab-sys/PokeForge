@@ -3,13 +3,13 @@
 
 function makeMon(s, lv, opt = {}) {
   const minIv = opt.minIv || 0;
-  return {
-    u: S.uid++, s, lv, xp: lv ** 3,
-    iv: [0, 0, 0, 0, 0, 0].map(() => rnd(minIv, 31)),
-    ev: [0, 0, 0, 0, 0, 0],
-    nat: rnd(0, 24),
-    sh: Math.random() < (opt.shiny || 1 / 512),
-  };
+  const sh = Math.random() < (opt.shiny || 1 / 512);
+  const iv = [0, 0, 0, 0, 0, 0].map(() => rnd(minIv, 31));
+  // Shiny: IVs totales ≥ SHINY_MIN_IV % (se suben stats al azar hasta llegar)
+  while (sh && sum(iv) < Math.ceil(186 * SHINY_MIN_IV)) {
+    const i = rnd(0, 5); if (iv[i] < 31) iv[i]++;
+  }
+  return { u: S.uid++, s, lv, xp: lv ** 3, iv, ev: [0, 0, 0, 0, 0, 0], nat: rnd(0, 24), sh };
 }
 
 // Naturaleza: sube un stat x1.1 y baja otro x0.9 (si coinciden, neutra)
