@@ -1,7 +1,7 @@
 // Pasos del tutorial (Ajustes → Tutorial). Cada paso: título, mensaje corto, pantalla a la que
 // ir (go) y elemento a resaltar (hl, selector CSS; si no existe en ese momento no se resalta)
 const TUTORIAL = [
-  { go: 'game', t: '⚔ Combate', m: 'Tu equipo pelea solo por oleadas: 10 por zona, la 10ª es el jefe.', hl: '#bar' },
+  { go: 'game', t: '⚔ Combate', m: 'Tu equipo pelea solo por oleadas: 10 por zona, la 10ª es el jefe.', hl: '#pips' },
   { t: 'Tu equipo', m: '1 clic: abre su ficha. 2 clics rápidos: ese aliado pelea.', hl: '#team' },
   { t: '🔴 Bolita roja', m: 'Reparte EXP a ese bicho aunque no pelee. Solo una a la vez.', hl: '#team .xs' },
   { t: '＋ Hueco libre', m: 'Pulsa un «+» para meter un bicho del PC en el equipo.', hl: '#team .slot.add' },

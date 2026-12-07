@@ -1,35 +1,17 @@
 // Pantalla Aventura: lista de zonas. Cada zona desbloqueada muestra sus botones ▶ Entrar y
 // 🔁 Repetir (visibles, sin pulsar antes); pulsar un bicho de la zona abre su ficha sin entrar
-// Tipo principal del jefe (el más repetido en su equipo; empate = el primero) y sus debilidades
-function bossInfo(z) {
-  const all = z.boss.team.flatMap(([id]) => SPECIES[id].t);
-  const cnt = t => all.filter(x => x === t).length;
-  const main = all.reduce((m, t) => (cnt(t) > cnt(m) ? t : m), all[0]);
-  const weak = Object.keys(TYPES).filter(a => eff(a, [main]) >= 2);
-  const ic = t => `<span title="${t}">${TYPE_ICON[t]}</span>`;
-  return `<div class="small">Jefe: ${ic(main)} · Débil a: ${weak.map(ic).join(' ')}</div>`;
-}
-
-// Bichos que salen en la zona: los que ya tienes en color, los que no, en gris
-function zoneMons(z) {
-  const all = [...new Set([...z.pool, ...(z.rare || [])])];
-  return all.map(s => `<img class="mini ${S.dex[s] === 2 ? '' : 'no'}" data-s="${s}"
-    title="${SPECIES[s].n}" src="${sprite(s)}">`).join('');
-}
-
+// Ficha de cada ruta (especies, jefe, premios…): map/routeinfo.js. En la lista va plegada
 function zoneHtml(z, i) {
   const lock = i > modeMax();
   const cls = (lock ? 'lock ' : '') + (i === S.zone ? 'cur' : '');
-  const mons = zoneMons(z);
+  const medal = S.won[rwKey(i)] ? '🏅 ' : '';
   const here = i === S.zone, on = v => (here && S.repeat === v ? ' on' : ''); // modo activo
   const btns = lock ? '' : `<div class="row zbtn">
     <button class="${on(false)}" data-z="${i}" data-r="0">▶ Entrar</button>
     <button class="rep${on(true)}" data-z="${i}" data-r="1">🔁 Repetir</button></div>`;
   return `<div class="zone ${cls}" data-z="${i}" style="border-color:${z.bg}">
-    <b>${lock ? '🔒 ' : ''}${z.n}</b>
-    <span class="small">Nv. ${z.lv[0]}-${z.lv[1]} · ${z.boss.n}</span>
-    ${bossInfo(z)}
-    <div>${mons}</div>${btns}</div>`;
+    <b>${lock ? '🔒 ' : medal}${biomeOf(i)[1]} ${z.n}</b>
+    ${routeSumHtml(i)}${btns}</div>`;
 }
 
 // repeat = true: te quedas en la zona repitiéndola (no avanza al vencer al jefe)

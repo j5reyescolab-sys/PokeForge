@@ -36,7 +36,7 @@ function migrate(d) {
   s.farm = Object.assign(newState().farm, isObj(d.farm) ? d.farm : {});
   s.farm.inv = Object.assign(newState().farm.inv, isObj(s.farm.inv) ? s.farm.inv : {});
   ['tier', 'used'].forEach(k => { if (!isObj(s.farm[k])) s.farm[k] = {}; });
-  ['dex', 'dexS', 'hp', 'teams'].forEach(k => { if (!isObj(s[k])) s[k] = {}; });
+  ['dex', 'dexS', 'hp', 'teams', 'won', 'perf'].forEach(k => { if (!isObj(s[k])) s[k] = {}; });
   if (!isObj(s.tut)) s.tut = null;
   s.mz = nums(s.mz, 3, 0, ZONES.length - 1);
   s.done = [0, 1, 2].map(i => !!(Array.isArray(d.done) && d.done[i]));
@@ -46,7 +46,7 @@ function migrate(d) {
     zone: intN(s.zone, 0, ZONES.length - 1, 0), maxZone: intN(s.maxZone, 0, ZONES.length - 1, 0),
     wave: intN(s.wave, 1, 10, 1), mode: intN(s.mode, 0, 2, 0), teamNo: intN(s.teamNo, 1, 5, 1),
     autoMin: intN(s.autoMin, 0, 100, 60), speed: s.speed === 3 ? 3 : 1,
-    last: clampN(s.last, 0, 1e15, 0),
+    last: clampN(s.last, 0, 1e15, 0), dayWin: String(s.dayWin || '').slice(0, 10),
     name: String(s.name || '').replace(/[<>&"']/g, '').slice(0, 14), auto: !!s.auto,
   });
   if (!isObj(s.forgeUp) || !Number.isFinite(+s.forgeUp.end)) s.forgeUp = null;

@@ -36,7 +36,12 @@ Detalle y criterios de aceptación de las fases en `auditoria.md`. ❓ = necesit
 
 **Fase 5 · Economía y progresión**
 - [ ] Usos del oro y los 💎 al final del juego (tienda de caramelos/mentas/pesas…).
-- [ ] ❓ Recompensas de los modos Difícil y Experto.
+- [ ] ❓ Recompensas propias de Difícil/Experto (ahora: premios ×modo y 🏅 de ruta por modo).
+- [ ] Especies por «generación» en las tablas de encuentros: los datos no tienen generación
+  (añadir `g` a `species.js` si se quiere usar).
+- [ ] Desafíos especiales extra (ahora solo «Ruta perfecta»): p. ej. sin cambiar de luchador,
+  equipo de un solo tipo, contrarreloj.
+- [ ] Re-simular jefes con los rasgos y la vida ×1,3 (equilibrio de la Fase 2).
 - [ ] ❓ Captura en combate (o la forja sigue siendo la única fuente de criaturas).
 - [ ] Valorar «Reintentar jefe» al perder contra él (ahora vuelve a la oleada 1).
 

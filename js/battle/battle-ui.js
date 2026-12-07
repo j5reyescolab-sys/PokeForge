@@ -14,9 +14,11 @@ function renderBattle() {
   if (FARMRUN) return renderFarmBattle();
   ['al', 'en'].forEach(id => $('#' + id)?.getAnimations().forEach(x => x.id === 'fade' && x.cancel())); // quita el fundido
   const z = ZONES[S.zone];
-  const label = S.wave === 10 ? '⚔ JEFE: ' + z.boss.n : `Oleada ${S.wave}/10`;
+  const left = 10 - S.wave;
+  const label = S.wave === 10 ? '⚔ JEFE: ' + z.boss.n
+    : `Oleada ${S.wave}/10 · jefe en ${left} oleada${left > 1 ? 's' : ''}`;
   $('#stage').innerHTML = `${z.n}${S.repeat ? ' 🔁' : ''} <small>${label}</small>`;
-  $('#bar').style.width = (S.wave - 1) * 100 / 9 + '%';
+  renderPips();
   renderTeam();
   $('#al').innerHTML = sideHtml(B.al[B.ai], B.al, 'flip');
   $('#en').innerHTML = sideHtml(B.en[B.ei], B.en, '');

@@ -19,7 +19,7 @@ function waveFoes() {
     const t = (S.wave - 1) / 8;
     const lv = Math.round(z.lv[0] + (z.lv[1] - z.lv[0]) * t) + rnd(-1, 0);
     const L = up(Math.max(2, lv));
-    const s = pickSpecies(z.pool);
+    const s = encPick(S.zone, S.wave); // data/encounters.js
     foes.push(makeMon(s, L, { minIv: md.iv, shiny: 0 }));
   }
   return foes;
@@ -53,8 +53,11 @@ function startWave(fresh) {
     B.ai = Math.max(0, B.al.findIndex(f => f.hp > 0));
     FARMRUN.hp = null;
   } else if (!FARMRUN) B.ai = Math.max(0, bestAlly(B.en[0])); // al empezar: el mejor contra el 1.º rival
+  const boss = !FARMRUN && S.wave === 10;
+  if (boss) bossSetup(B.en, S.zone, S.mode); // battle/bosses.js
   renderBattle();
   enterZone(); walkIn('en'); banner();
+  if (boss) showVs(); // battle/vs.js: pausa las oleadas hasta acabar la presentación
 }
 
 // Ritmo del combate (ver gameSpeed en util.js): cada turno pega uno, luego el otro; tras caer un
@@ -73,6 +76,7 @@ function tick() {
     if (B !== bb || x.hp <= 0 || y.hp <= 0) return;
     const from = target === 'en' ? 'al' : 'en';
     showMove(from, target, x, y, useMove(x, y)); // battle-ui.js
+    bossReact(y).forEach(k => bossShout(target, y, k)); // rasgos del jefe (bosses.js / vs.js)
   };
   hit(order[0]);
   setTimeout(() => hit(order[1]), pace(TICK * 0.45));
@@ -148,9 +152,11 @@ function endWave(win) {
   }
   const boss = S.wave === 10;
   if (win) {
-    if (boss) S.cry += 5;
-    else healTeam(WAVE_HEAL);
-    if (boss) { bossBeaten(); S.wave = 1; } else S.wave++;
+    if (boss) { // recompensas en battle/rewards.js; perfecta = nadie del equipo ha caído
+      const perf = B.al.every(f => f.off || f.hp > 0);
+      bossReward(perf).forEach(t => logLine(t, 'ok'));
+      bossBeaten(); S.wave = 1;
+    } else { healTeam(WAVE_HEAL); waveReward(); S.wave++; }
   } else {
     if (boss) toast('El jefe te ha vencido. ¡Mejora tu equipo!');
     S.wave = 1;

@@ -48,6 +48,10 @@ const GUIDE = [
     'Pelean los 6 a la vez. Dan oro, 🍬, 💎 y mentas. Vencer sube su nivel.'] },
   { t: '🗺 Aventura y modos', l: [
     'Elige ruta; vence al jefe (oleada 10) para abrir la siguiente zona.',
+    'Cada ruta: «ℹ Especies, jefe y premios» con el % de cada bicho, tipos y rasgos del jefe.',
+    'El jefe tiene más vida y un rasgo (Furia, Coraza…). Antes de pelear sale la pantalla VS.',
+    'Premios: oro por oleada, 🏅 al completar una ruta, 💎 extra en la 1.ª victoria del día',
+    'y ✨ Ruta perfecta si vences al jefe sin que caiga nadie.',
     'Normal, Difícil y Experto: rivales más duros y solo evoluciones bajas.',
     'Cada modo se abre al completar el anterior y capturar a los legendarios.'] },
   { t: '📖 Dex y ✨ shiny', l: [

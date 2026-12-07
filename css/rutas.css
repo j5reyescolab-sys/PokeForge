@@ -1,0 +1,33 @@
+/* Rutas: pantalla VS del jefe (battle/vs.js), barra de oleadas y ficha de ruta (map) */
+.stg.boss{color:#ffd84a;font-size:15px}
+#vs{position:absolute;inset:0;z-index:30;display:flex;flex-direction:column;justify-content:center;
+  gap:6px;padding:10px;background:#000c;color:#fff;text-align:center;overflow:hidden;
+  animation:vsin .35s ease-out}
+#vs.out{animation:vsout .4s forwards}
+@keyframes vsin{from{clip-path:inset(50% 0 50% 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes vsout{to{opacity:0}}
+.vsside{padding:6px;border-radius:10px}
+.vsside.al{background:linear-gradient(90deg,#2a5cff88,transparent);animation:vsl .5s ease-out}
+.vsside.en{background:linear-gradient(270deg,#ff3a3a88,transparent);animation:vsr .5s ease-out}
+@keyframes vsl{from{transform:translateX(-110%)}}
+@keyframes vsr{from{transform:translateX(110%)}}
+.vst{display:flex;flex-wrap:wrap;justify-content:center;gap:2px}
+.vsm{display:flex;flex-direction:column;align-items:center;font-size:11px}
+.vsm .spr{width:48px;height:48px;image-rendering:pixelated}
+.vsx{font-size:44px;font-weight:900;color:#ffd84a;text-shadow:3px 3px 0 #c0392b;
+  animation:vsx .6s .25s both cubic-bezier(.3,1.6,.5,1)}
+@keyframes vsx{from{transform:scale(3) rotate(-15deg);opacity:0}}
+/* Barra de oleadas: 9 tramos + jefe */
+.pips{display:flex;gap:2px;align-items:center;margin:2px 6px}
+.pips i{flex:1;height:6px;border-radius:3px;background:#fff3}
+.pips i.ok{background:var(--grn)}.pips i.cur{background:#ffd84a;animation:pip 1s infinite alternate}
+.pips b{font-size:12px;line-height:1;filter:grayscale(1)}.pips b.cur{filter:none}
+@keyframes pip{to{opacity:.5}}
+#foeT{font-size:11px;text-align:center;color:var(--mut)}
+/* Ficha de ruta */
+.mapcard{max-height:62vh;overflow-y:auto}
+details summary{cursor:pointer;margin:2px 0}
+.rinfo{font-size:12px;margin:4px 0;display:grid;grid-template-columns:auto 1fr;gap:2px 8px}
+.rinfo dt{color:var(--mut)}.rinfo dd{margin:0}
+.odds{display:flex;flex-wrap:wrap;gap:4px}.odds span{display:flex;flex-direction:column;
+  align-items:center;font-size:10px}

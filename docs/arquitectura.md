@@ -6,17 +6,17 @@ cargados en orden desde `index.html`. **La misma lista va en `sw.js`.**
 ## Carpetas
 | Carpeta | Qué contiene |
 |---|---|
-| `js/data/` | Contenido editable: `config` (DONATE_URL, STAT_NAMES, NATURES), `types`, `moves` (movimientos), `species`, `zones` |
+| `js/data/` | Contenido editable: `config` (DONATE_URL, STAT_NAMES, NATURES), `types`, `moves` (movimientos), `species`, `zones`, `encounters` (tablas de encuentros y biomas) |
 | `js/core/` | `util` ($, $$, rnd, sum, toast, constantes), `state` (S, guardar/cargar/exportar), `migrate` (comprobar y migrar partidas), `backup` (copias, archivo, pantalla de recuperación), `main` (init, bucles, offline, inicial) |
 | `js/creatures/` | `statcalc` (ÚNICA fórmula de stats, IV/EV, naturalezas; sin DOM), `roles` (rol automático y encaje de naturaleza), `learn` (qué movimientos aprende y lleva), `creature` (makeMon, XP, evolución, pickSpecies), `sprites` (pixel art: `sprite(id, shiny)`), `pixel/` (generador, ver `docs/datos.md`) |
-| `js/battle/` | `attack` (sin DOM: eficacia, daño de un movimiento, IA que lo elige, efectos), `battle` (oleadas, tick, recompensas), `pick` (elige al mejor luchador por tipos), `scenery` (decorado por zona), `battle-ui` (arena, caminar, daño flotante) |
+| `js/battle/` | `attack` (sin DOM: eficacia, daño de un movimiento, IA que lo elige, efectos), `battle` (oleadas, tick, recompensas), `bosses` (perfil y rasgos de jefes, sin DOM), `rewards` (premios de oleada/jefe/ruta/desafío, sin DOM), `vs` (pantalla VS, barra de oleadas), `pick` (elige al mejor luchador por tipos), `scenery` (decorado por zona), `battle-ui` (arena, caminar, daño flotante) |
 | `js/forge/` | `forge` (forjar, mejorar, keep/release), `auto` (forja automática), `compare` (dos tarjetas lado a lado: tu mejor vs la nueva), `forge-ui` (modal) |
 | `js/ui/` | `common` (cabecera, modal, monCard, slotHtml), `confirm` (doble confirmación), `species` (ficha del Dex), `team` (equipo y showMon), `ficha` + `ficha-train` (ficha con pestañas Stats/Entrenar/Info), `natgrid` (cuadrícula 5x5 de naturalezas), `movepick` (movimientos en la ficha y selector), `addteam` (hueco «+» del equipo), `swap` (selector de hueco PC → equipo) |
-| `js/map/` | mapa de aventura en pixel art (`mapdata`, `mapsprites`, `mapart`, `mapui`) |
+| `js/map/` | mapa de aventura en pixel art (`mapdata`, `mapsprites`, `mapart`, `mapui`) y `routeinfo` (ficha de ruta) |
 | `js/screens/` | `screens` (router `SCREENS`), una pantalla por archivo: farm, map, pc (+ `pc-drag`: arrastrar bichos entre Equipo y PC con ratón o dedo), bag (Mochila), clan (próximamente), dex, options |
 | `js/farm/` | `farm` (jefes, tickets, recompensas, objetos), `farm-use` (botones y ventanas de objetos en el detalle de la criatura), `farm-battle` (combate en masa) |
 | `js/farm/evitems.js` | Objetos de EV (pesa, esponja) |
-| `css/` | `style.css` (general) y `ficha.css` (ficha y naturalezas): nuevos estilos en archivos por pantalla |
+| `css/` | `style.css` (general), `ficha.css` (ficha y naturalezas), `combate.css`, `rutas.css` (VS, oleadas, ficha de ruta): nuevos estilos en archivos por pantalla |
 | `tools/` | Pruebas en Node (`node tools/test-stats.js`), no se publican en el juego |
 | `docs/` | Documentación por función (este archivo y los demás) |
 

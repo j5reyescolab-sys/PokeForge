@@ -157,7 +157,8 @@
   ficha es «Mover al PC». **Intercambiar** (equipo ↔ PC) de dos formas: arrastrando un bicho
   encima de otro del lado contrario, o desde la ficha: la de un bicho del PC enseña los huecos del
   equipo (`pickerHtml`) y la de uno del equipo tiene «Intercambiar» (`showSwapPicker`, swap.js).
-- **Aventura – info del jefe**: cada zona muestra solo el tipo principal del jefe (el más repetido en su equipo) y las debilidades de ese tipo (`bossInfo` en `map.js`).
+- **Aventura – info del jefe**: tipos del as del jefe y sus debilidades; el resto en la ficha de
+  ruta plegada (`routeSumHtml` en `map/routeinfo.js`).
 - **Aventura** (`screens/map.js`): cada zona desbloqueada muestra a la vista sus dos botones
   (las bloqueadas 🔒 no): **▶ Entrar** (azul; modo normal: al vencer al jefe de la zona más
   avanzada se pasa a la siguiente) y **🔁 Repetir** (verde; `S.repeat = true`: te quedas en esa zona
@@ -226,9 +227,31 @@
   Equilibrado (6-12-2026, simulación headless de equipos de 6 tipos distintos al tope de cada zona
   con IV 80 %): ≥95 % de victorias en todas las zonas con el mejor equipo y ≥86 % (79 % en Cueva
   Origen) con equipos de potencia media. Antes los jefes eran 0 % en 5 zonas y la Cueva Origen 0 %.
-- Cada KO: +1 💎 (para forjar), oro 2+nivel, EXP y EVs a los vivos. Jefe vencido: +5 💎.
+- Cada KO: +1 💎 (para forjar), oro 2+nivel, EXP y EVs a los vivos. Más premios abajo.
 - Se empieza con 0 💎 y se elige un inicial (planta/fuego/agua): hay que pelear para forjar.
 - Perder: vuelve a la oleada 1. Vencer al jefe de la zona máxima desbloquea la siguiente.
+
+## Rutas: encuentros, jefes, VS y premios (pruebas `tools/test-routes.js`)
+- **Encuentros** (`data/encounters.js`): `encTable(zona, oleada)` = el `pool` de la zona con peso
+  `afinidad / rareza^exp`; `exp = máx(0,8; 1,6 − 0,1·(oleada−1))` (las raras salen más al final);
+  afinidad ×1,5 si la especie tiene un tipo del bioma (`BIOMES[MAP_BIOME[zona]]`). Las de `rare`
+  son de la forja, no salen en oleadas. Ruta a medida: `ENC_TABLE[zona] = [{s, w, from, to}]`.
+  `encOdds` da el % medio de cada especie (se ve en la ficha de ruta).
+- **Jefes** (`battle/bosses.js`): el «as» (último de su equipo) lleva vida ×(1,3 + 0,15·modo) y un
+  rasgo según su rol (`ROLE_TRAIT`; o `boss.tr` en `zones.js`): 😡 Furia (≤50 %: Atq/AtE +2),
+  💚 Segundo aliento (≤30 %: +35 % vida, una vez), 🛡 Coraza, 💨 Veloz, 🎯 Concentrado (etapas al
+  empezar). Desde Difícil suma un 2.º rasgo. Dificultad ★ 1-5 por zona (+1 por modo).
+  `bossProfile` = tipos, debilidades (×2), resistencias (<1), rasgos, vida, ★, nivel.
+- **VS** (`battle/vs.js`): al empezar la oleada 10 se para el combate (`B.t0`) ~3,2 s (÷ velocidad):
+  tu equipo frente al del jefe (nivel, tipos, ★, rasgos, debilidades). Tocar = saltar. En segundo
+  plano (`body.away` u oculto) no sale. Los rasgos al saltar avisan (`bossShout`).
+- **Premios** (`battle/rewards.js`, constantes `RW`): oleada superada 💰1,5×nivel medio ×(1+0,5·modo);
+  jefe 💰10×nivel y 💎5; 1.ª vez por modo = 🏅 ruta completada (💎15×(1+modo) + 🪽1); 1.ª victoria
+  del día 💎10; ✨ Ruta perfecta (vencer al jefe sin caídos, 1.ª vez por modo) 💎10 + 🏋2.
+- **Barra de oleadas**: 9 tramos + 👑, «jefe en N oleadas» y los tipos de los rivales actuales.
+- **Ficha de ruta** (`map/routeinfo.js`; lista y tarjeta del mapa, plegada): bioma, nivel
+  recomendado, tipos, especies con %, jefe, premios, requisito y qué abre (ruta y nivel de forja
+  de `FORGE_REQ`).
 
 ## Elección automática del luchador (`js/battle/pick.js`)
 - Cada rival nuevo, al empezar la oleada y cuando cae el luchador, entra el aliado vivo con

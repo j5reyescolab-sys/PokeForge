@@ -22,9 +22,8 @@ function mapCardHtml() {
   const btns = lock ? '<div class="small">🔒 Vence al jefe de la zona anterior</div>'
     : `<div class="row zbtn"><button data-z="${i}" data-r="0">▶ Entrar</button>
        <button class="rep" data-z="${i}" data-r="1">🔁 Repetir</button></div>`;
-  return `<div class="mapcard"><b>${lock ? '🔒 ' : ''}${z.n}</b>
-    <span class="small">Nv. ${z.lv[0]}-${z.lv[1]} · ${z.boss.n}</span>${bossInfo(z)}
-    <div class="mapmons">${zoneMons(z)}</div>${btns}</div>`;
+  return `<div class="mapcard"><b>${lock ? '🔒 ' : S.won[rwKey(i)] ? '🏅 ' : ''}${z.n}</b>
+    ${routeSumHtml(i)}${btns}</div>`;
 }
 
 function mapViewHtml() {

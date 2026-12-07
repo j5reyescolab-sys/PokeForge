@@ -16,6 +16,9 @@ function newState() {
     tipTeam: false, // ya se avisó de cómo añadir bichos al equipo
     repeat: false, // modo Repetir de la zona actual (no avanza al vencer al jefe)
     hp: {}, // vida arrastrada entre oleadas {uid: vida} (ver keepHp en battle.js)
+    // recompensas únicas (battle/rewards.js): {'modo:zona': 1} ruta completada / ruta perfecta;
+    // dayWin = día de la última «primera victoria del día»
+    won: {}, perf: {}, dayWin: '',
   };
 }
 

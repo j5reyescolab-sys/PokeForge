@@ -15,6 +15,7 @@ function renderFarmBattle() {
   const p = FARM[FARMRUN.k];
   $('#stage').innerHTML = `${p.ico} ${p.n} <small>Oleada ${FARMRUN.wave + 1}/${FARM_WAVES} · todos a la vez</small>`;
   $('#bar').style.width = (FARMRUN.wave + 1) * 100 / FARM_WAVES + '%';
+  $('.prog').style.display = ''; $('#pips').innerHTML = $('#foeT').innerHTML = '';
   renderTeam();
   $('#al').innerHTML = hordeHtml(B.al, 'flip');
   $('#en').innerHTML = hordeHtml(B.en, '');
