@@ -11,7 +11,10 @@ function toast(t) {
   d.className = 'toast';
   d.textContent = t;
   const p = $('#team'); // justo bajo la barra del equipo, sin tapar la ruta ni los 6 bichos
-  if (p && p.offsetHeight) $('#toasts').style.top = p.getBoundingClientRect().bottom + 4 + 'px';
+  const md = $('#modal'), ficha = !md.hidden && !md.classList.contains('top'); // ficha/panel central
+  // con una ficha abierta el aviso sube a la cabecera (arriba del todo) para no taparla
+  if (ficha) $('#toasts').style.top = '6px';
+  else if (p && p.offsetHeight) $('#toasts').style.top = p.getBoundingClientRect().bottom + 4 + 'px';
   $('#toasts').append(d);
   setTimeout(() => d.remove(), 2600);
 }

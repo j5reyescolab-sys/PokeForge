@@ -440,6 +440,7 @@ textarea{
   gap:4px;
   width:90%;
   max-width:420px;
+  pointer-events:none; /* los avisos nunca bloquean clics */
 }
 .toast{
   background:#000d;
