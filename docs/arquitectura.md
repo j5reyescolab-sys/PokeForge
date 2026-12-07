@@ -26,3 +26,5 @@ El código que se ejecuta al cargar (p. ej. `SCREENS.x = ...`) debe ir después 
 2. Añadir `<script>` en `index.html` y la ruta en `sw.js` (y subir `C`).
 3. Botón en `<nav>` con `data-s="nombre"`.
 
+
+- **Alto de pantalla**: `fitHeight()` (`core/main.js`) fija `--vh` = alto real (visualViewport) al abrir, al redimensionar y a los 0,3/1/2,5 s; `#app` lo usa (con `100dvh` de respaldo). Evita que en el móvil las pestañas de abajo queden fuera al abrir.

@@ -46,7 +46,18 @@ function startLoops() {
   setInterval(forgeTick, 1000);
 }
 
+// Alto real de la ventana (en el móvil, al abrir la app a veces 100dvh sale mal y las barras de
+// abajo quedan fuera de pantalla hasta cerrar y reabrir): se recalcula al abrir y al cambiar
+function fitHeight() {
+  document.documentElement.style.setProperty('--vh', (window.visualViewport?.height || innerHeight) + 'px');
+  if (typeof fitPanel === 'function') fitPanel();
+}
+
 function init() {
+  fitHeight();
+  ['resize', 'orientationchange', 'pageshow'].forEach(ev => window.addEventListener(ev, fitHeight));
+  window.visualViewport?.addEventListener('resize', fitHeight);
+  [300, 1000, 2500].forEach(t => setTimeout(fitHeight, t)); // por si el sistema ajusta tras abrir
   S = load() || newState();
   syncDexShiny(); fixShinyIv();
   bindEvents();

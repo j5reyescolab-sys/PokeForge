@@ -19,6 +19,7 @@ html,body{
 #app{
   max-width:480px;
   height:100dvh;
+  height:var(--vh, 100dvh); /* fijado por JS (fitHeight): evita que el móvil calcule mal el alto al abrir */
   margin:0 auto;
   display:flex;
   flex-direction:column;
