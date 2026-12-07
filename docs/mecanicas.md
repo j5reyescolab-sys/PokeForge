@@ -62,10 +62,11 @@
   "IV" del PC. Aunque tenga más nivel, mejor naturaleza o más stats, manda el IV. El Poder
   (`power`) solo se muestra a título informativo.
 - Forja con la línea llena (tantos como etapas): **solo se enseña si la nueva mejora (IV) a la peor de la
-  línea** (o es shiny). Entonces el modal muestra dos tarjetas, izquierda "Tu peor" y derecha
+  línea** (o es shiny). Entonces el modal muestra dos tarjetas, izquierda "Tu antiguo" y derecha
   "Nueva" (siempre ✅ MEJOR la nueva), y cada stat lleva su IV con ▲/▼ frente al otro
-  (`forge/compare.js`). Botones: **Capturar al mejor** (entra la nueva, sale la peor) y
-  **Liberar el antiguo** (+oro y EXP del antiguo, entre paréntesis). Si la nueva no mejora a nadie, **no se enseña**: se libera sola (+oro) con
+  (`forge/compare.js`). Botones: rojo **Quedarme el antiguo** (se libera la nueva) y verde
+  **Capturar al mejor** (entra la nueva, sale el antiguo); cada uno dice entre paréntesis el oro y
+  la EXP de lo que libera. Si la nueva no mejora a nadie, **no se enseña**: se libera sola (+oro) con
   un aviso. Tarjetas compactas. Los paneles
   "top" (forjado, mejora de forja) se apoyan justo encima de la barra de forja
   (`dockModal` en `ui/common.js`); la arena se acorta lo que mide el panel (nunca lo tapa) y la barra
@@ -118,7 +119,7 @@
 - Liberar (manual, auto, sustituir o desde el PC) da EXP al equipo (`releaseXp`): lo que darían
   `RELEASE_XP` (4) KOs (al mejor IV de su misma línea que conserves, entera, y al que pelea) de un rival de ese nivel/especie; el que pelea la recibe entera, el portador
   de la bolita roja también entera, el resto `BENCH_XP`. Ajustar en `config.js`.
-- **Forja con hueco en la línea: directo al PC sin cuadro (solo registro; ficha solo para especie nueva y shiny); con la línea llena y la nueva mejor que tu peor, SIEMPRE sale «Tu antiguo vs Nueva» con «Liberar el antiguo» (puedes preferir la actual por naturaleza o un IV concreto, aunque la nueva tenga mejor IV total). Auto con la línea llena y la nueva mejor que tu peor también abre ese mismo «Tu antiguo vs Nueva» (`showForge`) con los dos botones y la forja auto espera a que elijas; con hueco, directo al PC.** Por debajo queda el
+- **Forja con hueco en la línea: directo al PC sin cuadro (solo registro; ficha solo para especie nueva y shiny); con la línea llena y la nueva mejor que tu peor, SIEMPRE sale «Tu antiguo vs Nueva» con «Quedarme el antiguo» / «Capturar al mejor» (puedes preferir la actual por naturaleza o un IV concreto, aunque la nueva tenga mejor IV total). Auto con la línea llena y la nueva mejor que tu peor también abre ese mismo «Tu antiguo vs Nueva» (`showForge`) con los dos botones y la forja auto espera a que elijas; con hueco, directo al PC.** Por debajo queda el
   registro de abajo. **Especie nueva (¡NUEVO!) y shiny: siempre** ficha «✨ ¡¡SHINY!! ✨» con brillo (`showShiny`, `.shinyBox`).
 - Primera criatura de una especie (forja manual o auto): sale una ficha «🆕 ¡NUEVO!» con sus
   stats (`showNew` en `forge/forge-ui.js`); con Auto ON la forja espera a que pulses «Vale».

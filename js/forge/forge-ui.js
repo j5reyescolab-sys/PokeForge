@@ -96,7 +96,8 @@ function worstToReplace(m) {
 //  - si la nueva NO mejora a nadie (IV): no se enseña, se libera sola (+oro) con un aviso;
 //  - si mejora a la peor: SIEMPRE se enseña (aunque sea por poco): puede interesarte la actual por su
 //    naturaleza o un IV concreto, así que puedes comparar. Se enseña "Tu peor" frente a "Nueva" (siempre ✅ MEJOR la nueva),
-//    con "Capturar al mejor" / "Liberar el antiguo" (entra la nueva, sale la peor: dan oro + EXP).
+//    con "Quedarme el antiguo" (sale la nueva) / "Capturar al mejor" (entra la nueva, sale la peor).
+//    Lo liberado da oro + EXP.
 function showForge(m) {
   if (countSp(m.s) < maxSp(m.s)) return autoCapture(m);
   const worst = worstToReplace(m);
@@ -110,12 +111,16 @@ function showForge(m) {
     ${cmpPair(worst, m, 'Tu antiguo')}
     <div class="small">Tienes ${countSp(m.s)}/${maxSp(m.s)} de esta línea</div>
     <div class="row">
-      <button class="red" id="kr">Liberar el antiguo<br>
-        <small>(+${sellPrice(worst)}💰 +${releaseXpAmt(worst)} EXP)</small></button>
-      <button class="grn" id="kw">Capturar al mejor</button>
+      <button class="red" id="kr">Quedarme el antiguo<br>
+        <small>(libera la nueva: +${sellPrice(m)}💰 +${releaseXpAmt(m)} EXP)</small></button>
+      <button class="grn" id="kw">Capturar al mejor<br>
+        <small>(libera el antiguo: +${sellPrice(worst)}💰 +${releaseXpAmt(worst)} EXP)</small></button>
     </div>`, true);
   if (m.sh) $('#modal .box').classList.add('shinyBox');
-  const swap = () => { replaceMon(worst, m); save(); renderTop(); closeModal(); };
-  $('#kw').onclick = swap;
-  $('#kr').onclick = swap;
+  $('#kw').onclick = () => { replaceMon(worst, m); save(); renderTop(); closeModal(); };
+  $('#kr').onclick = () => { // se queda el antiguo: la nueva se libera (oro + EXP)
+    S.gold += sellPrice(m); const xp = releaseXp(m);
+    logAuto(m, `liberada: te quedas el antiguo (${relText(m, xp)})`, 'no');
+    save(); renderTop(); renderTeam(); closeModal();
+  };
 }

@@ -24,7 +24,7 @@ const TUT_AUTO = [
     m: 'Reparte EXP a ese bicho aunque no pelee. Solo una a la vez.',
     when: () => S.team.length >= 2 },
   { id: 'llena', t: 'Línea llena',
-    m: 'Máx. por línea = sus etapas (1, 2 o 3). Con la línea llena y uno mejor, eliges: liberar el antiguo o capturar al mejor.',
+    m: 'Máx. por línea = sus etapas (1, 2 o 3). Con la línea llena y uno mejor, eliges: quedarte el antiguo o capturar al mejor.',
     when: () => owned().some(m => countSp(m.s) >= maxSp(m.s) && maxSp(m.s) > 1) },
   { id: 'subir', hl: '#up', t: 'Forja Nv.',
     m: 'Pulsa «Forja Nv.» y aporta oro para mejorarla: más IV mínimo, más especies raras y más shinies.',

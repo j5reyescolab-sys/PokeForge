@@ -68,7 +68,7 @@ la fuerza del equipo ni la forja. Para un juego idle, esto es el núcleo del jue
 antiguo» y «Capturar al mejor» llaman ambos a `replaceMon`. No hay forma de quedarse el antiguo
 (liberar la nueva) ni de cerrar el panel, así que la forja (y la Auto) quedan bloqueadas hasta elegir.
 - Archivos: `forge/forge-ui.js`.
-- **Decisión del usuario**: ¿un botón debe ser «Quedarme el antiguo» (libera la nueva)?
+- ✅ Hecho (pf-v181): el botón rojo es «Quedarme el antiguo» (libera la nueva).
 
 **A4. El reloj del dispositivo manda.** El tiempo fuera, las mejoras de forja (`forgeUp.end`) y los
 tickets diarios de la Granja (fecha local) usan la hora del dispositivo. Adelantar el reloj da 8 h de

@@ -9,7 +9,7 @@ const TUTORIAL = [
   { t: 'Forja Nv.', m: 'Pulsa para verla. Súbela con oro: más IV mínimo, más raras y más shinies.', hl: '#up' },
   { t: 'Auto', m: 'Forja sola. Guarda lo nuevo y lo bueno; con la línea llena te deja elegir.', hl: '#auto' },
   { t: 'IV = calidad', m: 'El IV (0-100 %) es lo único que no se puede cambiar. Busca IV altos.' },
-  { t: 'Líneas llenas', m: 'Máx. por línea = sus etapas (1, 2 o 3). Si llega uno mejor, eliges: «Liberar el antiguo» o «Capturar al mejor».' },
+  { t: 'Líneas llenas', m: 'Máx. por línea = sus etapas (1, 2 o 3). Si llega uno mejor, eliges: «Quedarme el antiguo» o «Capturar al mejor».' },
   { go: 'opt', t: 'IV mínimo de Auto', m: 'Con repetidos, Auto solo guarda si el IV llega a este %.', hl: '#am' },
   { go: 'pc', t: '💻 PC', m: 'Todos tus bichos guardados. Filtra por tipo, rareza, nombre u orden.', hl: '.dexBox' },
   { t: 'Añadir al equipo', m: 'Toca un «+» que parpadea, o arrastra un bicho al cuadro Equipo.', hl: '.teamBox' },

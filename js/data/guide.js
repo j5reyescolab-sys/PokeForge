@@ -16,7 +16,7 @@ const GUIDE = [
   { t: '♻ Líneas llenas', l: [
     'Máx. por línea evolutiva = sus etapas: 1, 2 o 3 (equipo + PC).',
     'Con hueco, lo forjado entra solo al PC.',
-    'Con la línea llena y uno mejor, ves «Tu antiguo» frente a «Nueva»: liberar el antiguo o capturar al mejor.',
+    'Con la línea llena y uno mejor, ves «Tu antiguo» frente a «Nueva»: quedarte el antiguo o capturar al mejor.',
     'Liberar da oro y EXP. Si la nueva no mejora a nadie, se libera sola.'] },
   { t: '👥 Equipo', l: [
     'Barra de arriba: 1 clic = ficha; 2 clics rápidos = pelea. «+» = hueco libre.',
