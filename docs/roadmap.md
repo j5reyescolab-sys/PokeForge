@@ -21,4 +21,4 @@
   bajar `XP_RATE` (`js/data/config.js`).
 - Tipos siniestro, acero y hada ya existen en la tabla pero aún no hay criaturas de esos tipos;
   habrá criaturas de doble tipo (fuego-volador, fuego-dragón…).
-- Ideas: sonido, entrenar EVs a propósito, mejores sprites, intercambios, logros.
+- Ideas: sonido, entrenar EVs a propósito, intercambios, logros.

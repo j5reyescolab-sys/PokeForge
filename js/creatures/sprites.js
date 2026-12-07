@@ -1,4 +1,5 @@
-// Generador procedural de sprites pixel art (originales, deterministas por especie)
+// Sprites pixel art 20x20 originales: arquetipo + rasgos por especie (js/creatures/pixel/)
+// El tamaño crece con la etapa evolutiva; el color sale de los tipos. Deterministas.
 const SPR_CACHE = {};
 function lineRoot(id){ while(id>1 && SPECIES[id-1] && SPECIES[id-1].e) id--; return id; }
 function stageOf(id){ return id - lineRoot(id); }
@@ -16,60 +17,45 @@ function hexToHsl(h){
 const clamp100=v=>Math.max(0,Math.min(100,v));
 const hsl=(h,s,l)=>`hsl(${(h+360)%360},${clamp100(s)}%,${clamp100(l)}%)`;
 
+// Colores base propios para tipos cuyo tono oficial sale apagado: [matiz, saturación, luz]
+const PX_BASE = { normal:[26,46,62], roca:[32,22,52], tierra:[34,48,52] };
+
 function sprite(id, shiny){
   const key = id+(shiny?'s':''); if(SPR_CACHE[key]) return SPR_CACHE[key];
-  const sp = SPECIES[id], st = stageOf(id), R = rngFrom(lineRoot(id)*7919);
-  const N=20, H=10, g=[];
-  for(let y=0;y<N;y++) g.push(new Array(N).fill(0));
-  // cuerpo: elipse que crece con la evolución + ruido
-  const rx = 3.2+st*1.3, ry = 4.2+st*1.4, cy = 12-st*0.6;
-  const horn = R()<.6, legs = R()<.7, wing = sp.t.includes('volador')||R()<.15;
-  for(let y=1;y<N-1;y++) for(let x=0;x<H;x++){
-    const dx=(H-1-x)/rx, dy=(y-cy)/ry, d=dx*dx+dy*dy;
-    let p = d<0.75?1 : d<1.15? 0.55 : d<1.5? 0.12:0;
-    if(R()<p) g[y][x]=1;
-  }
-  // cabeza
-  const hy = cy-ry+1, hr = 2.2+st*0.5;
-  for(let y=0;y<N;y++) for(let x=0;x<H;x++){
-    const dx=(H-1-x)/hr, dy=(y-hy)/hr;
-    if(dx*dx+dy*dy<1.1) g[y][x]=2;
-  }
-  if(horn){
-    const hx=H-2-Math.floor(R()*3);
-    for(let k=1;k<=2+st;k++){ const y=Math.round(hy-hr-k+1); if(y>=0) g[y][hx-(k>2?1:0)]=3; }
-  }
-  if(wing){
-    for(let k=0;k<3+st;k++){
-      const y=Math.round(cy-1+k*0.5), x=Math.max(0,Math.round(H-1-rx-1-k*0.6));
-      g[y][x]=3; if(y>0) g[y-1][x]=3;
-    }
-  }
-  if(legs){
-    const lx=H-2-Math.floor(rx/2);
-    for(let y=Math.round(cy+ry-1);y<N-1;y++) g[y][lx]=1;
-  }
-  // espejo
-  for(let y=0;y<N;y++) for(let x=0;x<H;x++) g[y][N-1-x]=g[y][x];
-  // paleta
-  let [h1,s1,l1] = hexToHsl(TYPES[sp.t[0]]);
-  let [h2,s2,l2] = hexToHsl(TYPES[sp.t[1]||sp.t[0]]);
-  if(sp.t.length===1){ h2+= (R()-.5)*50; l2-=15; }
+  const sp = SPECIES[id], root = lineRoot(id), st = stageOf(id);
+  let len = 1; while(SPECIES[root+len-1] && SPECIES[root+len-1].e) len++;
+  const k = len > 1 ? 0.8 + 0.2 * st / (len - 1) : 0.95; // escala por etapa
+  const d = DESIGN[id] || DESIGN_DEF;
+  const has = n => d.feats.some(f => f.n === n && st >= f.min);
+  PX.init();
+  const a = ARCH[d.arch](k, has);
+  d.feats.forEach(f => { if (st >= f.min && FEAT[f.n]) FEAT[f.n](a, k); });
+  return SPR_CACHE[key] = pxPaint(sp, root, shiny);
+}
+
+// Colorea la rejilla: sombreado (luz arriba, sombra abajo) y contorno oscuro
+function pxPaint(sp, root, shiny){
+  const R = rngFrom(root*7919);
+  const t0 = sp.t[0], ov = PX_BASE[t0];
+  let [h1,s1,l1] = ov || hexToHsl(TYPES[t0]);
+  h1 += (R()-.5)*(ov ? 50 : 24);
+  if(!ov){ s1 = Math.max(s1, 55); l1 = Math.min(Math.max(l1, 46), 62); }
+  let [h2,s2,l2] = sp.t[1] ? hexToHsl(TYPES[sp.t[1]]) : [h1+(ov?-20:35), s1, l1-8];
   if(shiny){ h1+=150; h2+=150; }
-  const C = {1:hsl(h1,s1,l1), 2:hsl(h1,s1,l1+8), 3:hsl(h2,s2,l2),
-    belly:hsl(h1,s1-20,l1+25), out:hsl(h1,40,14)};
-  const cv = document.createElement('canvas'); cv.width=cv.height=N; const c=cv.getContext('2d');
-  for(let y=0;y<N;y++) for(let x=0;x<N;x++){
-    const v=g[y][x];
-    if(v){
-      let col=C[v]; if(v===1 && Math.abs(x-9.5)<2 && y>cy-1) col=C.belly;
-      c.fillStyle=col; c.fillRect(x,y,1,1);
-    } else if((g[y-1]&&g[y-1][x])||(g[y+1]&&g[y+1][x])||g[y][x-1]||g[y][x+1]){
-      c.fillStyle=C.out; c.fillRect(x,y,1,1);
+  const tone = (h,s,l) => [hsl(h,s,l-14), hsl(h,s,l), hsl(h,s,l+9)];
+  const C = { 1:tone(h1,s1,l1), 2:tone(h1,s1-30,l1+24), 3:tone(h2,Math.max(s2,50),l2),
+    4:hsl(h1,35,20), 5:'#ffd84a', 6:'#1a1a2e', 7:'#f6f6ff', 8:'#ff7a2a', 9:'#4cc04a',
+    10:'#c4f1ff' };
+  const out = hsl(h1,35,13);
+  const cv = document.createElement('canvas'); cv.width=cv.height=GN; const c=cv.getContext('2d');
+  for(let y=0;y<GN;y++) for(let x=0;x<GN;x++){
+    const m = PX.at(x,y);
+    if(m){
+      const col = Array.isArray(C[m]) ? C[m][!PX.at(x,y-1)?2:!PX.at(x,y+1)?0:1] : C[m];
+      c.fillStyle = col; c.fillRect(x,y,1,1);
+    } else if(PX.at(x,y-1)||PX.at(x,y+1)||PX.at(x-1,y)||PX.at(x+1,y)){
+      c.fillStyle = out; c.fillRect(x,y,1,1);
     }
   }
-  // ojos
-  const ey=Math.round(hy); c.fillStyle='#fff'; c.fillRect(7,ey,2,2); c.fillRect(11,ey,2,2);
-  c.fillStyle='#111'; c.fillRect(8,ey,1,2); c.fillRect(11,ey,1,2);
-  return SPR_CACHE[key]=cv.toDataURL();
+  return cv.toDataURL();
 }

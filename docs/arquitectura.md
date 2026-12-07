@@ -8,7 +8,7 @@ cargados en orden desde `index.html`. **La misma lista va en `sw.js`.**
 |---|---|
 | `js/data/` | Contenido editable: `config` (DONATE_URL, STAT_NAMES, NATURES), `types`, `species`, `zones` |
 | `js/core/` | `util` ($, $$, rnd, sum, toast, constantes), `state` (S, guardar/cargar/exportar), `main` (init, bucles, offline, inicial) |
-| `js/creatures/` | `creature` (makeMon, stats, IV/EV, XP, evolución, pickSpecies), `sprites` (pixel art) |
+| `js/creatures/` | `creature` (makeMon, stats, IV/EV, XP, evolución, pickSpecies), `sprites` (pixel art: `sprite(id, shiny)`), `pixel/` (generador, ver `docs/datos.md`) |
 | `js/battle/` | `battle` (oleadas, daño, tick, recompensas), `pick` (elige al mejor luchador por tipos), `scenery` (decorado por zona), `battle-ui` (arena, caminar, daño flotante) |
 | `js/forge/` | `forge` (forjar, mejorar, keep/release), `auto` (forja automática), `compare` (dos tarjetas lado a lado: tu mejor vs la nueva), `forge-ui` (modal) |
 | `js/ui/` | `common` (cabecera, modal, monCard, slotHtml), `team` (equipo y detalle), `swap` (selector de hueco PC → equipo) |

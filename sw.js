@@ -1,8 +1,10 @@
 // PWA: subir la versión de C cada vez que cambien archivos
-const C = 'pf-v69';
+const C = 'pf-v71';
 const JS = [
   'data/config', 'data/types', 'data/species', 'data/refs', 'data/zones',
   'core/util', 'core/state', 'core/main',
+  'creatures/pixel/draw', 'creatures/pixel/arch-a', 'creatures/pixel/arch-b',
+  'creatures/pixel/features', 'creatures/pixel/designs',
   'creatures/sprites', 'creatures/creature', 'creatures/teams',
   'battle/battle', 'battle/pick', 'battle/scenery', 'battle/battle-ui',
   'forge/forge', 'forge/auto', 'forge/compare', 'forge/forge-ui',

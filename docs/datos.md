@@ -18,5 +18,14 @@
   abreviaturas. Sin entrada (Hielín, Hielarca, Volcarito, Volcarrón, Sombrío) conserva su nombre.
   Duplicados (`Clef 1`, `Geod 1`…) se distinguen solo por el número de Dex.
   Correspondencia por posición en la Pokédex, tipos y stats; algunas son aproximadas.
+- **Sprites** (`js/creatures/pixel/` + `sprites.js`): pixel art original de 20x20 generado por
+  código, vista lateral mirando a la izquierda (el aliado se voltea con `.flip`). Orden de carga:
+  `draw` (rejilla `PX`, materiales 1-10) → `arch-a`/`arch-b` (arquetipos `ARCH`: quad, biped, bird,
+  fish, snake, blob, fat, worm, bug, crab, ghost, ball, rock, jelly, shell, star, drake, shroom,
+  sprout) → `features` (rasgos `FEAT`: ears, horn, leaf, flametail, wings, gem, bolt…) →
+  `designs` (tabla `id arquetipo rasgos`, `rasgo@n` = desde la etapa n) → `sprites`.
+  `sprite()` escala por etapa (0.8-1), colorea por tipo (`PX_BASE` para normal/roca/tierra), sombrea
+  (luz arriba, sombra abajo) y contornea. Shiny = giro de matiz. Para cambiar una criatura, editar su
+  línea en `designs.js`; para un cuerpo nuevo, añadir un arquetipo. No se usa arte de terceros.
 - `zones.js`: `ZONES` = `{n, lv:[min,max], bg, pool:[ids], boss:{n, team:[[id,nv]]}}`.
   24 zonas: 8 gimnasios, legendarios, liga, Cueva Origen.
