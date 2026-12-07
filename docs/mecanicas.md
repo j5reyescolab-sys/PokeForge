@@ -135,7 +135,7 @@
   `renderScene` pinta suelo, camino y adornos en `#scene`; el camino se desplaza al caminar.
 - Entrada (`walkIn`, `WALK_MS`): el equipo camina desde la izquierda solo al entrar en una zona
   (`enterZone`) y luego se queda en su sitio; cada rival nuevo entra desde la derecha; `tick` espera (`B.t0`) hasta que llegan. El atacante
-  embiste 28px al disparar. `banner()` (solo visible en Combate, oculto con `body.away`) muestra "Oleada n/10" o, al cambiar de zona, "Nueva ruta".
+  embiste 28px al disparar. `banner()` (solo visible en Combate, oculto con `body.away`; cuelga de `.field`, justo bajo el equipo y sobre el mapa, sin tapar equipo ni bichos) muestra "Oleada n/10" o, al cambiar de zona, "Nueva ruta".
 - 10 oleadas por zona; 7-9 traen 2 rivales (1 en zonas `solo`, la Cueva Origen); la 10ª es el
   jefe (IV mín. `BOSS_MIN_IV` = 8). **Los jefes nunca superan el nivel tope de su zona** y tras
   cada oleada ganada (no jefe) los vivos recuperan `WAVE_HEAL` (30 %) de su vida (`healTeam`).

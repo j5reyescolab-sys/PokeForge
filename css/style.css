@@ -114,13 +114,13 @@ header{display:flex;gap:6px;padding:8px;padding-top:max(8px,env(safe-area-inset-
 }
 .dmg.sup{color:#ffd84a;font-size:26px}.dmg.low{color:#aaa}
 .banner{
-  position:absolute;top:26%;left:50%;z-index:9;transform:translate(-50%,-50%);
-  background:#000b;border:2px solid var(--acc);border-radius:10px;padding:8px 18px;
-  font-size:20px;font-weight:700;text-align:center;pointer-events:none;
+  position:absolute;top:6px;left:50%;z-index:9;transform:translateX(-50%);
+  background:#000b;border:2px solid var(--acc);border-radius:10px;padding:4px 14px;
+  font-size:17px;white-space:nowrap;font-weight:700;text-align:center;pointer-events:none;
   animation:ban 1.8s forwards;
 }
 body.away .banner{display:none}
-.banner.zone{top:35%;font-size:24px;border-color:#ffd84a;color:#ffd84a}
+.banner.zone{font-size:17px;border-color:#ffd84a;color:#ffd84a}
 @keyframes ban{0%{opacity:0}15%,80%{opacity:1}100%{opacity:0}}
 @keyframes up{to{transform:translate(-50%,-40px);opacity:0}}
 #bottom{background:var(--pn);padding:8px}

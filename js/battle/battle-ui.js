@@ -84,7 +84,7 @@ function banner() {
   d.className = 'banner' + (newZone ? ' zone' : '');
   d.innerHTML = FARMRUN ? `${FARM[FARMRUN.k].ico} ${FARM[FARMRUN.k].n}<br>Oleada ${FARMRUN.wave + 1}/${FARM_WAVES}`
     : newZone ? `🗺 Nueva ruta<br>${z.n}` : `Oleada ${S.wave}/10`;
-  $('#arena').append(d);
+  $('#arena .field').append(d); // entre el equipo y el combate: sobre el mapa, sin tapar a nadie
   setTimeout(() => d.remove(), 1800);
 }
 
