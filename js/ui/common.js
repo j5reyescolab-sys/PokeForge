@@ -83,9 +83,10 @@ function renderTop() {
 // top = panel en la mitad superior: el combate sigue visible y pulsable debajo
 let stash = null; // panel de forja pendiente mientras se ve un detalle desde otra pantalla
 
-function modal(html, top = false) {
+// keep = también guarda el panel de forja pendiente cuando el nuevo es otro panel «top»
+function modal(html, top = false, keep = false) {
   const md = $('#modal');
-  if (!top && !stash && !md.hidden && md.classList.contains('top')) {
+  if ((!top || keep) && !stash && !md.hidden && md.classList.contains('top')) {
     stash = md.firstElementChild; // se conserva con sus eventos
   }
   md.classList.toggle('top', top);

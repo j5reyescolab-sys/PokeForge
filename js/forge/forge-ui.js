@@ -18,7 +18,11 @@ function forgeRow(n) {
 
 // Panel de la forja: info de todos los niveles + mejorar (cuesta oro y TIEMPO)
 function showUpgrade() {
-  if (!$('#modal').hidden) return;
+  const md = $('#modal');
+  // Con una criatura pendiente de decidir (panel de forja abierto) también se puede abrir «Forja Nv.»:
+  // el pendiente se guarda y vuelve al cerrar
+  const pend = !md.hidden && md.classList.contains('top') && !stash && !$('#ftable');
+  if (!md.hidden && !pend) return;
   const lv = S.forgeLv, c = forgeCost();
   const rows = Array.from({ length: FORGE_MAX }, (_, i) => forgeRow(i + 1)).join('');
   const act = forgeMaxed() ? '<div class="small">Forja al máximo</div>'
@@ -28,7 +32,7 @@ function showUpgrade() {
       <button id="uy">Aportar ${c} 💰</button>`;
   modal(`<h3>⚒ Forja Nv.${lv}</h3>
     <div id="ftable" class="cmp up" style="text-align:left;font-weight:500;font-size:13px">${rows}</div>
-    <div class="row">${act}<button class="sec" id="ux">Cerrar</button></div>`, true);
+    <div class="row">${act}<button class="sec" id="ux">Cerrar</button></div>`, true, pend);
   $('#ux').onclick = closeModal;
   if ($('#uy')) $('#uy').onclick = () => {
     if (S.gold < c) return toast(`Necesitas ${c} oro`);

@@ -46,7 +46,7 @@
   centrado entre el cartel de oleada (el cartel `.banner` está al 26% de la arena; el cartel de zona nuevo, al 35%;
   el combate se coloca por debajo del 35%) y un hueco `PANEL_H` (320 px) al fondo si el panel está
   cerrado. **Con el panel abierto la arena se acorta lo que mide el panel** (`body.panelopen` +
-  `--panel-h`, fijado en `dockModal`): el resumen queda **debajo del combate** y no lo tapa; el
+  `--panel-h`, fijado en `dockModal`): con una criatura pendiente de decidir también se puede abrir «Forja Nv.» (se guarda el pendiente en `stash` y vuelve al cerrar; `modal(html, true, keep)`); el resumen queda **debajo del combate** y no lo tapa; el
   combate sube solo lo justo. En pantallas bajas (alto < 730 px) el resumen oculta la tabla de
   stats para dejar sitio al combate. Al redimensionar con el panel abierto se vuelve a acoplar.
   **Móvil (≤500px)**: el combate se
