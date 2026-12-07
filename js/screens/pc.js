@@ -13,7 +13,8 @@ const PC_SORTS = {
 };
 
 function pcSlot(m) {
-  return slotHtml(m, `<small>N.º ${m.s}</small> ${SPECIES[m.s].n}`, `Nv.${m.lv} · ${ivPct(m)}%`);
+  return slotHtml(m, `${SPECIES[m.s].n} <small>Nv.${m.lv}</small>`,
+    `IV ${ivPct(m)}%<br>Poder ${power(m)}`);
 }
 
 function pcList() {
