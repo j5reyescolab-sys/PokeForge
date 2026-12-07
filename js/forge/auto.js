@@ -44,8 +44,8 @@ function autoDecide(m) {
     else showReplaced(worst, m);
     return;
   }
-  S.gold += sellPrice(m); releaseXp(m);
-  logAuto(m, `liberada +${sellPrice(m)}💰`, 'no');
+  S.gold += sellPrice(m); const xp = releaseXp(m);
+  logAuto(m, `liberada ${relText(m, xp)}`, 'no');
   renderTop();
 }
 
@@ -53,8 +53,8 @@ function replaceMon(old, m) {
   const ti = S.team.indexOf(old);
   if (ti >= 0) S.team[ti] = m;
   else S.pc[S.pc.indexOf(old)] = m;
-  S.gold += sellPrice(old); releaseXp(old);
-  logAuto(m, `captura y libera al peor IV ${ivPct(old)}% (+${sellPrice(old)}💰)`, 'up');
+  S.gold += sellPrice(old); const xp = releaseXp(old);
+  logAuto(m, `captura y libera al peor IV ${ivPct(old)}% (${relText(old, xp)})`, 'up');
   renderTeam();
   if (ti >= 0) startWave();
 }

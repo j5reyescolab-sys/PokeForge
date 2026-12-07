@@ -122,10 +122,15 @@ function releaseXp(m) {
     const own = !B || i === B.ai;
     if (f.u !== m.u && f !== kin && (own || f.xs)) gainXp(f, xp * (own ? 1 : BENCH_XP));
   });
+  return Math.round(xp);
 }
 
+// Texto de lo que da liberar: oro + EXP
+const relText = (m, xp) => `+${sellPrice(m)}💰 +${xp} EXP`;
+
 function release(m) {
-  releaseXp(m);
+  const xp = releaseXp(m);
+  toast(`Liberada: ${relText(m, xp)}`);
   S.team = S.team.filter(x => x.u !== m.u);
   S.pc = S.pc.filter(x => x.u !== m.u);
   S.gold += sellPrice(m);

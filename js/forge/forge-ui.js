@@ -93,21 +93,22 @@ function showForge(m) {
   if (countSp(m.s) < maxSp(m.s)) return autoCapture(m);
   const worst = worstToReplace(m);
   if (!worst) {
-    S.gold += sellPrice(m); releaseXp(m);
+    S.gold += sellPrice(m); const xp = releaseXp(m);
     save(); renderTop(); renderTeam();
-    logAuto(m, `liberada: no mejora a ninguno (+${sellPrice(m)}💰)`, 'no');
+    logAuto(m, `liberada: no mejora a ninguno (${relText(m, xp)})`, 'no');
     return;
   }
   modal(`<h3 class="${m.sh ? 'shinyT' : ''}">${m.sh ? '✨ ¡¡SHINY!! ✨' : '⚒ Forjado'}</h3>
     ${cmpPair(worst, m, 'Tu peor')}
     <div class="small">Tienes ${countSp(m.s)}/${maxSp(m.s)} de esta línea</div>
     <div class="row"><button id="kw">Capturar al mejor</button>
-      <button class="red" id="kr">Liberar la nueva (+${sellPrice(m)})</button>
+      <button class="red" id="kr">Liberar la nueva (+${sellPrice(m)}💰 + EXP)</button>
     </div>`, true);
   if (m.sh) $('#modal .box').classList.add('shinyBox');
   $('#kw').onclick = () => { replaceMon(worst, m); save(); renderTop(); closeModal(); };
   $('#kr').onclick = () => {
-    S.gold += sellPrice(m); releaseXp(m);
+    S.gold += sellPrice(m); const xp = releaseXp(m);
+    toast(`Liberada: ${relText(m, xp)}`);
     save(); renderTop(); renderTeam(); closeModal();
   };
 }
