@@ -1,25 +1,34 @@
 // Modal tras forjar con la línea llena: solo se enseña si la nueva MEJORA a alguien
 
-// Panel de la forja: lo que da ahora y lo que dará al subir de nivel
+// Segundos -> "1h 5m" / "5m 30s" / "30s"
+function fmtT(sec) {
+  sec = Math.max(0, Math.ceil(sec));
+  const h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), s = sec % 60;
+  return h ? `${h}h${m ? ' ' + m + 'm' : ''}` : m ? `${m}m${s ? ' ' + s + 's' : ''}` : `${s}s`;
+}
+
+// Una fila por nivel de forja: lo que da y lo que tarda en mejorarse al siguiente
+function forgeRow(n) {
+  const f = forgeStats(n), cur = n === S.forgeLv;
+  const sh = n === FORGE_MAX ? ` · ✨x${SHINY_FORGE_MAX}` : '', ini = n === 3 ? ' · 🌟 iniciales' : '';
+  const t = n < FORGE_MAX ? ` <span class="small">(→ ${fmtT(FORGE_TIME[n - 1])})</span>` : '';
+  return `<div class="${cur ? 'on' : ''}" style="${cur ? 'color:#ffd84a;font-weight:700' : n > S.forgeLv ? 'opacity:.7' : ''}">
+    ${cur ? '▶' : '·'} Nv.${n}: IV ≥${f.minIv}% · raras/nuevas x${f.newBoost.toFixed(1)}${sh}${ini}${t}</div>`;
+}
+
+// Panel de la forja: info de todos los niveles + mejorar (cuesta oro y TIEMPO)
 function showUpgrade() {
   if (!$('#modal').hidden) return;
-  if (forgeMaxed()) return modal(`<h3>⚒ Forja Nv.${S.forgeLv} (máx.)</h3>
-    <div class="cmp up" style="text-align:left;font-weight:500">Forja al máximo: sale lo más raro y las
-      especies que no tienes, y el shiny es x${SHINY_FORGE_MAX} más probable.</div>
-    <div class="row"><button class="sec" id="ux">Cerrar</button></div>`, true)
-    || ($('#ux').onclick = closeModal);
-  const lv = S.forgeLv, a = forgeStats(lv), b = forgeStats(lv + 1), c = forgeCost();
-  const iv = b.minIv > a.minIv ? `${a.minIv}% → <b>${b.minIv}%</b>` : `${a.minIv}% (máx.)`;
-  const st = lv + 1 === 3 ? '<br>🌟 Los iniciales empiezan a salir de la forja' : '';
-  modal(`<h3>⚒ Forja Nv.${lv} → Nv.${lv + 1}</h3>
-    <div class="cmp up" style="text-align:left;font-weight:500">
-      IV mínimo de lo forjado: ${iv}<br>
-      Más raras y especies nuevas: x${a.newBoost.toFixed(1)} → <b>x${b.newBoost.toFixed(1)}</b>
-      ${lv + 1 >= FORGE_MAX ? `<br>✨ Nv.${FORGE_MAX}: shiny x${SHINY_FORGE_MAX}` : ''}${st}</div>
-    <div class="row"><button id="uy">Mejorar (${c} 💰)</button>
-      <button class="sec" id="ux">Cerrar</button></div>`, true);
+  const lv = S.forgeLv, c = forgeCost();
+  const rows = Array.from({ length: FORGE_MAX }, (_, i) => forgeRow(i + 1)).join('');
+  const act = forgeMaxed() ? '<div class="small">Forja al máximo</div>'
+    : S.forgeUp ? `<div>⏳ Mejorando a Nv.${lv + 1}: <b id="ftimer">${fmtT((S.forgeUp.end - Date.now()) / 1000)}</b></div>`
+    : `<button id="uy">Mejorar a Nv.${lv + 1} (${c} 💰 · ${fmtT(FORGE_TIME[lv - 1])})</button>`;
+  modal(`<h3>⚒ Forja Nv.${lv}</h3>
+    <div id="ftable" class="cmp up" style="text-align:left;font-weight:500;font-size:13px">${rows}</div>
+    <div class="row">${act}<button class="sec" id="ux">Cerrar</button></div>`, true);
   $('#ux').onclick = closeModal;
-  $('#uy').onclick = () => {
+  if ($('#uy')) $('#uy').onclick = () => {
     if (S.gold < c) return toast(`Necesitas ${c} oro`);
     upgradeForge(); closeModal(); showUpgrade();
   };

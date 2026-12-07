@@ -3,7 +3,8 @@ let S;
 
 function newState() {
   return {
-    gold: 0, cry: 0, forgeLv: 1, zone: 0, maxZone: 0, wave: 1,
+    gold: 0, cry: 0, forgeLv: 1, forgeUp: null, // forgeUp {end: ms} = mejora en curso
+     zone: 0, maxZone: 0, wave: 1,
     team: [], pc: [], dex: {}, dexS: {}, uid: 1, teamNo: 1, teams: {},
     farm: { inv: { candy: 0, mint: 0 }, tier: {}, used: {}, day: '' },
     auto: false, autoMin: 60, last: 0,

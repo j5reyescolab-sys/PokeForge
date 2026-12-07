@@ -41,11 +41,17 @@ function bindNav(list, cur, go) {
   $('#nvn').onclick = () => go(list[(i + 1) % n]);
 }
 
+// Texto pequeño del botón de forja: coste, cuenta atrás de la mejora o máximo
+function renderForgeBtn() {
+  $('#flv').textContent = S.forgeLv;
+  $('#fsub').textContent = forgeMaxed() ? 'Nivel máx.' : S.forgeUp
+    ? '⏳ ' + fmtT((S.forgeUp.end - Date.now()) / 1000) : `Mejorar: ${forgeCost()}💰`;
+}
+
 function renderTop() {
   $('#gold').textContent = S.gold;
   $('#cry').textContent = S.cry;
-  $('#flv').textContent = S.forgeLv;
-  $('#fcost').textContent = forgeMaxed() ? 'MÁX' : forgeCost();
+  renderForgeBtn();
   const caught = Object.values(S.dex).filter(v => v === 2).length;
   $('#dexc').textContent = caught + '/' + (SPECIES.length - 1);
   if (typeof renderWho === 'function') renderWho();

@@ -43,6 +43,7 @@ function startLoops() {
   setInterval(tick, TICK);
   setInterval(() => { if (S.auto && $('#modal').hidden) forge(); }, 1200);
   setInterval(save, 5000);
+  setInterval(forgeTick, 1000);
 }
 
 function init() {
@@ -50,6 +51,7 @@ function init() {
   syncDexShiny();
   bindEvents();
   renderAuto();
+  forgeTick();
   offlineRewards();
   renderTop(); $('#who').onclick = askName; startOnline(); renderTeam(); bindTeam();
   if (!S.team.length) chooseStarter(); else startWave();

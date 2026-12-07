@@ -76,9 +76,22 @@ function upgradeForge() {
   if (forgeMaxed()) return;
   const c = forgeCost();
   if (S.gold < c) return toast(`Necesitas ${c} oro`);
-  S.gold -= c; S.forgeLv++;
+  if (S.forgeUp) return;
+  S.gold -= c; S.forgeUp = { end: Date.now() + FORGE_TIME[S.forgeLv - 1] * 1000 };
   save(); renderTop();
-  toast(`Forja nivel ${S.forgeLv}`);
+  toast(`Mejorando la forja… ${fmtT(FORGE_TIME[S.forgeLv - 1])}`);
+}
+
+// Cada segundo (y al cargar, también tras estar offline): acaba la mejora si ya pasó el tiempo
+function forgeTick() {
+  if (S.forgeLv > FORGE_MAX) S.forgeLv = FORGE_MAX;
+  if (S.forgeUp && Date.now() >= S.forgeUp.end) {
+    S.forgeUp = null; S.forgeLv++;
+    save(); toast(`¡Forja nivel ${S.forgeLv}!`);
+    if ($('#ftable')) { closeModal(); showUpgrade(); }
+  }
+  renderForgeBtn();
+  if ($('#ftimer') && S.forgeUp) $('#ftimer').textContent = fmtT((S.forgeUp.end - Date.now()) / 1000);
 }
 
 function keep(m, where) {
