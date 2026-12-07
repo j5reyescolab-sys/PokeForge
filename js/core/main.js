@@ -55,7 +55,14 @@ function init() {
   if (!S.team.length) chooseStarter(); else startWave();
   startLoops();
   const sw = 'serviceWorker' in navigator && location.protocol.startsWith('http');
-  if (sw) navigator.serviceWorker.register('sw.js');
+  if (sw) {
+    // Si ya había una versión instalada, al llegar una nueva se recarga sola (si no hay panel abierto)
+    const had = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.addEventListener('controllerchange', () => {
+      if (had && $('#modal').hidden) location.reload();
+    });
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => r.update());
+  }
 }
 
 window.addEventListener('load', init);

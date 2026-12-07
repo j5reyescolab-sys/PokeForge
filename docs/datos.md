@@ -1,5 +1,6 @@
 # Datos del juego (`js/data/`)
 
+- `version.js`: `APP_VERSION` (única versión; la usan `sw.js` y Ajustes).
 - `config.js`: `DONATE_URL`, `STAT_NAMES` [PS, Atq, Def, AtE, DfE, Vel], `NATURES` (25).
 - `types.js`: `TYPES` (color), `TYPE_ICON` (símbolo; 18 tipos completos, verificados con `tabla de tipos/*.jpg`; siniestro/acero/hada
   aún sin especies; `typeIcons(s)` en common.js; se ve en nombre de combate, equipo y fichas), `STRONG` (x2), `WEAK` (x0.5), `IMMUNE` (x0). Valores = string con tipos separados por espacio.

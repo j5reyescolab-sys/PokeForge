@@ -12,7 +12,11 @@ git add -A
 git commit -m "mensaje"
 git push
 ```
-Pages tarda ~1 min. Subir la versión `C` de `sw.js` para que los móviles refresquen caché.
+Pages tarda ~1 min. Subir `APP_VERSION` en `js/data/version.js` (es el nombre de la caché del
+service worker y se ve en Ajustes → «Versión del juego»). `sw.js` instala saltándose la caché HTTP,
+pide cada archivo con `cache:'no-cache'` y se activa solo; la página se recarga al llegar una
+versión nueva (si no hay un panel abierto). Si un móvil enseña algo viejo: mirar la versión en Ajustes
+y compararla con la publicada; cerrar y reabrir la app una vez basta para tomar la nueva.
 
 ## Desde el móvil
 claude.ai/code (o la app de Claude → Code) → elegir el repo `PokeForge`.

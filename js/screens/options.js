@@ -18,7 +18,8 @@ SCREENS.opt = {
     <label class="small">IV mínimo: <b id="amv">${S.autoMin}</b>%</label>
     <input type="range" id="am" min="0" max="100" step="5"
       value="${S.autoMin}" style="width:100%">
-    <div class="row"><button class="red" id="wipe">Borrar partida</button></div>`,
+    <div class="row"><button class="red" id="wipe">Borrar partida</button></div>
+    <p class="small">Versión del juego: <b>${APP_VERSION}</b></p>`,
 
   bind() {
     $('#am').oninput = e => {

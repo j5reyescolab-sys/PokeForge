@@ -1,7 +1,8 @@
-// PWA: subir la versión de C cada vez que cambien archivos
-const C = 'pf-v79';
+// PWA: la versión (y el nombre de la caché) se sube en js/data/version.js, no aquí
+importScripts('js/data/version.js');
+const C = APP_VERSION;
 const JS = [
-  'data/config', 'data/types', 'data/species', 'data/refs', 'data/zones',
+  'data/version', 'data/config', 'data/types', 'data/species', 'data/refs', 'data/zones',
   'core/util', 'core/state', 'core/main',
   'creatures/pixel/draw', 'creatures/pixel/arch-a', 'creatures/pixel/arch-b',
   'creatures/pixel/features', 'creatures/pixel/designs',
@@ -15,18 +16,22 @@ const JS = [
 ].map(f => `js/${f}.js`);
 const F = ['./', 'index.html', 'css/style.css', 'manifest.json', 'icon.svg', ...JS];
 
+// Instala saltándose la caché HTTP del navegador (si no, podría guardar copias viejas) y toma
+// el control sin esperar a que se cierren las pestañas
 self.addEventListener('install', e => {
-  e.waitUntil(caches.open(C).then(c => c.addAll(F)));
+  self.skipWaiting();
+  e.waitUntil(caches.open(C).then(c => c.addAll(F.map(u => new Request(u, { cache: 'reload' })))));
 });
 
 self.addEventListener('activate', e => {
   const old = k => k.filter(x => x !== C).map(x => caches.delete(x));
-  e.waitUntil(caches.keys().then(k => Promise.all(old(k))));
+  e.waitUntil(caches.keys().then(k => Promise.all(old(k))).then(() => self.clients.claim()));
 });
 
-// Red primero; si falla (sin conexión), caché
+// Red primero (revalidando, sin usar copias HTTP viejas); si falla (sin conexión), caché
 self.addEventListener('fetch', e => {
-  const net = fetch(e.request).then(r => {
+  if (e.request.method !== 'GET') return;
+  const net = fetch(e.request, { cache: 'no-cache' }).then(r => {
     const cp = r.clone();
     caches.open(C).then(c => c.put(e.request, cp));
     return r;

@@ -8,7 +8,7 @@
 - Comentario de una línea al inicio de cada archivo explicando qué contiene.
 - Textos del juego y comentarios en español.
 - Sin dependencias ni build: JS plano, globales, orden de `<script>`.
-- Al añadir/renombrar un archivo JS: `index.html` + lista en `sw.js` + subir versión `C`.
+- Al añadir/renombrar un archivo JS: `index.html` + lista en `sw.js` + subir `APP_VERSION` (`js/data/version.js`).
 - Datos (especies, zonas, tipos) solo en `js/data/`; nunca números mágicos de contenido en la lógica.
 - Criaturas y región **originales** (nada de nombres/sprites de Pokémon).
 
