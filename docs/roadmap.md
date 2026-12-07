@@ -9,8 +9,64 @@
 5b. ✅ Granja (🌾 entre Combate y Aventura): 5 jefes de farmeo con 2 tickets/día (2026-12-07).
 6. ⏳ Guardado en la nube (Firebase/Supabase): el usuario debe crear la cuenta.
 
-## Pendiente
-- Enlace de donación real en `DONATE_URL` (ahora `https://ko-fi.com/`).
+## ✅ Lista de tareas pendientes
+Regla: cada tarea se **borra de aquí al terminarla** (lo hecho queda en git y en los docs).
+Detalle y criterios de aceptación de las fases en `auditoria.md`. ❓ = necesita decisión del usuario.
+
+**Fase 1 · Fallos y coherencia**
+- [ ] Cambiar de luchador a mitad de turno: el 2.º golpe debe ir al nuevo (`battle.js`, `tick`).
+- [ ] La Granja a medias no se guarda: recargar pierde el ticket (`FARMRUN` en `S` o aviso).
+- [ ] Liberar sin combate da EXP entera a todo el equipo (`releaseXp` con `B` null).
+- [ ] Borrar código muerto: `showCaught`, `showBetter`, `NOTIFY_IV`.
+- [ ] Docs sin contradicciones: `mecanicas.md` («hueco <4», arena se acorta/no se acorta,
+  `showBetter`, forja Auto repetida).
+
+**Fase 2 · Núcleo de combate sin DOM**
+- [ ] Separar la lógica (`js/sim/`: turno, oleada, recompensas, decisión de forja) de la pantalla.
+- [ ] Rivales sin ids de jugador (`makeFoe` en vez del apaño de `S.uid`).
+- [ ] Simulación de oleadas en `tools/` (sin navegador) + pruebas.
+- [ ] `battle.js` ≤150 líneas.
+
+**Fase 3 · Idle real**
+- [ ] Pestaña en segundo plano cuenta como tiempo fuera (`visibilitychange`).
+- [ ] Tiempo fuera completo: EXP, 💎, oro, caramelos y forjas Auto según la fuerza del equipo.
+
+**Fase 4 · Reloj fiable**
+- [ ] Detectar saltos de la hora del móvil (tiempo fuera, mejoras de forja, tickets de Granja).
+
+**Fase 5 · Economía y progresión**
+- [ ] Usos del oro y los 💎 al final del juego (tienda de caramelos/mentas/pesas…).
+- [ ] ❓ Recompensas de los modos Difícil y Experto.
+- [ ] ❓ Captura en combate (o la forja sigue siendo la única fuente de criaturas).
+- [ ] Valorar «Reintentar jefe» al perder contra él (ahora vuelve a la oleada 1).
+
+**Estadísticas competitivas (lo que falta)**
+- [ ] ❓ Movimientos propios por especie (nombre original, tipo, categoría, potencia) y que el
+  combate los use; `roleOf` debe tenerlos en cuenta.
+- [ ] ❓ Habilidades (una por especie, efecto en combate) y mostrarlas en la ficha.
+- [ ] Comparar entre ejemplares eligiendo con cuál (ahora solo con el mejor de su línea).
+- [ ] Crianza (herencia de IV/naturaleza) usando `calcStats`. Depende de los movimientos.
+- [ ] PvP. Depende de la fase 6 (servidor que valide) y de los movimientos.
+
+**Fase 6 · Nube y social** (❓ el usuario debe crear la cuenta: Supabase/Firebase)
+- [ ] Guardado en la nube con cuenta.
+- [ ] Servidor que valide el progreso (usa el núcleo de la fase 2).
+- [ ] Contador real de jugadores en línea (`ONLINE_URL`).
+- [ ] Clan (ahora «Próximamente»).
+
+**Fase 7 · Limpieza (en huecos)**
+- [ ] Archivos ≤150 líneas: `species.js`, `pixel/designs.js`, `ui/common.js`; `style.css` dividido
+  por pantalla (como `ficha.css`).
+- [ ] Líneas ≤100 caracteres en el código antiguo y en `tools/test-stats.js`.
+- [ ] Service worker: cachear solo respuestas correctas del mismo origen.
+- [ ] «Borrar partida» con la confirmación propia (`confirmSteps`) en vez de `confirm()`.
+- [ ] Respetar `prefers-reduced-motion`; sonido.
+
+**Otros**
+- [ ] ❓ Enlace de donación real en `DONATE_URL` (ahora `https://ko-fi.com/`).
+- [ ] ❓ Ciudad inicial «Esparraguera» (ver ideas abajo).
+
+## Pendiente (notas)
 - Equilibrado: el ritmo global ya está simulado (ver "Ritmo" en `mecanicas.md`); falta
   probar zona a zona y con una partida real desde cero.
 

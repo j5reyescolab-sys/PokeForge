@@ -16,6 +16,8 @@ Monetización solo donación. Publicación: GitHub Pages (estático, sin build).
 - **Mantener la documentación al día sin que lo pidan**: al terminar un cambio, actualizar
   el doc de `docs/` afectado (y este archivo solo si cambian reglas o el índice).
   Este archivo debe seguir corto: el detalle va en `docs/`.
+- **Lista de tareas pendientes** en `docs/roadmap.md`: apuntar ahí todo lo que quede por hacer
+  y **borrar cada tarea al terminarla** (pedido por el usuario, 2026-12-07).
 - **Subir cada cambio a `main` al terminarlo, sin preguntar** (autorizado por el usuario,
   2026-12-07): ver `docs/publicar.md`. Vale también desde el móvil/nube
   (confirmado 2026-12-07): empujar directo a `main` (`git push origin HEAD:main`), aunque la
