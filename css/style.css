@@ -167,6 +167,7 @@ button small{display:block;font-size:11px;opacity:.85}
 #auto{flex:.6}
 #auto.on{background:var(--grn)}
 .red{background:var(--red)}
+.grn{background:#2e9e5a}
 .sec{background:#4a5170}
 nav{
   display:flex;

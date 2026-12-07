@@ -101,9 +101,10 @@ function showForge(m) {
   modal(`<h3 class="${m.sh ? 'shinyT' : ''}">${m.sh ? '✨ ¡¡SHINY!! ✨' : '⚒ Forjado'}</h3>
     ${cmpPair(worst, m, 'Tu peor')}
     <div class="small">Tienes ${countSp(m.s)}/${maxSp(m.s)} de esta línea</div>
-    <div class="row"><button id="kw">Capturar al mejor</button>
+    <div class="row">
       <button class="red" id="kr">Liberar el antiguo<br>
         <small>(+${sellPrice(worst)}💰 +${releaseXpAmt(worst)} EXP)</small></button>
+      <button class="grn" id="kw">Capturar al mejor</button>
     </div>`, true);
   if (m.sh) $('#modal .box').classList.add('shinyBox');
   const swap = () => { replaceMon(worst, m); save(); renderTop(); closeModal(); };
