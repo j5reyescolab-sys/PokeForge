@@ -410,4 +410,3 @@ textarea{
   -webkit-background-clip:text;background-clip:text;color:transparent;animation:shinyTxt 2s linear infinite}
 @keyframes shinyGlow{to{box-shadow:0 0 44px #ffe98a, inset 0 0 44px #ffd84a77}}
 @keyframes shinyTxt{to{background-position:300% 0}}
-.useRow button.maxed{background:#6b4a2a;border-color:#8a6238;color:#d9b88a;opacity:.85}

@@ -29,8 +29,7 @@ const capToast = m =>
 
 function candyBtnsHtml(m) {
   return `<div class="row useRow">${CANDIES.filter(c => c.xp).map(c =>
-    `<button class="sec ${atCap(m) ? 'maxed' : ''}" id="u${c.k}"
-      ${invN(c.k) < 1 ? 'disabled' : ''}>${c.ico} +${c.xp} EXP
+    `<button class="sec" id="u${c.k}" ${invN(c.k) < 1 || atCap(m) ? 'disabled' : ''}>${c.ico} +${c.xp} EXP
       <b>×${invN(c.k)}</b></button>`).join('')}</div>`;
 }
 
