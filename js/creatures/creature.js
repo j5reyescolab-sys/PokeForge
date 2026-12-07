@@ -3,7 +3,7 @@
 
 function makeMon(s, lv, opt = {}) {
   const minIv = opt.minIv || 0;
-  const sh = Math.random() < (opt.shiny || 1 / 512);
+  const sh = Math.random() < (opt.shiny ?? SHINY_BASE);
   const iv = [0, 0, 0, 0, 0, 0].map(() => rnd(minIv, 31));
   // Shiny: IVs totales ≥ SHINY_MIN_IV % (se suben stats al azar hasta llegar)
   while (sh && sum(iv) < Math.ceil(186 * SHINY_MIN_IV)) {

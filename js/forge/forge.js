@@ -64,7 +64,7 @@ function autoCapture(m) {
 
 // Qué da la forja en un nivel: IV mínimo y probabilidad de shiny (%)
 function forgeStats(lv) {
-  return { minIv: Math.min(20, (lv - 1) * 2), shiny: (1 + lv * 0.25) / 512 * 100 };
+  return { minIv: Math.min(20, (lv - 1) * 2), shiny: (1 + lv * 0.25) * SHINY_BASE * 100 };
 }
 
 function upgradeForge() {

@@ -8,6 +8,7 @@ const LV_MUL = [0.15, 5];   // límites [mín, máx] de ese multiplicador de niv
 const RELEASE_XP = 4;        // liberar un bicho da la EXP de este nº de KOs a su nivel
 const SAME_XP = 0.5;       // el del equipo de la misma familia que el rival caído gana este %
 const FORGE_RARE = 0.04;   // prob. por forja de sacar una especie rara de las zonas desbloqueadas
+const SHINY_BASE = 1 / 1500; // prob. base de shiny por forja (x(1+0.25·nivel forja)); ~1-2 en toda la aventura
 const SHINY_MIN_IV = 0.95; // un shiny nace con al menos este % de IVs
 const BENCH_XP = 0.5;     // los que no están peleando ganan este % de la EXP
 const FORGE_LV = [0.6, 0.9]; // nivel forjado = nivel medio del equipo x este rango

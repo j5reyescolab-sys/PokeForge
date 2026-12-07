@@ -8,7 +8,7 @@
   (`tabla naturaleza/`). Afecta a `stats()` y por tanto al Poder y a la comparación al forjar.
   En tarjetas y en la comparación va en una insignia enmarcada (morada): `Modesta ▲AtE ▼Atq`;
   en la tabla, el stat que sube lleva etiqueta verde `▲` y el que baja roja `▼` (`natLabel`, `natCls`, `natMark` en `creature.js`).
-- Shiny base 1/512, IVs ≥ 95 % (`SHINY_MIN_IV`); todas sus stats (PS incluido) x1.1 (`stats()`). Evolución **manual**: subir de nivel no evoluciona; cuando `lv ≥ e`, el botón
+- Shiny base 1/1500 (`SHINY_BASE`; ×(1+0.25·nivel de forja); ~1-2 por aventura completa), IVs ≥ 95 % (`SHINY_MIN_IV`); todas sus stats (PS incluido) x1.1 (`stats()`). Evolución **manual**: subir de nivel no evoluciona; cuando `lv ≥ e`, el botón
   «Evolucionar» de la ficha (`evolveMon`, `ui/team.js`) pasa a la siguiente etapa. Las apariciones
   (combate, granja, forja) salen en su forma base. Las demás de la línea quedan como se capturaron.
 - Máx. por línea evolutiva = **su nº de etapas** (1, 2 o 3; `maxSp`/`lineLen`, cuenta equipo +
@@ -153,7 +153,7 @@
 ## Forja (`js/forge/`)
 - 1 💎 por forja. Pool = especies de zonas desbloqueadas (+ iniciales con forja Nv.3).
 - Nivel = nivel medio del equipo × 0.6-0.9 (`forgeLevel`, `FORGE_LV`), no el de la zona. IV mín = min(20, (forjaNv-1)·2).
-  Shiny = (1 + forjaNv·0.25)/512. Mejora cuesta 50·1.6^(Nv-1) oro.
+  Shiny = (1 + forjaNv·0.25)·SHINY_BASE (1/1500). Mejora cuesta 50·1.6^(Nv-1) oro.
 - Auto: guarda especies nuevas/shinies, guarda si IV ≥ `autoMin`,
   si no cabe captura la nueva y libera al peor no-shiny si la nueva es mejor; si no, vende.
 
