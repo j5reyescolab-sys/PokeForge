@@ -39,6 +39,7 @@ function autoDecide(m) {
   }
   const worst = worstOf(same);
   if (worst && (m.sh || ivScore(m) > ivScore(worst))) {
+    if (!canKeep) return showForge(m); // línea llena: eliges tú (la forja auto espera a que decidas)
     replaceMon(worst, m);
     if (m.sh) showShiny(m, S.team.includes(m) ? 'team' : 'pc');
     else showReplaced(worst, m);
