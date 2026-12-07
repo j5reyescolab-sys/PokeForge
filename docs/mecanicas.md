@@ -206,6 +206,10 @@
   del campo (`floatAt` en `battle/battle-ui.js`), no de `#al`/`#en`, porque `renderBattle` repinta
   esos bloques cada tick (antes los números desaparecían al instante).
 
+## Nombre del entrenador
+- Línea `#who` bajo el dinero (`ui/name.js`). Al tocarla se pide el nombre (2-14 letras, sin
+  `<>&"'`); **solo se puede elegir una vez** (`S.name`); después toca = aviso. Borrar la partida lo reinicia.
+
 ## Casillas por rareza
 - Toda casilla de criatura (PC, equipo, combate) se tiñe entera según la rareza de la especie
   (`.slot.r1-r4`): gris Común, azul Poco común, lila Raro, dorado Legendario (borde + fondo).

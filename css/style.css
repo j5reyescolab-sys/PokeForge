@@ -428,3 +428,8 @@ textarea{
 .bagRow .bi{font-size:24px}.bagRow>div{flex:1}.bagRow .bn{font-weight:700;color:var(--acc)}
 .bagRow.zero{opacity:.55}
 .dmg.xpf{color:#4db3ff;font-size:16px;z-index:3}
+/* Nombre del entrenador (bajo el dinero) */
+#who{padding:0 10px 4px;font-size:13px;font-weight:600;color:var(--mut);cursor:pointer}
+#who.set{color:var(--tx);cursor:default}
+#nmIn{width:100%;padding:10px;border-radius:8px;border:2px solid #000;background:var(--pn2);
+  color:var(--tx);font-size:16px;margin:8px 0}
