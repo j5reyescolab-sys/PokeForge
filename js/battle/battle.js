@@ -118,7 +118,7 @@ function resolveTurn(bb, a, e) {
   const fadeEn = e.hp <= 0 ? $('#en') : null;
   const fade = el => el && (el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: pace(350), fill: 'forwards' }).id = 'fade');
   fade(fadeEn);
-  if (a.hp <= 0 && wiped) fade($('#al'));
+  if (a.hp <= 0) fade($('#al')); // nuestro bicho caído se desvanece
   const go = () => {
     tickBusy = false;
     if (B !== bb) return;
@@ -135,6 +135,7 @@ function resolveTurn(bb, a, e) {
     }
     renderBattle();
     if (next) walkIn('en'); // el siguiente rival entra caminando
+    if (a.hp <= 0) $('#al')?.animate([{ opacity: 0 }, { opacity: 1 }], pace(350)); // entra el relevo
   };
   const wait = last || wiped ? 900 : e.hp <= 0 || a.hp <= 0 ? 450 : 0;
   if (wait) { tickBusy = true; setTimeout(go, pace(wait)); } else go();

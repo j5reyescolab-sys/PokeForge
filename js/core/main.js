@@ -33,6 +33,7 @@ function bindEvents() {
   $('#forge').onclick = forge;
   $('#up').onclick = showUpgrade;
   $('#auto').onclick = toggleAuto;
+  $('#spd').onclick = toggleSpeed;
   $$('nav button').forEach(b => b.onclick = () => screen(b.dataset.s));
   $('#modal').onclick = e => {
     if (e.target.id === 'modal' && S.team.length) closeModal();
@@ -63,7 +64,7 @@ function init() {
   S = load() || newState();
   syncDexShiny(); fixShinyIv(); fixLineCap(); tutInit();
   bindEvents();
-  renderAuto();
+  renderAuto(); renderSpeed();
   modeInit(); forgeTick();
   offlineRewards();
   renderTop(); $('#who').onclick = askName; startOnline(); renderTeam(); bindTeam();

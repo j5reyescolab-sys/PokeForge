@@ -32,17 +32,30 @@ function setHp(side, f) {
 // Entrada caminando: el equipo desde la izquierda, el rival desde la derecha
 const WALK_MS = 1800;
 
+// Velocidad x1 / x3 (S.speed; gameSpeed() en util.js la lee en todo el combate)
+function renderSpeed() {
+  const b = $('#spd'); if (!b) return;
+  b.textContent = '⏩ x' + gameSpeed();
+  b.classList.toggle('fast', gameSpeed() > 1);
+}
+
+function toggleSpeed() {
+  S.speed = gameSpeed() === 1 ? 3 : 1;
+  save(); renderSpeed();
+  toast(S.speed === 3 ? 'Velocidad x3' : 'Velocidad x1');
+}
+
 function walkIn(side) {
   const el = $('#' + side);
   if (!el) return;
   const dx = (side === 'al' ? -1 : 1) * $('#arena').clientWidth * 0.6;
   el.animate([{ translate: dx + 'px 0' }, { translate: '0 0' }],
-    { duration: WALK_MS, easing: 'ease-out' });
-  if (B) B.t0 = Date.now() + WALK_MS;
+    { duration: pace(WALK_MS), easing: 'ease-out' });
+  if (B) B.t0 = Date.now() + pace(WALK_MS);
   const sc = $('#scene');
-  sc.classList.add('walk'); // el camino se desplaza mientras se camina
+  sc.style.animationDuration = pace(2000) + 'ms'; sc.classList.add('walk'); // el camino se desplaza mientras se camina
   clearTimeout(walkIn.t);
-  walkIn.t = setTimeout(() => sc.classList.remove('walk'), WALK_MS);
+  walkIn.t = setTimeout(() => sc.classList.remove('walk'), pace(WALK_MS));
 }
 
 // Al cambiar de zona: nuevo decorado y el equipo vuelve al inicio del camino
