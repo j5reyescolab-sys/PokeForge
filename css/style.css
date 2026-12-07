@@ -138,6 +138,7 @@ body.away .banner{display:none}
 .slot .spr{width:100%;max-width:64px}
 .slot span{display:block}
 .slot span small{display:block;color:var(--mut);font-size:10px}
+.ivh td{font-size:11px;font-weight:700;color:var(--acc);text-align:right;padding-bottom:2px}
 .slot em{font-style:normal;color:var(--acc);font-size:11px}
 .slot.empty{display:flex;align-items:center;justify-content:center;color:var(--mut);min-height:60px}
 .forgeRow{display:flex;gap:8px;margin-top:8px}

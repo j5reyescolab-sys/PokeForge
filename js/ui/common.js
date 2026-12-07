@@ -152,7 +152,6 @@ function monCard(m) {
   return `<div class="card">${img(m, 'big')}<div>
     <b>${m.sh ? '✨' : ''}${SPECIES[m.s].n}</b> Nv.${m.lv} ${rarTag(m.s)} ${typeTags(m.s)}
     ${xpBar(m)}<div class="small xpt">${xpText(m)}</div>
-    <div class="small">Naturaleza ${natLabel(m)} · IV ${ivPct(m)}%
-      · Poder ${power(m)}</div>
-    <table>${rows}</table></div></div>`;
+    <div class="small">Naturaleza ${natLabel(m)} · <b>Poder ${power(m)}</b></div>
+    <table><tr class="ivh"><td colspan="2"></td><td colspan="2">IV ${ivPct(m)}%</td><td></td></tr>${rows}</table></div></div>`;
 }
