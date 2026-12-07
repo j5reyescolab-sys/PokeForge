@@ -79,7 +79,8 @@ function worstToReplace(m) {
 
 // Con hueco en la línea: se captura sola (autoCapture). Con la línea llena (maxSp = etapas):
 //  - si la nueva NO mejora a nadie (IV): no se enseña, se libera sola (+oro) con un aviso;
-//  - si mejora a la peor: se enseña "Tu peor" frente a "Nueva" (siempre ✅ MEJOR la nueva),
+//  - si mejora a la peor: SIEMPRE se enseña (aunque sea por poco): puede interesarte la actual por su
+//    naturaleza o un IV concreto, así que puedes «Liberar la nueva». Se enseña "Tu peor" frente a "Nueva" (siempre ✅ MEJOR la nueva),
 //    con "Capturar al mejor" (entra la nueva, sale la peor) o "Liberar la nueva".
 function showForge(m) {
   if (countSp(m.s) < maxSp(m.s)) return autoCapture(m);
@@ -89,9 +90,6 @@ function showForge(m) {
     save(); renderTop(); renderTeam();
     logAuto(m, `liberada: no mejora a ninguno (+${sellPrice(m)}💰)`, 'no');
     return;
-  }
-  if (!m.sh && ivPct(m) < NOTIFY_IV) { // sin ficha: entra la nueva y sale la peor
-    replaceMon(worst, m); save(); renderTop(); return;
   }
   modal(`<h3 class="${m.sh ? 'shinyT' : ''}">${m.sh ? '✨ ¡¡SHINY!! ✨' : '⚒ Forjado'}</h3>
     ${cmpPair(worst, m, 'Tu peor')}
