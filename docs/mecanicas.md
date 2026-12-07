@@ -234,7 +234,7 @@
 
 ## Forja: interfaz
 - Botón Forja Nv.N abre un panel con lo que da el siguiente nivel (IV mínimo y % shiny, `forgeStats`).
-- El resultado de forjar y los paneles de forja usan `modal(html, true)`: el combate va arriba (bajo el equipo) y el panel se apoya sobre la barra de forja.
+- El resultado de forjar y los paneles de forja usan `modal(html, true)`: el combate va arriba (bajo el equipo) y el panel se apoya sobre la barra de forja. **El combate no se mueve al abrir o cerrar un panel**: `centerCombat` usa siempre la misma posición (deja `PANEL_H` libre abajo) y la arena ya no se acorta.
 - `#autolog` muestra las últimas 4 decisiones de la forja (guardada, sustituye, liberada), en Auto y en manual.
 - Captura: mientras la línea tenga hueco (<4) lo forjado **se captura solo al PC** (aviso con ▲/▼ frente a tu
   mejor, sin ventana); la ventana de decisión solo sale con la línea llena y solo si la nueva mejora

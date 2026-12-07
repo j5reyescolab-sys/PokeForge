@@ -100,12 +100,10 @@ function centerCombat() {
   if (!al || !fld || !$('#team').offsetHeight) return;
   const ar = $('#arena').getBoundingClientRect();
   const h = al.offsetHeight, base = fld.getBoundingClientRect().top + al.offsetTop;
-  const cl = document.body.classList;
-  const open = cl.contains('panelopen') && !cl.contains('away');
-  const bottom = ar.bottom - 8 - (open ? 0 : Math.min(PANEL_H, ar.height * 0.5));
+  // Siempre la misma posición, con o sin panel: el combate no se mueve al abrir un panel
+  const bottom = ar.bottom - 8 - Math.min(PANEL_H, ar.height * 0.5);
   const low = ar.top + ar.height * 0.35 + 24; // por debajo del cartel de oleada
-  const top = Math.max($('#team').getBoundingClientRect().bottom + 4,
-    open ? Math.min(low, bottom - h) : low);
+  const top = Math.max($('#team').getBoundingClientRect().bottom + 4, low);
   const dy = Math.round((top + bottom) / 2 - (base + h / 2));
   for (const id of ['al', 'en']) {
     const el = $('#' + id);
