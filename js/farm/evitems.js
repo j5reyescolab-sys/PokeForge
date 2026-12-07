@@ -8,7 +8,7 @@ const EV_ITEMS = [
 ];
 
 function dropEvItem() {
-  if (Math.random() >= (S.wave === 10 ? EV_DROP_BOSS : EV_DROP)) return;
+  if (Math.random() >= (S.wave === 10 ? EV_DROP_BOSS : EV_DROP) * palMul('drop')) return;
   let t = Math.random() * sum(EV_ITEMS.map(x => x.w));
   const it = EV_ITEMS.find(x => (t -= x.w) <= 0) || EV_ITEMS[0];
   FD().inv[it.k] = invN(it.k) + 1;

@@ -4,13 +4,17 @@ const NAME_MAX = 14;
 const cleanName = v => v.replace(/[<>&"'`\\]/g, '').replace(/\s+/g, ' ').trim().slice(0, NAME_MAX);
 
 // Esquina izquierda de la fila de la ruta: nombre y nivel máximo que se puede alcanzar en esta zona
+// (con el entrenador y su compañero, trainer/trainer-ui.js). Tocar = perfil; esfera roja = compañero
 function renderWho() {
-  const el = $('#who');
-  const nm = document.createElement('b');
-  nm.textContent = S.name ? S.name : 'Pon tu nombre';
-  el.replaceChildren(nm);
-  el.insertAdjacentHTML('beforeend', `<span>⬆ Nivel máx. ${levelCap()}</span>`);
+  const el = $('#who'), lv = trLv();
+  const html = `<div class="trduo">${avatarImg()}${palImg()}</div><div class="whot">
+    <b>${S.name || 'Pon tu nombre'}</b><span>🧢 Nv.${lv} ${trRank(lv)[2]} · ⬆ máx. ${levelCap()}</span>
+    </div>${palBallHtml('whoPal')}`;
+  if (html === renderWho.last) return; // sin cambios: no se reinician sus animaciones
+  renderWho.last = html;
+  el.innerHTML = html;
   el.classList.toggle('set', !!S.name);
+  $('#whoPal').onclick = e => { e.stopPropagation(); if (canOpenPanel()) showPalPicker(); };
 }
 
 function askName() {

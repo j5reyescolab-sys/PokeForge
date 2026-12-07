@@ -15,8 +15,9 @@ cargados en orden desde `index.html`. **La misma lista va en `sw.js`.**
 | `js/map/` | mapa de aventura en pixel art (`mapdata`, `mapsprites`, `mapart`, `mapui`) y `routeinfo` (ficha de ruta) |
 | `js/screens/` | `screens` (router `SCREENS`), una pantalla por archivo: farm, map, pc (+ `pc-drag`: arrastrar bichos entre Equipo y PC con ratón o dedo), bag (Mochila), clan (próximamente), dex, options |
 | `js/farm/` | `farm` (jefes, tickets, recompensas, objetos), `farm-use` (botones y ventanas de objetos en el detalle de la criatura), `farm-battle` (combate en masa) |
+| `js/trainer/` | `trainer` (nivel, rango, cosméticos, compañero y bonos; sin DOM), `avatar` (pixel art del entrenador), `trainer-ui` (perfil, esfera roja, tarjeta, animaciones) |
 | `js/farm/evitems.js` | Objetos de EV (pesa, esponja) |
-| `css/` | `style.css` (general), `ficha.css` (ficha y naturalezas), `combate.css`, `rutas.css` (VS, oleadas, ficha de ruta): nuevos estilos en archivos por pantalla |
+| `css/` | `style.css` (general), `ficha.css` (ficha y naturalezas), `combate.css`, `rutas.css` (VS, oleadas, ficha de ruta), `trainer.css` (entrenador y compañero): nuevos estilos en archivos por pantalla |
 | `tools/` | Pruebas en Node (`node tools/test-stats.js`), no se publican en el juego |
 | `docs/` | Documentación por función (este archivo y los demás) |
 

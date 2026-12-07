@@ -65,7 +65,7 @@ eq('coraza: Def y DfE +1 al empezar', [h.stg[2], h.stg[4]], [1, 1]);
 delete G.ZONES[0].boss.tr;
 
 // Recompensas
-run(`S = { zone: 0, mode: 0, gold: 0, cry: 0, won: {}, perf: {}, dayWin: '',
+run(`S = { team: [], pc: [], zone: 0, mode: 0, gold: 0, cry: 0, won: {}, perf: {}, dayWin: '',
   farm: { inv: { mint: 0, pesa: 0 } } }; var FD = () => S.farm;
   var invN = k => FD().inv[k] || 0;`);
 const w = G.waveReward();

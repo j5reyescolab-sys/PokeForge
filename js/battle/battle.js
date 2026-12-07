@@ -43,6 +43,7 @@ function startWave(fresh) {
   S.uid -= foes.length; // los rivales no consumen ids
   foes.forEach(f => { if (!S.dex[f.s]) S.dex[f.s] = 1; });
   B = { al: S.team.map(fighter), en: foes.map(fighter), ai: 0, ei: 0, t0: 0 };
+  palBoost(B.al); // bono «Fuerza» del compañero (trainer/trainer.js)
   if (!FARMRUN && S.hp) {
     B.al.forEach(f => { const h = S.hp[f.m.u]; if (h !== undefined) f.hp = Math.min(h, f.st[0]); });
     save();
@@ -124,7 +125,7 @@ function switchTo(i) {
 // a los vivos; oro al jugador
 function rewardKo(e) {
   const sp = SPECIES[e.m.s];
-  const xp = sum(sp.b) * e.m.lv / 28 * XP_RATE;
+  const xp = sum(sp.b) * e.m.lv / 28 * XP_RATE * palMul('xp'); // bonos del compañero: trainer.js
   const root = lineRoot(e.m.s);
   B.al.forEach((f, i) => {
     // todo el equipo gana: luchador y portador de la bolita roja 100 %; el resto BENCH_XP
@@ -138,8 +139,9 @@ function rewardKo(e) {
   });
   // los guardados en el PC de la misma familia también suben
   S.pc.forEach(m => { if (lineRoot(m.s) === root) gainXp(m, xp * SAME_XP); });
-  S.gold += 2 + e.m.lv;
-  S.cry += 1; // cada bicho derrotado da 1 💎 para forjar
+  S.gold += Math.round((2 + e.m.lv) * palMul('gold'));
+  S.cry += 1 + (Math.random() < palMul('gem') - 1); // cada bicho derrotado da 1 💎 para forjar
+  if (gainTrXp('ko')) trLevelUp(); // EXP de entrenador (trainer-ui.js celebra la subida)
   if (!FARMRUN) { dropCandy(e); dropEvItem(); }
 }
 
@@ -155,8 +157,9 @@ function endWave(win) {
     if (boss) { // recompensas en battle/rewards.js; perfecta = nadie del equipo ha caído
       const perf = B.al.every(f => f.off || f.hp > 0);
       bossReward(perf).forEach(t => logLine(t, 'ok'));
+      renderWho(); trAnim('cheer'); // el entrenador lo celebra (trainer-ui.js)
       bossBeaten(); S.wave = 1;
-    } else { healTeam(WAVE_HEAL); waveReward(); S.wave++; }
+    } else { healTeam(WAVE_HEAL * palMul('heal')); waveReward(); S.wave++; }
   } else {
     if (boss) toast('El jefe te ha vencido. ¡Mejora tu equipo!');
     S.wave = 1;

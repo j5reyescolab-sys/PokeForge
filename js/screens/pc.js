@@ -1,9 +1,9 @@
-// Pantalla PC: arriba el equipo (azul), abajo la Pokédex de criaturas guardadas con filtros
+// Pantalla PC: arriba el equipo (azul), abajo la colección de criaturas guardadas (con la tarjeta del entrenador) con filtros
 const PCF = { type: '', sort: 'dex', rar: '', q: '' }; // filtro por tipo y orden (se recuerdan al reabrir)
 
 // Cada orden: [etiqueta, función de comparación]
 const PC_SORTS = {
-  dex:    ['N.º de Pokédex',   (a, b) => a.s - b.s || ivPct(b) - ivPct(a)],
+  dex:    ['N.º de Dex',   (a, b) => a.s - b.s || ivPct(b) - ivPct(a)],
   iv:     ['IV (mejor primero)', (a, b) => ivScore(b) - ivScore(a) || a.s - b.s],
   recent: ['Recientes',       (a, b) => b.u - a.u],
   name:   ['Nombre',           (a, b) => SPECIES[a.s].n.localeCompare(SPECIES[b.s].n)],
@@ -42,10 +42,10 @@ SCREENS.pc = {
     const free = Array.from({ length: Math.max(0, TEAM_MAX - S.team.length) },
       () => `<div class="slot empty add ${S.pc.length ? 'can' : ''}">+</div>`).join('');
     const team = S.team.map(pcSlot).join('') + free;
-    return `<section class="teamBox"><h3>Equipo <span class="tabs">${teamTabsHtml()}</span>
+    return `${trCardHtml('pop')}<section class="teamBox"><h3>Equipo <span class="tabs">${teamTabsHtml()}</span>
         <small>(${S.team.length}/${TEAM_MAX})</small></h3>
         <div class="grid">${team}</div></section>
-      <section class="dexBox"><h3>Pokédex · guardadas (${S.pc.length})</h3>${pcFilters()}
+      <section class="dexBox"><h3>Colección · guardadas (${S.pc.length})</h3>${pcFilters()}
         <div class="grid" id="pcGrid">${pcGrid()}</div></section>`;
   },
   bind() {

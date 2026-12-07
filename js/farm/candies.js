@@ -12,7 +12,7 @@ const invN = k => FD().inv[k] || 0;
 
 // Al caer un rival: con CANDY_DROP (jefe: CANDY_BOSS) suelta un caramelo acorde a su nivel
 function dropCandy(e) {
-  if (Math.random() >= (S.wave === 10 ? CANDY_BOSS : CANDY_DROP)) return;
+  if (Math.random() >= (S.wave === 10 ? CANDY_BOSS : CANDY_DROP) * palMul('drop')) return;
   const ok = CANDIES.filter(c => c.min <= e.m.lv);
   let t = Math.random() * sum(ok.map(c => c.w));
   const c = ok.find(x => (t -= x.w) <= 0) || ok[0];

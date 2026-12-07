@@ -19,6 +19,7 @@ function newState() {
     // recompensas únicas (battle/rewards.js): {'modo:zona': 1} ruta completada / ruta perfecta;
     // dayWin = día de la última «primera victoria del día»
     won: {}, perf: {}, dayWin: '',
+    tr: { xp: 0, look: {} }, pal: 0, // entrenador (EXP, avatar) y uid del compañero (trainer/)
   };
 }
 

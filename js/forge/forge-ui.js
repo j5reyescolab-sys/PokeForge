@@ -31,7 +31,7 @@ function showUpgrade() {
     : `<div class="small">Nv.${lv + 1}: aportado <b>${S.forgePaid}/${FORGE_PARTS}</b> · al completar, ⏱ ${fmtT(FORGE_TIME[lv - 1])}</div>
       <button id="uy">Aportar ${c} 💰</button>`;
   // La tabla con todos los niveles solo se enseña al pulsar «ℹ Información»
-  modal(`<h3>⚒ Forja Nv.${lv}</h3>
+  modal(`<h3>${trDuoHtml('idle')} ⚒ Forja Nv.${lv}</h3>
     <div class="small">Ahora: IV mínimo ≥${forgeStats(lv).ivPct}%</div>
     <div id="ftable" class="cmp up" style="text-align:left;font-weight:500;font-size:13px" hidden>${rows}</div>
     <div class="row">${act}<button class="sec" id="ui">ℹ Información</button>
@@ -107,7 +107,8 @@ function showForge(m) {
     logAuto(m, `liberada: no mejora a ninguno (${relText(m, xp)})`, 'no');
     return;
   }
-  modal(`<h3 class="${m.sh ? 'shinyT' : ''}">${m.sh ? '✨ ¡¡SHINY!! ✨' : '⚒ Forjado'}</h3>
+  modal(`<h3 class="${m.sh ? 'shinyT' : ''}">${trDuoHtml(m.sh ? 'cheer' : 'pop')}
+    ${m.sh ? '✨ ¡¡SHINY!! ✨' : '⚒ Forjado'}</h3>
     ${cmpPair(worst, m, 'Tu antiguo')}
     <div class="small">Tienes ${countSp(m.s)}/${maxSp(m.s)} de esta línea</div>
     <div class="row">

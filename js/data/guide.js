@@ -34,6 +34,11 @@ const GUIDE = [
     'Arrastra un bicho al cuadro Equipo (o al PC). En móvil, mantén pulsado.',
     'Suéltalo sobre otro (borde amarillo) para intercambiarlos.',
     'También: toca un bicho → Intercambiar / elegir hueco.'] },
+  { t: '🧢 Entrenador y compañero', l: [
+    'Toca tu nombre (arriba a la izquierda) para ver tu perfil: nivel, rango y aspecto.',
+    'Subes de nivel de entrenador con cada KO, jefe y ruta nueva; así desbloqueas ropa y gorros.',
+    'La esfera roja 🔴 elige compañero: cualquier bicho tuyo. Según su tipo da un bono pequeño',
+    '(EXP, oro, curación, objetos, ataque o 💎), mayor cuanto más nivel tenga.'] },
   { t: '🗂 La ficha', l: [
     'Líder (va primero), Intercambiar, Mover al PC.',
     'Desliza a los lados (o usa ◀ ▶) para ver los demás sin cerrar la ficha.',

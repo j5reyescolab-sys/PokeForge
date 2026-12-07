@@ -8,7 +8,8 @@
   forgeUp{end ms}|null, mode (0-2), mz[3], done[3], hp{uid: vida}, repeat, tipTeam, tut, speed (1|3),
   uid, teamNo (1-5), teams{n: [ids]}, farm{inv{candy, mint, c1-c4, pesa, evr}, tier{jefe:n}, used{jefe:n}, day},
   auto, autoMin, last, name, won{'modo:zona': 1} (ruta completada), perf{'modo:zona': 1} (ruta
-  perfecta), dayWin ('AAAA-MM-DD' de la última 1.ª victoria del día; ver `battle/rewards.js`).
+  perfecta), dayWin ('AAAA-MM-DD' de la última 1.ª victoria del día; ver `battle/rewards.js`),
+  tr{xp, look{skin, hair, hcol, top, hat, acc}} (entrenador), pal (uid del compañero; 0 = líder).
 
 ## Comprobar y migrar (`core/migrate.js`)
 - Toda partida que entra (al cargar y al importar) pasa por `parseSave(json)` → `migrate(d)`:

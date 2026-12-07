@@ -1,4 +1,4 @@
-﻿# Mecánicas
+# Mecánicas
 
 ## Criaturas (`js/creatures/creature.js`)
 - `{u, s, lv, xp, iv[6], ev[6], nat, sh, xs?}` (`xs` = reparte EXP). XP para nivel n = n³.
@@ -380,8 +380,15 @@
 - monCard (ui/common.js) separa .mhead (nombre, nivel, rareza) y .mtypes (tipos). En la ficha (#modal .box.ficha) van cada uno en su línea, el sprite es mayor (92 px) y la caja tiene alto mínimo 530 px: todas miden igual (tarjeta 228 px) tengan 1 o 2 tipos. En los paneles compactos de la forja siguen en línea.
 
 ## Navegar entre fichas
-- Dentro de una ficha (equipo, PC o barra de combate) se pasa al anterior/siguiente de la lista con las flechas ◀ ▶ o **deslizando a los lados** (indNav en ui/common.js; desde la barra de combate la lista es el equipo, 	eamList).
-
+- Dentro de una ficha (equipo, PC o barra de combate) se pasa al anterior/siguiente de la lista
+  con las flechas ◀ ▶ o **deslizando a los lados** (`bindNav` en ui/common.js; desde la barra de
+  combate la lista es el equipo, `teamList`).
+- Estado único `FICHA = {u, list}` (ui/team.js). `showMon(u, list)` abre y fija la lista; todo
+  lo demás (flechas, pestañas, caramelos, evolucionar, naturaleza, EV, movimientos, bloquear,
+  comparar → Volver) repinta EN SITIO con `refreshFicha(u)` / `backToMon(m)`, sin cerrar el
+  modal. Antes se cerraba y reabría: al cerrar volvía el panel de forja guardado (`stash`) y la
+  reapertura se cancelaba («no pisar otro panel»), y la lista global se pisaba; así se perdían
+  la ficha y las flechas.
 ## Filtros de PC y Dex
 - Tipo, rareza y buscador por nombre o n.º (sin tildes) en PC y Dex: `filterBox`/`bindFilterBox`/`filterOk`
   en `ui/common.js`. El PC además ordena. En el Dex, con filtro activo solo salen las especies ya vistas.
@@ -399,3 +406,19 @@
 ## Bloqueo de criaturas
 - En la ficha (PC/equipo) botón 🔒 Bloquear / 🔓 Desbloquear (`m.lk`). Una criatura bloqueada lleva 🔒 en su casilla,
   no se puede liberar a mano y `worstOf` la excluye, así que la forja (manual o Auto) nunca la sustituye.
+
+## Entrenador y compañero (`js/trainer/`, `css/trainer.css`; pruebas `tools/test-trainer.js`)
+- **Entrenador** (`trainer.js`, sin DOM): `S.tr.xp` → nivel `1 + ⌊√(xp/12)⌋` (máx. 100). EXP:
+  KO +1, jefe +25, ruta completada por 1.ª vez +60 (`TR_XP`). Rangos (`RANKS`): Novato, Aprendiz,
+  Explorador, Domador, Veterano, Experto, Maestro, Leyenda. Al subir: aviso y celebración.
+- **Avatar** (`avatar.js`): pixel art original 16×24 dibujado por código según `S.tr.look`
+  (piel, pelo, color de pelo, ropa, gorro, accesorio; `LOOK`). Piezas cosméticas se desbloquean
+  por nivel de entrenador (p. ej. corona Nv.70). Se cambia en el Perfil (tocar el nombre arriba).
+- **Compañero**: `S.pal` = uid de un bicho tuyo (si ya no está, el líder del equipo). Se elige
+  con la **esfera roja** (diseño propio) de la cabecera o del Perfil. Bono pasivo según su TIPO
+  principal (no la especie): 3 % + 7 % × nivel/100 (máx. 10 %), `PAL_BONUS`: 📘 EXP, 💰 oro,
+  💚 curación entre oleadas, 🍬 prob. de objetos, 💥 Atq/AtE del equipo (`palBoost`, desde la
+  siguiente oleada), 💎 extra por KO. Cada bono lo dan 3 tipos: ninguna especie es obligatoria.
+- **Dónde se ve**: cabecera del combate (`renderWho`), Perfil, PC (colección), paneles de
+  forja (mejorar y forjado), pantalla VS. Animaciones: espera (balanceo), aparición (`pop`),
+  selección (`jump`) y celebración (`cheer`, al vencer jefes, subir de nivel o shiny).

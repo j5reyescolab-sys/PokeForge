@@ -76,7 +76,7 @@ function boot() {
   renderAuto(); renderSpeed();
   modeInit(); forgeTick();
   offlineRewards();
-  renderTop(); $('#who').onclick = askName; startOnline(); renderTeam(); bindTeam();
+  renderTop(); $('#who').onclick = () => canOpenPanel() && showProfile(); startOnline(); renderTeam(); bindTeam();
   if (!S.team.length) chooseStarter(); else startWave();
   startLoops();
 }

@@ -16,7 +16,7 @@ function showVs() {
   const tr = p.traits.map(k => `${BOSS_TRAITS[k].ico} ${BOSS_TRAITS[k].n}`).join(' · ');
   const d = document.createElement('div');
   d.id = 'vs';
-  d.innerHTML = `<div class="vsside al"><b>${S.name || 'Tú'}</b>
+  d.innerHTML = `<div class="vsside al">${trDuoHtml('pop')} <b>${S.name || 'Tú'}</b>
       <div class="vst">${S.team.map(m => vsMon(m)).join('')}</div></div>
     <div class="vsx">VS</div>
     <div class="vsside en"><b>${p.n}</b>

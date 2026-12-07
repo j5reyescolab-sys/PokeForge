@@ -38,6 +38,10 @@ function migrate(d) {
   ['tier', 'used'].forEach(k => { if (!isObj(s.farm[k])) s.farm[k] = {}; });
   ['dex', 'dexS', 'hp', 'teams', 'won', 'perf'].forEach(k => { if (!isObj(s[k])) s[k] = {}; });
   if (!isObj(s.tut)) s.tut = null;
+  const tr = isObj(d.tr) ? d.tr : {}, lk = isObj(tr.look) ? tr.look : {};
+  s.tr = { xp: clampN(tr.xp, 0, 1e9, 0), look: {} };
+  Object.keys(lk).forEach(k => { s.tr.look[k] = intN(lk[k], 0, 9, 0); });
+  s.pal = intN(d.pal, 0, 1e9, 0);
   s.mz = nums(s.mz, 3, 0, ZONES.length - 1);
   s.done = [0, 1, 2].map(i => !!(Array.isArray(d.done) && d.done[i]));
   Object.assign(s, {

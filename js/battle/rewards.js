@@ -22,7 +22,7 @@ function routeRewards(zi, mode = S.mode) {
 }
 
 function waveReward() {
-  const g = routeRewards(S.zone).wave;
+  const g = Math.round(routeRewards(S.zone).wave * palMul('gold')); // bono del compañero
   S.gold += g;
   return g;
 }
@@ -30,10 +30,10 @@ function waveReward() {
 // Jefe vencido: devuelve las líneas de lo ganado (para el registro y el aviso)
 function bossReward(perfect) {
   const r = routeRewards(S.zone), k = rwKey(), out = [], ok = (t) => out.push(t);
-  S.gold += r.boss[0]; S.cry += r.boss[1];
+  S.gold += r.boss[0]; S.cry += r.boss[1]; gainTrXp('boss');
   ok(`⚔ Jefe: 💰${r.boss[0]} · 💎${r.boss[1]}`);
   if (!S.won[k]) {
-    S.won[k] = 1; S.cry += r.route; FD().inv.mint = invN('mint') + 1;
+    S.won[k] = 1; S.cry += r.route; FD().inv.mint = invN('mint') + 1; gainTrXp('route');
     ok(`🏅 ¡Ruta completada! 💎${r.route} · 🪽1`);
   }
   const day = new Date().toLocaleDateString('sv');

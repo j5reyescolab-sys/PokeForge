@@ -1,0 +1,40 @@
+/* Entrenador y compañero (js/trainer/): avatar, tarjeta, perfil, esfera roja y animaciones */
+.trav{width:24px;height:36px;image-rendering:pixelated}
+.palav{width:30px;height:30px;image-rendering:pixelated;filter:drop-shadow(0 0 3px var(--aura))}
+.palav.sh{filter:drop-shadow(0 0 4px #ffd84a) drop-shadow(0 0 2px var(--aura))}
+.trduo{display:inline-flex;align-items:flex-end;gap:0;flex:none}
+.trduo.in{vertical-align:middle;margin-right:4px}.trduo.in .trav{width:16px;height:24px}
+.trduo.in .palav{width:22px;height:22px}
+/* Cabecera del combate: avatar + compañero + nombre/nivel + esfera */
+#topRow>#who{flex:0 0 36%;display:flex;align-items:center;gap:3px;cursor:pointer}
+#who .whot{min-width:0;flex:1}#who.set{cursor:pointer}
+#who .whot span{font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Tarjeta (perfil, PC) */
+.trcard{display:flex;align-items:center;gap:10px;padding:6px 8px;margin:4px 0;border-radius:10px;
+  background:linear-gradient(90deg,#ffffff14,transparent)}
+.trcard .trav{width:40px;height:60px}.trcard .palav{width:48px;height:48px}
+.trcard .trtxt{display:flex;flex-direction:column;min-width:0}.trcard .small{margin:1px 0}
+.trcard.sm .trav{width:24px;height:36px}.trcard.sm .palav{width:30px;height:30px}
+.trxp{height:6px;margin:4px 0}
+.lkgrid{display:grid;gap:3px}
+.lkrow{display:grid;grid-template-columns:7em 2.4em 1fr 2.4em;align-items:center;gap:4px;font-size:13px}
+.lkrow b{text-align:center;font-weight:600}.lkrow .lk{padding:2px 0}
+.palgrid .slot.palon{outline:3px solid #ffd84a}
+/* Esfera roja (diseño propio): roja con aro dorado y brillo */
+.palball{width:22px;height:22px;min-width:0;padding:0;border-radius:50%;flex:none;
+  border:2px solid #f2c230;background:radial-gradient(circle at 35% 30%,#ff9a8a,#d62828 45%,#7a0f0f);
+  box-shadow:0 0 6px #d6282888;vertical-align:middle;cursor:pointer}
+.palball i{display:block;width:6px;height:6px;margin:auto;border-radius:50%;background:#ffe9a8}
+.palball:hover{transform:scale(1.12)}
+h4 .palball{margin-left:6px}
+/* Animaciones: espera (balanceo), aparición, selección (salto) y celebración */
+:is(.trav,.palav).idle{animation:tr-idle 2.4s ease-in-out infinite}
+.palav.idle{animation-delay:-1.2s}
+:is(.trav,.palav).pop{animation:tr-pop .5s cubic-bezier(.3,1.6,.5,1) both}
+:is(.trav,.palav).jump{animation:tr-jump .5s ease-out 2}
+:is(.trav,.palav).cheer{animation:tr-cheer .4s ease-in-out 4}
+@keyframes tr-idle{50%{transform:translateY(-2px)}}
+@keyframes tr-pop{from{transform:scale(0);opacity:0}}
+@keyframes tr-jump{40%{transform:translateY(-8px) rotate(-6deg)}}
+@keyframes tr-cheer{50%{transform:translateY(-6px) scale(1.12);filter:brightness(1.4)}}
+@media (prefers-reduced-motion:reduce){.trav,.palav{animation:none}}

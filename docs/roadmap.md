@@ -69,6 +69,10 @@ Detalle y criterios de aceptación de las fases en `auditoria.md`. ❓ = necesit
 - [ ] «Borrar partida» con la confirmación propia (`confirmSteps`) en vez de `confirm()`.
 - [ ] Respetar `prefers-reduced-motion`; sonido.
 
+**Entrenador**
+- [ ] ❓ Más cosméticos (tienda con oro/💎, premios de rutas perfectas o de modos).
+- [ ] Animaciones del entrenador dentro de la arena (ahora: cabecera, VS, paneles, perfil).
+
 **Otros**
 - [ ] ❓ Enlace de donación real en `DONATE_URL` (ahora `https://ko-fi.com/`).
 - [ ] ❓ Ciudad inicial «Esparraguera» (ver ideas abajo).

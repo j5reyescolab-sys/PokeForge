@@ -4,7 +4,8 @@ const vm = require('vm'), fs = require('fs'), path = require('path');
 const root = path.join(__dirname, '..');
 const FILES = ['data/config', 'data/types', 'data/species', 'data/moves', 'creatures/sprites',
   'creatures/statcalc', 'creatures/roles', 'creatures/learn', 'creatures/creature', 'battle/attack',
-  'data/zones', 'map/mapdata', 'data/encounters', 'battle/bosses', 'battle/rewards'];
+  'data/zones', 'map/mapdata', 'data/encounters', 'battle/bosses', 'battle/rewards',
+  'trainer/trainer'];
 
 function loadGame() {
   const ctx = { console, Math };

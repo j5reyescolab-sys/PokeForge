@@ -1,5 +1,5 @@
 // Pantalla PC: arrastrar un bicho (ratón, o dedo con pulsación corta) entre Equipo y guardadas.
-// Suelta sobre el cuadro «Equipo» para añadirlo, o sobre «Pokédex · guardadas» para mandarlo al PC.
+// Suelta sobre el cuadro «Equipo» para añadirlo, o sobre «Colección · guardadas» para mandarlo al PC.
 const DRAG_HOLD = 250; // ms de pulsación con el dedo antes de empezar a arrastrar (si no, es scroll)
 const DRAG_MOVE = 8;   // px de movimiento que cuentan como intención (ratón) o scroll (dedo)
 let DRG = null;        // { s, x, y, touch, on, ghost, timer }
