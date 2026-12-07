@@ -1,16 +1,19 @@
-// Pantalla Aventura: lista de zonas. Pulsar una zona pregunta Entrar o Repetir (no entra
-// directo); pulsar un bicho de la zona abre su ficha sin entrar
+// Pantalla Aventura: lista de zonas. Cada zona desbloqueada muestra sus botones ▶ Entrar y
+// 🔁 Repetir (visibles, sin pulsar antes); pulsar un bicho de la zona abre su ficha sin entrar
 function zoneHtml(z, i) {
   const lock = i > S.maxZone;
   const cls = (lock ? 'lock ' : '') + (i === S.zone ? 'cur' : '');
   const mons = z.pool.map(s => S.dex[s]
     ? `<img class="mini" data-s="${s}" src="${sprite(s)}">`
     : '<span class="mini q">?</span>').join('');
-  const rep = i === S.zone && S.repeat ? ' <span class="small">🔁 repitiendo</span>' : '';
+  const here = i === S.zone, on = v => (here && S.repeat === v ? ' on' : ''); // modo activo
+  const btns = lock ? '' : `<div class="row zbtn">
+    <button class="${on(false)}" data-z="${i}" data-r="0">▶ Entrar</button>
+    <button class="rep${on(true)}" data-z="${i}" data-r="1">🔁 Repetir</button></div>`;
   return `<div class="zone ${cls}" data-z="${i}" style="border-color:${z.bg}">
-    <b>${lock ? '🔒 ' : ''}${z.n}${rep}</b>
+    <b>${lock ? '🔒 ' : ''}${z.n}</b>
     <span class="small">Nv. ${z.lv[0]}-${z.lv[1]} · ${z.boss.n}</span>
-    <div>${mons}</div></div>`;
+    <div>${mons}</div>${btns}</div>`;
 }
 
 // repeat = true: te quedas en la zona repitiéndola (no avanza al vencer al jefe)
@@ -19,29 +22,16 @@ function goZone(i, repeat) {
   save(); startWave(true); screen('game'); // cambiar de ruta revive al equipo
 }
 
-function askZone(i) {
-  const z = ZONES[i];
-  modal(`<h3>${z.n}</h3>
-    <div class="small">Nv. ${z.lv[0]}-${z.lv[1]} · Jefe: ${z.boss.n}</div>
-    <div class="row"><button id="zin">▶ Entrar</button><button id="zrep">🔁 Repetir</button></div>
-    <div class="small"><b>Entrar</b>: avanzas a la zona siguiente al vencer al jefe.<br>
-      <b>Repetir</b>: te quedas en esta zona y la repites sin parar.</div>
-    <div class="row"><button class="sec" id="zx">Cancelar</button></div>`);
-  $('#zin').onclick = () => { closeModal(); goZone(i, false); };
-  $('#zrep').onclick = () => { closeModal(); goZone(i, true); };
-  $('#zx').onclick = closeModal;
-}
-
 SCREENS.map = {
-  html: () => `<h3>Aventura</h3>` + ZONES.map(zoneHtml).join(''),
+  html: () => `<h3>Aventura</h3>
+    <p class="small"><b>▶ Entrar</b>: al vencer al jefe pasas a la zona siguiente.
+      <b>🔁 Repetir</b>: te quedas en la zona repitiéndola sin parar.</p>`
+    + ZONES.map(zoneHtml).join(''),
   bind() {
-    $$('#panel .zone').forEach(e => e.onclick = () => {
-      const i = +e.dataset.z;
-      if (i <= S.maxZone) askZone(i);
+    $$('#panel .zbtn button').forEach(b => b.onclick = () => {
+      const i = +b.dataset.z;
+      if (i <= S.maxZone) goZone(i, b.dataset.r === '1');
     });
-    $$('#panel .mini[data-s]').forEach(m => m.onclick = ev => {
-      ev.stopPropagation(); // no entra en la zona
-      showSpecies(+m.dataset.s);
-    });
+    $$('#panel .mini[data-s]').forEach(m => m.onclick = () => showSpecies(+m.dataset.s));
   },
 };

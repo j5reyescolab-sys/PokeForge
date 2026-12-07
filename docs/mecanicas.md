@@ -66,11 +66,12 @@
   "top" (forjado, mejora de forja) se apoyan justo encima de la barra de forja
   (`dockModal` en `ui/common.js`); el combate no se encoge y la barra queda libre. `centerCombat` (`battle-ui.js`) centra
   los bichos entre el cartel de oleada y el panel; `PANEL_H` (292) = alto del panel de forjado. Especie nueva: tarjeta única.
-- **Aventura** (`screens/map.js`): pulsar una zona desbloqueada NO entra directo; abre un panel con
-  **▶ Entrar** (modo normal: al vencer al jefe de la zona más avanzada se pasa a la siguiente) y
-  **🔁 Repetir** (`S.repeat = true`: te quedas en esa zona repitiéndola sin parar; `bossBeaten` no
-  avanza). Ambos revivían al equipo (`goZone` → `startWave(true)`). La zona en repetición se marca
-  con 🔁 en la tarjeta y en el título del combate. Pulsar un bicho de la zona abre su ficha
+- **Aventura** (`screens/map.js`): cada zona desbloqueada muestra a la vista sus dos botones
+  (las bloqueadas 🔒 no): **▶ Entrar** (azul; modo normal: al vencer al jefe de la zona más
+  avanzada se pasa a la siguiente) y **🔁 Repetir** (verde; `S.repeat = true`: te quedas en esa zona
+  repitiéndola sin parar; `bossBeaten` no avanza). Ambos revivían al equipo (`goZone` →
+  `startWave(true)`). El modo activo de la zona actual lleva borde naranja y el combate muestra 🔁 en
+  el título. Pulsar el resto de la tarjeta no hace nada; pulsar un bicho abre su ficha
   (`showSpecies`) sin entrar.
 - **Dos Dex** (pestañas «Normal» y «✨ Shiny» en `screens/dex.js`, con su contador x/151): `S.dex`
   (1 visto / 2 capturado) y `S.dexS` (2 = shiny capturado alguna vez; los rivales nunca son shiny,
