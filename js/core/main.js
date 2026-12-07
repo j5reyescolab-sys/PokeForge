@@ -32,6 +32,8 @@ function offlineRewards() {
 function bindEvents() {
   $('#forge').onclick = forge;
   $('#up').onclick = showUpgrade;
+  // «Forja Nv.» (y su tiempo) no siempre se ve: el botón ⚒ la muestra u oculta
+  $('#upT').onclick = () => { const u = $('#up'); u.hidden = !u.hidden; $('#upT').classList.toggle('on', !u.hidden); };
   $('#auto').onclick = toggleAuto;
   $('#spd').onclick = toggleSpeed;
   $$('nav button').forEach(b => b.onclick = () => screen(b.dataset.s));

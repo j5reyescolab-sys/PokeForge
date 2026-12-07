@@ -6,7 +6,7 @@ const TUTORIAL = [
   { t: '🔴 Bolita roja', m: 'Reparte EXP a ese bicho aunque no pelee. Solo una a la vez.', hl: '#team .xs' },
   { t: '＋ Hueco libre', m: 'Pulsa un «+» para meter un bicho del PC en el equipo.', hl: '#team .slot.add' },
   { t: '⚒ FORJAR', m: 'Gasta 1 💎 y crea un bicho nuevo. Los 💎 salen de ganar combates.', hl: '#forge' },
-  { t: 'Forja Nv.', m: 'Súbela con oro: más IV mínimo, más raras y más shinies.', hl: '#up' },
+  { t: 'Forja Nv.', m: 'Pulsa ⚒ para verla. Súbela con oro: más IV mínimo, más raras y más shinies.', hl: '#upT' },
   { t: 'Auto', m: 'Forja sola. Guarda lo nuevo y lo bueno; con la línea llena te deja elegir.', hl: '#auto' },
   { t: 'IV = calidad', m: 'El IV (0-100 %) es lo único que no se puede cambiar. Busca IV altos.' },
   { t: 'Líneas llenas', m: 'Máx. por línea = sus etapas (1, 2 o 3). Si llega uno mejor, eliges: «Liberar el antiguo» o «Capturar al mejor».' },
