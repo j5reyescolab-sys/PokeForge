@@ -12,7 +12,8 @@ function useButtonsHtml(m) {
 
 // Vuelve al detalle de la criatura (ya con los cambios) y repinta el equipo
 function backToMon(m) {
-  save(); renderTeam(); closeModal(); showMon(m.u);
+  save(); renderTeam(); closeModal();
+  showMon(m.u, FICHA_LIST && FICHA_LIST.filter(x => owned().some(o => o.u === x))); // conserva las flechas
 }
 
 function bindUse(m) {

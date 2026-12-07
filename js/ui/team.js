@@ -58,7 +58,9 @@ function toggleShare(i) {
 }
 
 // list = ids (u) de la cuadrícula de origen (para las flechas); keep = llega desde una flecha
+let FICHA_LIST = null; // lista de la ficha abierta (para conservar las flechas tras usar objetos)
 function showMon(u, list = null, keep = false) {
+  FICHA_LIST = list;
   const md = $('#modal'); // no pisar otro panel; el de forja pendiente se guarda (ver modal)
   const topAway = md.classList.contains('top') && document.body.classList.contains('away');
   if (!keep && !md.hidden && !topAway) return;
