@@ -322,8 +322,12 @@ td.nu,td.nd{white-space:nowrap}
   padding:0;border:2px solid #000;font-size:12px;line-height:1;color:#000;background:#ffd93b}
 .mnode i{font-style:normal;font-weight:700}
 .mnode span{position:absolute;top:100%;left:50%;transform:translateX(-50%);white-space:nowrap;
-  font-size:10px;line-height:1.1;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000,0 0 3px #000;
-  margin-top:2px;pointer-events:none}
+  font-size:9px;line-height:1.2;color:#ffe9b0;background:#6b4a2b;border:1px solid #2b1a0c;
+  border-radius:3px;padding:0 4px;margin-top:2px;pointer-events:none;font-weight:600}
+.mnode span:empty{display:none}
+.mapban{position:absolute;top:8px;left:50%;transform:translateX(-50%);z-index:3;line-height:1.2;
+  background:#6b4a2b;border:2px solid #2b1a0c;box-shadow:0 0 0 2px #e0b25a;border-radius:6px;
+  color:#ffe9b0;font-weight:800;font-size:13px;padding:3px 14px;letter-spacing:1px;white-space:nowrap}
 .mnode.lock{background:#777}.mnode.done{background:#e0a83a}
 .mnode.cur{background:#3dff8a;animation:addpulse 1.4s infinite;z-index:2}
 .mnode.sel{box-shadow:0 0 0 3px #fff;z-index:3}

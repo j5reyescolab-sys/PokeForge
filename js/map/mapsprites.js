@@ -28,17 +28,21 @@ const MAP_SPR = {
   // pequeños, para decorar
   tree: ['.LL.', 'LTLL', '.LL.', '.N..'], pine: ['.T.', 'TTT', 'TTT', '.N.'], rock: ['.G.', 'GGG'],
   snowpine: ['.E.', 'ETE', 'TTT', '.N.'], lava: ['O.O', '.O.'], gem: ['.C.', 'CCC'], flower: ['F.', '.L'],
+  ship: ['..N....', '..NWW..', '.NNWWW.', 'DDDDDDD', '.DDDDD.'],
   bone: ['S.S', '.S.'], palm: ['.LL', 'L.N', '..N'], cactus: ['.L.', 'LL.', '.L.'],
 };
 
-function mapSprite(c, name, cx, by) { // centrado en cx y apoyado en by (borde inferior)
+function mapSprite(c, name, cx, by, s = 1) { // centrado en cx y apoyado en by; s = ampliación
   const rows = MAP_SPR[name]; if (!rows) return;
-  const x0 = Math.round(cx - rows[0].length / 2), y0 = by - rows.length;
+  const x0 = Math.round(cx - rows[0].length * s / 2), y0 = by - rows.length * s;
   rows.forEach((r, j) => [...r].forEach((ch, i) => {
     if (ch === '.') return;
-    c.fillStyle = MAP_C[ch]; c.fillRect(x0 + i, y0 + j, 1, 1);
+    c.fillStyle = MAP_C[ch]; c.fillRect(x0 + i * s, y0 + j * s, s, s);
   }));
 }
+// Lugares grandes (montañas, castillo…): se dibujan al doble
+const MAP_BIG = { volcano: 2, dragon: 2, snow: 2, storm: 2, crater: 2, league: 2, origin: 2, road: 2,
+  tower: 2, cave: 2, lab: 2, toxic: 2 };
 
 // Decoración suelta por paisaje (sprites pequeños repartidos alrededor de cada zona)
 const MAP_DECO = { village: ['tree', 'flower'], forest: ['tree', 'tree', 'pine'], grass: ['tree', 'flower', 'rock'],

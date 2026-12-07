@@ -27,7 +27,8 @@ function mapCardHtml() {
 }
 
 function mapViewHtml() {
-  return `<div class="mapwrap"><img class="mapimg" src="${mapImage()}" alt="">${mapNodesHtml()}</div>
+  return `<div class="mapwrap"><img class="mapimg" src="${mapImage()}" alt="">
+    <div class="mapban">REGIÓN DE VALDORA</div>${mapNodesHtml()}</div>
     ${mapCardHtml()}`;
 }
 

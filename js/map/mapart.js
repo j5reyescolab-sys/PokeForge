@@ -1,5 +1,6 @@
 // Dibuja el mapa de la región en pixel art (una vez) y lo devuelve como imagen (data URL).
-// La tierra es todo lo que queda cerca del camino; el resto es mar. Cada tramo toma el paisaje de su zona.
+// Tierra = cerca del camino (continente irregular); mar y lagos aparte; cada tramo toma el
+// paisaje de su zona (MAP_BIOME), con decoración, lugares emblemáticos y barcos.
 let MAP_IMG = '';
 
 const mapHash = (x, y) => {
@@ -16,42 +17,44 @@ function mapNoise(x, y, c) { // ruido suave 0-1
 }
 const mapRgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
 
-// Muestras del camino (fino) para medir distancias
-const MAP_RES = 12; // muestras por zona
-const MAP_PATH = Array.from({ length: ZONES.length * MAP_RES + 1 }, (_, j) => mapPt(j / MAP_RES));
+const MAP_RES = 10; // muestras del camino por zona
+const MAP_PATH = Array.from({ length: (MAP_NODES.length - 1) * MAP_RES + 1 }, (_, j) => mapPt(j / MAP_RES));
 
-function mapDist(x, y) { // distancia al camino y t (zona fraccionaria) del punto más cercano
-  const tt = (MAP_H - 40 - y) / MAP_STEP, c = Math.round(tt * MAP_RES);
-  let best = 1e9, bt = 0;
-  for (let j = Math.max(0, c - 30); j <= Math.min(MAP_PATH.length - 1, c + 30); j++) {
-    const d = Math.hypot(x - MAP_PATH[j].x, y - MAP_PATH[j].y);
-    if (d < best) { best = d; bt = j / MAP_RES; }
+function mapNear(x, y) { // [distancia al camino, t (zona con decimales) del punto más cercano]
+  let b = 1e9, bj = 0;
+  for (let j = 0; j < MAP_PATH.length; j++) {
+    const dx = x - MAP_PATH[j].x, dy = y - MAP_PATH[j].y, d = dx * dx + dy * dy;
+    if (d < b) { b = d; bj = j; }
   }
-  return [best, bt];
+  return [Math.sqrt(b), bj / MAP_RES];
 }
 
-function mapLand(x, y) { // [esTierra, distancia, límite, t]
-  const [d, t] = mapDist(x, y);
-  const lim = 18 + 14 * (mapNoise(x, y, 14) - 0.5);
-  return [d < lim, d, lim, t];
+// Qué hay en (x,y): 'land' | 'lake' | 'sea' (más d, lim y t)
+function mapKind(x, y) {
+  const [d, t] = mapNear(x, y);
+  const lim = 23 + 14 * (mapNoise(x, y, 16) - 0.5) + 5 * (mapNoise(x, y, 6) - 0.5);
+  if (d >= lim) return ['sea', d, lim, t];
+  const lake = MAP_LAKES.some(([cx, cy, rx, ry]) =>
+    ((x - cx) / rx) ** 2 + ((y - cy) / ry) ** 2 < 1 + 0.35 * (mapNoise(x, y, 5) - 0.5));
+  return [lake && d > 7 ? 'lake' : 'land', d, lim, t];
 }
 
 function mapPixels(ctx) {
   const img = ctx.createImageData(MAP_W, MAP_H), px = img.data;
   const pal = {}; for (const k in MAP_PAL) pal[k] = MAP_PAL[k].map(mapRgb);
   for (let y = 0; y < MAP_H; y++) for (let x = 0; x < MAP_W; x++) {
-    const [land, d, lim, t] = mapLand(x, y), h = mapHash(x, y);
+    const [kind, d, lim, t] = mapKind(x, y), h = mapHash(x, y);
     let col;
-    if (!land) { // mar: aguas poco profundas cerca de la costa
-      const sh = d < lim + 6;
+    if (kind === 'sea') {
+      const sh = d < lim + 7; // aguas poco profundas junto a la costa
       col = h > 0.992 ? [143, 208, 240] : sh ? (h > 0.5 ? [78, 166, 216] : [91, 178, 224])
         : (h > 0.5 ? [47, 127, 192] : [43, 118, 181]);
-    } else if (d < 1.5) col = h > 0.5 ? [217, 185, 122] : [201, 167, 106]; // camino
-    else if (d > lim - 1.6) col = [232, 215, 154]; // playa
+    } else if (kind === 'lake') col = h > 0.5 ? [70, 150, 220] : [82, 164, 232];
+    else if (d < 1.6) col = (x + y) % 6 < 4 ? [217, 185, 122] : [190, 156, 96]; // camino a trazos
+    else if (d > lim - 1.8) col = [232, 215, 154]; // playa
     else {
       const bi = Math.min(ZONES.length - 1, Math.max(0, Math.round(t + (mapNoise(x, y, 11) - 0.5) * 0.9)));
-      const p = pal[MAP_BIOME[bi]];
-      const sh = 0.9 + 0.2 * mapNoise(x, y, 5); // sombreado suave para dar relieve
+      const p = pal[MAP_BIOME[bi]], sh = 0.9 + 0.2 * mapNoise(x, y, 5); // sombreado suave
       col = (h > 0.8 ? p[1] : p[0]).map(v => Math.min(255, Math.round(v * sh)));
     }
     const k = (y * MAP_W + x) * 4;
@@ -60,20 +63,27 @@ function mapPixels(ctx) {
   ctx.putImageData(img, 0, 0);
 }
 
+const MAP_DENSE = { forest: 70, snow: 46, garden: 40, village: 24 }; // árboles por zona (resto: 30)
+
 function mapDecor(ctx) {
   ZONES.forEach((z, i) => {
-    const n = mapNode(i), b = MAP_BIOME[i], deco = MAP_DECO[b];
-    for (let k = 0; k < 30; k++) {
-      const a = mapHash(i * 31 + k, 7) * 6.283, r = 5 + mapHash(i * 17 + k, 3) * 16;
+    const n = mapNode(i), b = MAP_BIOME[i], deco = MAP_DECO[b], cnt = MAP_DENSE[b] || 30;
+    for (let k = 0; k < cnt; k++) {
+      const a = mapHash(i * 31 + k, 7) * 6.283, r = 5 + mapHash(i * 17 + k, 3) * 24;
       const x = Math.round(n.x + Math.cos(a) * r), y = Math.round(n.y + Math.sin(a) * r * 0.9);
-      const [land, d, lim] = mapLand(x, y);
-      if (!land || d < 4.5 || d > lim - 3) continue;
+      const [kind, d, lim] = mapKind(x, y);
+      if (kind !== 'land' || d < 4.5 || d > lim - 3 || mapNear(x, y)[1] - i > 0.7 || i - mapNear(x, y)[1] > 0.7) continue;
       mapSprite(ctx, deco[k % deco.length], x, y + 2);
     }
     if (b === 'grass') return;
-    const s = i % 2 ? -1 : 1, ok = dx => mapLand(n.x + dx, n.y)[0] && mapLand(n.x + dx * 1.3, n.y)[0];
-    const dx = ok(s * 11) ? s * 11 : ok(-s * 11) ? -s * 11 : s * 8;
-    mapSprite(ctx, b, n.x + dx, n.y + 2); // lugar emblemático de la zona
+    const sc = MAP_BIG[b] || 1, off = sc > 1 ? 15 : 11, s = i % 2 ? -1 : 1;
+    const ok = dx => mapKind(n.x + dx, n.y)[0] === 'land' && mapKind(n.x + dx * 1.4, n.y)[0] === 'land';
+    const dx = ok(s * off) ? s * off : ok(-s * off) ? -s * off : s * 8;
+    mapSprite(ctx, b, n.x + dx, n.y + 2, sc); // lugar emblemático de la zona
+  });
+  // barcos en alta mar
+  [[138, 292], [12, 238], [140, 140], [10, 322], [142, 60]].forEach(([x, y]) => {
+    if (mapKind(x, y)[0] === 'sea') mapSprite(ctx, 'ship', x, y + 2);
   });
 }
 

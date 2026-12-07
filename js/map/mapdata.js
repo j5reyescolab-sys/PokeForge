@@ -1,15 +1,27 @@
-// Mapa de la región (original): el camino sube en zigzag desde Ruta 1 (abajo) hasta la Cueva Origen.
-// Posiciones en una rejilla lógica de MAP_W px de ancho (se dibuja en pixel art y se escala).
-const MAP_W = 120, MAP_STEP = 32;
-const MAP_H = ZONES.length * MAP_STEP + 48;
-// Tipo de paisaje de cada zona (mismo orden que ZONES)
+// Mapa de la región (original): un continente que se recorre en zigzag desde Ruta 1 (abajo a la
+// izquierda) hasta la Cueva Origen (arriba a la derecha). Rejilla lógica MAP_W×MAP_H px (pixel art).
+const MAP_W = 150, MAP_H = 330;
+// Posición de cada zona (mismo orden que ZONES)
+const MAP_NODES = [[26, 302], [60, 290], [96, 298], [122, 262], [126, 226], [96, 214], [64, 224],
+  [34, 210], [26, 176], [58, 168], [112, 178], [100, 146], [66, 150], [34, 138], [18, 104], [62, 102],
+  [98, 108], [122, 64], [90, 66], [56, 66], [24, 48], [58, 32], [94, 28], [126, 20]];
+// Paisaje de cada zona
 const MAP_BIOME = ['village', 'forest', 'grass', 'cave', 'port', 'grass', 'plant', 'grass', 'garden',
   'tower', 'beach', 'dojo', 'safari', 'toxic', 'isles', 'volcano', 'lab', 'dragon', 'road', 'snow',
   'storm', 'crater', 'league', 'origin'];
+// Lagos: [x, y, radio x, radio y]
+const MAP_LAKES = [[80, 258, 17, 10], [88, 124, 15, 8], [40, 250, 9, 6]];
 
-// Camino continuo: t = nº de zona (con decimales entre dos zonas)
-const mapPt = t => ({ x: 60 + 30 * Math.sin(t * 0.85 + 0.5), y: MAP_H - 40 - t * MAP_STEP });
-const mapNode = i => { const p = mapPt(i); return { x: Math.round(p.x), y: Math.round(p.y) }; };
+const mapNode = i => ({ x: MAP_NODES[i][0], y: MAP_NODES[i][1] });
+const crom = (a, b, c, d, u) => 0.5 * (2 * b + (-a + c) * u + (2 * a - 5 * b + 4 * c - d) * u * u
+  + (-a + 3 * b - 3 * c + d) * u * u * u);
+// Camino suave que pasa por todas las zonas (Catmull-Rom); t = nº de zona con decimales
+function mapPt(t) {
+  const n = MAP_NODES.length, i = Math.min(n - 2, Math.floor(t)), u = t - i;
+  const p = k => MAP_NODES[Math.max(0, Math.min(n - 1, k))];
+  return { x: crom(p(i - 1)[0], p(i)[0], p(i + 1)[0], p(i + 2)[0], u),
+    y: crom(p(i - 1)[1], p(i)[1], p(i + 1)[1], p(i + 2)[1], u) };
+}
 
 // Colores de suelo [a, b] por paisaje
 const MAP_PAL = {
