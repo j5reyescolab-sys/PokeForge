@@ -114,5 +114,6 @@ function releaseAsk(m, inTeam) {
 
 function afterTeamChange(m, wasInTeam) {
   save(); renderTeam(); closeModal();
+  if (!$('#panel').hidden && $('#panel .teamBox')) screen('pc'); // repinta la pantalla PC
   if (wasInTeam || S.team.includes(m)) startWave();
 }

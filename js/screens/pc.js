@@ -38,7 +38,10 @@ function pcFilters() {
 
 SCREENS.pc = {
   html() {
-    const team = S.team.map(pcSlot).join('');
+    // Huecos libres: «+» que late (si hay bichos en el PC) para tocar y elegir quién entra
+    const free = Array.from({ length: Math.max(0, TEAM_MAX - S.team.length) },
+      () => `<div class="slot empty add ${S.pc.length ? 'can' : ''}">+</div>`).join('');
+    const team = S.team.map(pcSlot).join('') + free;
     return `<section class="teamBox"><h3>Equipo <span class="tabs">${teamTabsHtml()}</span>
         <small>(${S.team.length}/${TEAM_MAX})</small></h3>
         <div class="grid">${team}</div></section>
@@ -47,6 +50,7 @@ SCREENS.pc = {
   },
   bind() {
     bindSlots('#panel');
+    $$('#panel .teamBox .slot.add').forEach(e => e.onclick = showAddToTeam);
     bindTeamTabs('pc');
     const redraw = () => { $('#pcGrid').innerHTML = pcGrid(); bindSlots('#pcGrid'); };
     bindFilterBox(PCF, 'pc', redraw);
