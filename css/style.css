@@ -104,6 +104,11 @@ header{display:flex;gap:6px;padding:8px;padding-top:max(8px,env(safe-area-inset-
 #tut small{color:var(--mut)}
 #tut .row{margin-top:4px}
 #tutHl[hidden],#tut[hidden]{display:none}
+.guide{max-height:55vh;overflow:auto;text-align:left;margin:6px 0}
+.gd{background:var(--pn2);border-radius:8px;padding:6px 10px;margin:4px 0}
+.gd summary{font-weight:700;cursor:pointer}
+.gd ul{margin:4px 0 2px;padding-left:18px;font-size:13px}
+.gd li{margin:2px 0}
 .slot.dragging{opacity:.3}
 #panel .slot.swapOver{border-color:#ffd93b;box-shadow:0 0 0 2px #ffd93b,0 0 10px #ffd93b}
 .teamBox.dropOk,.dexBox.dropOk{outline:2px dashed var(--grn);outline-offset:2px}

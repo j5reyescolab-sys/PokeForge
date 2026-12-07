@@ -1,18 +1,26 @@
-// Tutorial paso a paso: va a cada pantalla, resalta el elemento y enseña un mensaje corto.
-// No usa el modal: la tarjeta (#tut) va arriba o abajo para no tapar lo resaltado.
-let TUT = -1, tutTimer = 0;
+// Tutorial: tarjeta (#tut) con un mensaje corto + recuadro amarillo (#tutHl) sobre lo resaltado.
+// Dos usos: recorrido guiado desde Ajustes (tutStart) y avisos graduales mientras juegas
+// (tutAutoTick, en tutorial-auto.js). No usa el modal: la tarjeta va arriba o abajo para no tapar.
+let TUT = -1, tutTimer = 0, TUT_SEL = '';
 
 function tutEl() {
-  const hl = TUT >= 0 && TUTORIAL[TUT].hl;
-  const el = hl && document.querySelector(hl);
+  const el = TUT_SEL && document.querySelector(TUT_SEL);
   return el && el.offsetParent ? el : null;
+}
+
+function tutEnsure() {
+  if (!$('#tut')) {
+    $('#app').insertAdjacentHTML('beforeend', '<div id="tutHl" hidden></div><div id="tut" hidden></div>');
+  }
+  clearInterval(tutTimer);
+  tutTimer = setInterval(tutPlace, 250);
 }
 
 // El resaltado sigue al elemento (la barra del equipo se repinta cada tick)
 function tutPlace() {
   const box = $('#tutHl'); if (!box) return;
   const el = tutEl(), app = $('#app').getBoundingClientRect();
-  box.hidden = !el;
+  box.hidden = !el || $('#tut').hidden;
   if (!el) return;
   const r = el.getBoundingClientRect();
   Object.assign(box.style, { left: r.left - app.left - 3 + 'px', top: r.top - app.top - 3 + 'px',
@@ -23,10 +31,18 @@ function tutPlace() {
   card.style.bottom = low ? 'auto' : $('nav').getBoundingClientRect().height + 8 + 'px';
 }
 
+const tutOpen = () => TUT >= 0 || ($('#tut') && !$('#tut').hidden);
+
+function tutHide() {
+  TUT = -1; TUT_SEL = '';
+  if ($('#tut')) { $('#tut').hidden = true; $('#tutHl').hidden = true; }
+}
+
 function tutShow(i) {
   if (i < 0 || i >= TUTORIAL.length) return tutEnd(true);
   TUT = i;
   const st = TUTORIAL[i];
+  TUT_SEL = st.hl || '';
   if (!$('#modal').hidden) closeModal();
   if (st.go) screen(st.go);
   $('#tut').hidden = false;
@@ -41,17 +57,12 @@ function tutShow(i) {
 }
 
 function tutEnd(done) {
-  TUT = -1; clearInterval(tutTimer);
-  $('#tut').hidden = true; $('#tutHl').hidden = true;
+  tutHide();
   screen('opt');
   if (done) toast('Tutorial completo 🎓');
 }
 
 function tutStart() {
-  if (!$('#tut')) {
-    $('#app').insertAdjacentHTML('beforeend', '<div id="tutHl" hidden></div><div id="tut" hidden></div>');
-  }
-  clearInterval(tutTimer);
-  tutTimer = setInterval(tutPlace, 250);
+  tutEnsure();
   tutShow(0);
 }

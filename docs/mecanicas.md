@@ -251,7 +251,15 @@
   **Ya no existen** los botones Equipar / Al PC / Liberar: para equipar, desde el PC.
   En Auto, una nueva que supera a tu mejor se guarda siempre (si hay hueco), sin ventana.
 
-## Tutorial (Ajustes → 🎓 Tutorial)
+## Tutorial gradual + guía (Ajustes → 🎓 Tutorial)
+- **Avisos graduales** (la parte principal): `TUT_AUTO` (`js/data/tutorial-auto.js`, `{id, when, hl, t, m}`)
+  y `tutAutoTick` (`screens/tutorial-auto.js`, cada 2 s). Sale UNO a UNO (mín. `TUT_GAP` 12 s) en la
+  pantalla de Combate sin paneles abiertos, resalta el elemento y se cierra con «Entendido»; «Saltar
+  tutorial» los apaga. Cada id se ve una vez (`S.tut`, `all:true` = saltado). `tutInit`: las partidas
+  con progreso previo (zona ≥1, ≥3 en equipo o PC) lo tienen ya saltado. Ajustes → «Repetir avisos»
+  (`tutReset`). Para añadir un aviso: una entrada en `TUT_AUTO` (el orden es la prioridad).
+- **Guía** (`js/data/guide.js` + `screens/guide.js`): botón «Leer la guía», temas desplegables con
+  ideas cortas. **Recorrido guiado** (botón en Ajustes): pasos de `TUTORIAL`, abajo.
 - `js/data/tutorial.js` (`TUTORIAL`: `{go, t, m, hl}` por paso) + `js/screens/tutorial.js`
   (`tutStart`). Va a cada pantalla (`go`), resalta el elemento (`hl`, recuadro amarillo `#tutHl`
   que sigue al elemento) y muestra una tarjeta `#tut` con mensaje corto, ◀ / Siguiente / ✕. La

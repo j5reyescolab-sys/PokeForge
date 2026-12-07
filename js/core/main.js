@@ -44,6 +44,7 @@ function startLoops() {
   setInterval(() => { if (S.auto && $('#modal').hidden) forge(); }, 1200);
   setInterval(save, 5000);
   setInterval(forgeTick, 1000);
+  setInterval(tutAutoTick, 2000);
 }
 
 // Alto real de la ventana (en el móvil, al abrir la app a veces 100dvh sale mal y las barras de
@@ -59,7 +60,7 @@ function init() {
   window.visualViewport?.addEventListener('resize', fitHeight);
   [300, 1000, 2500].forEach(t => setTimeout(fitHeight, t)); // por si el sistema ajusta tras abrir
   S = load() || newState();
-  syncDexShiny(); fixShinyIv(); fixLineCap();
+  syncDexShiny(); fixShinyIv(); fixLineCap(); tutInit();
   bindEvents();
   renderAuto();
   modeInit(); forgeTick();

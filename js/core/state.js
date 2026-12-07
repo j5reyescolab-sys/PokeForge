@@ -11,6 +11,7 @@ function newState() {
     farm: { inv: { candy: 0, mint: 0 }, tier: {}, used: {}, day: '' },
     auto: false, autoMin: 60, last: 0,
     name: '', // nombre del entrenador (se elige una sola vez)
+    tut: null, // avisos del tutorial ya vistos {id: true}; all = saltado (ver screens/tutorial-auto.js)
     tipTeam: false, // ya se avisó de cómo añadir bichos al equipo
     repeat: false, // modo Repetir de la zona actual (no avanza al vencer al jefe)
     hp: {}, // vida arrastrada entre oleadas {uid: vida} (ver keepHp en battle.js)

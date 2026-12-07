@@ -7,8 +7,10 @@ SCREENS.opt = {
       <button id="imp">Importar</button></div>
     <textarea id="code" rows="4" placeholder="Código de partida"></textarea>
     <h3>🎓 Tutorial</h3>
-    <p class="small">Recorre el juego paso a paso: cada botón y cada pantalla, con un mensaje corto.</p>
-    <div class="row"><button id="tutb">Empezar tutorial</button></div>
+    <p class="small">Los avisos salen solos mientras juegas la primera ruta. Aquí tienes más:</p>
+    <div class="row"><button id="gdb">📖 Leer la guía</button>
+      <button id="tutb">▶ Recorrido guiado</button></div>
+    <div class="row"><button class="sec" id="tutr">↺ Repetir avisos del principio</button></div>
     <h3>❤ Apoyar</h3>
     <p class="small">El juego es gratis y sin pagos para ganar.
       Si te gusta puedes donar.</p>
@@ -26,6 +28,8 @@ SCREENS.opt = {
 
   bind() {
     $('#tutb').onclick = tutStart;
+    $('#gdb').onclick = showGuide;
+    $('#tutr').onclick = tutReset;
     $('#am').oninput = e => {
       S.autoMin = +e.target.value;
       $('#amv').textContent = S.autoMin;

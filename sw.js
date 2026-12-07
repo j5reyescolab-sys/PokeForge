@@ -2,7 +2,7 @@
 importScripts('js/data/version.js');
 const C = APP_VERSION;
 const JS = [
-  'data/version', 'data/config', 'data/types', 'data/species', 'data/refs', 'data/zones', 'data/tutorial',
+  'data/version', 'data/config', 'data/types', 'data/species', 'data/refs', 'data/zones', 'data/tutorial', 'data/tutorial-auto', 'data/guide',
   'core/util', 'core/state', 'core/main',
   'creatures/pixel/draw', 'creatures/pixel/arch-a', 'creatures/pixel/arch-b',
   'creatures/pixel/features', 'creatures/pixel/designs',
@@ -12,7 +12,7 @@ const JS = [
   'farm/farm', 'farm/farm-use', 'farm/candies', 'farm/farm-battle',
   'ui/common', 'ui/confirm', 'ui/species', 'ui/team', 'ui/addteam', 'ui/swap', 'ui/name', 'ui/online',
   'screens/screens', 'screens/farm', 'screens/bag', 'screens/clan', 'screens/map', 'screens/pc-drag', 'screens/pc',
-  'screens/dex', 'screens/tutorial', 'screens/options',
+  'screens/dex', 'screens/tutorial', 'screens/tutorial-auto', 'screens/guide', 'screens/options',
 ].map(f => `js/${f}.js`);
 const F = ['./', 'index.html', 'css/style.css', 'manifest.json', 'icon.svg', 'icon-192.png', 'icon-512.png', ...JS];
 
