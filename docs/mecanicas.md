@@ -134,7 +134,12 @@
 - Entrada (`walkIn`, `WALK_MS`): el equipo camina desde la izquierda solo al entrar en una zona
   (`enterZone`) y luego se queda en su sitio; cada rival nuevo entra desde la derecha; `tick` espera (`B.t0`) hasta que llegan. El atacante
   embiste 28px al disparar. `banner()` (solo visible en Combate, oculto con `body.away`) muestra "Oleada n/10" o, al cambiar de zona, "Nueva ruta".
-- 10 oleadas por zona; 7-9 traen 2 rivales; la 10ª es el jefe (IV mín. 15).
+- 10 oleadas por zona; 7-9 traen 2 rivales (1 en zonas `solo`, la Cueva Origen); la 10ª es el
+  jefe (IV mín. `BOSS_MIN_IV` = 8). **Los jefes nunca superan el nivel tope de su zona** y tras
+  cada oleada ganada (no jefe) los vivos recuperan `WAVE_HEAL` (30 %) de su vida (`healTeam`).
+  Equilibrado (6-12-2026, simulación headless de equipos de 6 tipos distintos al tope de cada zona
+  con IV 80 %): ≥95 % de victorias en todas las zonas con el mejor equipo y ≥86 % (79 % en Cueva
+  Origen) con equipos de potencia media. Antes los jefes eran 0 % en 5 zonas y la Cueva Origen 0 %.
 - Cada KO: +1 💎 (para forjar), oro 2+nivel, EXP y EVs a los vivos. Jefe vencido: +5 💎.
 - Se empieza con 0 💎 y se elige un inicial (planta/fuego/agua): hay que pelear para forjar.
 - Perder: vuelve a la oleada 1. Vencer al jefe de la zona máxima desbloquea la siguiente.

@@ -23,9 +23,9 @@ function waveFoes() {
   if (FARMRUN) return farmFoes(); // jefe de la granja
   const z = ZONES[S.zone];
   if (S.wave === 10) {
-    return z.boss.team.map(([s, l]) => makeMon(s, l, { minIv: 15, shiny: 0 }));
+    return z.boss.team.map(([s, l]) => makeMon(s, l, { minIv: BOSS_MIN_IV, shiny: 0 }));
   }
-  const n = S.wave > 6 ? 2 : 1, foes = [];
+  const n = S.wave > 6 && !z.solo ? 2 : 1, foes = [];
   for (let i = 0; i < n; i++) {
     const t = (S.wave - 1) / 8;
     const lv = Math.round(z.lv[0] + (z.lv[1] - z.lv[0]) * t) + rnd(-1, 0);
@@ -147,6 +147,7 @@ function endWave(win) {
   const boss = S.wave === 10;
   if (win) {
     if (boss) S.cry += 5;
+    else healTeam(WAVE_HEAL);
     if (boss) { bossBeaten(); S.wave = 1; } else S.wave++;
   } else {
     if (boss) toast('El jefe te ha vencido. ¡Mejora tu equipo!');
@@ -154,6 +155,11 @@ function endWave(win) {
   }
   save(); renderTop(); renderTeam();
   startWave(boss || !win); // solo se revive al vencer al jefe o al caer todo el equipo
+}
+
+// Tras vencer una oleada los vivos recuperan una parte de su vida (los caídos siguen caídos)
+function healTeam(p) {
+  B.al.forEach(f => { if (f.hp > 0) f.hp = Math.min(f.st[0], f.hp + Math.ceil(f.st[0] * p)); });
 }
 
 function bossBeaten() {
