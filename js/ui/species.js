@@ -28,6 +28,12 @@ function whereRows(id) {
     const z = ZONES.find(zz => zz.pool.includes(id));
     if (z) rows.push({ txt: `⚒ Forja: al desbloquear ${z.n}`, val: '—', lock: true });
   }
+  const rz = ZONES.find(zz => (zz.rare || []).includes(id));
+  if (rz) {
+    const n = new Set(ZONES.flatMap(zz => zz.rare || [])).size;
+    rows.push({ txt: `⚒ Forja (rara): ${rz.n}`, val: pct(FORGE_RARE * 100 / n),
+      lock: ZONES.indexOf(rz) > S.maxZone });
+  }
   FARM_KEYS.forEach(k => {
     const pool = farmPool(FARM[k].type);
     if (!pool.includes(id)) return;

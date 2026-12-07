@@ -3,6 +3,15 @@
 function forgeCost() { return Math.floor(50 * 1.6 ** (S.forgeLv - 1)); }
 
 // Especies que puede dar la forja según el progreso
+// Raras de zona (`rare` en zones.js): salen con FORGE_RARE en cada forja, solo de zonas desbloqueadas
+function forgeRares() {
+  return [...new Set(ZONES.slice(0, S.maxZone + 1).flatMap(z => z.rare || []))];
+}
+function forgePick() {
+  const r = forgeRares();
+  return r.length && Math.random() < FORGE_RARE ? r[rnd(0, r.length - 1)] : pickSpecies(forgePool());
+}
+
 function forgePool() {
   const zones = ZONES.slice(0, S.maxZone + 1);
   const pool = [...new Set(zones.flatMap(z => z.pool))];
@@ -26,7 +35,7 @@ function forge() {
   }
   S.cry--;
   const lv = forgeLevel();
-  const s = pickSpecies(forgePool());
+  const s = forgePick();
   const minIv = forgeStats(S.forgeLv).minIv;
   const shiny = forgeStats(S.forgeLv).shiny / 100;
   const m = makeMon(s, lv, { minIv, shiny });

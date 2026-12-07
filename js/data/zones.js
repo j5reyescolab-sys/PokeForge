@@ -1,10 +1,10 @@
 ﻿// Zonas: cada una tiene 10 oleadas; la 10ª es el jefe
 const ZONES = [
-  {n:'Ruta 1',          lv:[3,7],   bg:'#5a8f3c', pool:[10,13],
+  {n:'Ruta 1',          lv:[3,7],   bg:'#5a8f3c', pool:[10,13], rare:[1],
    boss:{n:'Rival Kael', team:[[10,7],[13,9]]}},
   {n:'Bosque Verdín',   lv:[4,12],   bg:'#2f6b34', pool:[15,16,18,19,10,21],
    boss:{n:'Cazabichos Teo', team:[[16,12],[19,12],[17,15]]}},
-  {n:'Ruta 2',          lv:[9,16],  bg:'#7a9a4a', pool:[23,30,13,10,26],
+  {n:'Ruta 2',          lv:[9,16],  bg:'#7a9a4a', pool:[23,30,13,10,26], rare:[21],
    boss:{n:'Líder Brena · Medalla Peña', team:[[23,17],[24,22]]}},
   {n:'Cueva Lunar',     lv:[13,20],  bg:'#3d3a5c', pool:[23,26,30,13],
    boss:{n:'Banda Sombra', team:[[30,19],[13,19],[31,22]]}},

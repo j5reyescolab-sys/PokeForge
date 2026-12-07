@@ -28,5 +28,5 @@
   `sprite()` escala por etapa (0.8-1), colorea por tipo (`PX_BASE` para normal/roca/tierra), sombrea
   (luz arriba, sombra abajo) y contornea. Shiny = giro de matiz. Para cambiar una criatura, editar su
   línea en `designs.js`; para un cuerpo nuevo, añadir un arquetipo. No se usa arte de terceros.
-- `zones.js`: `ZONES` = `{n, lv:[min,max], bg, pool:[ids], boss:{n, team:[[id,nv]]}}`.
+- `zones.js`: `ZONES` = `{n, lv:[min,max], bg, pool:[ids], boss:{n, team:[[id,nv]]}}` Opcional `rare:[ids]`: especies raras que la forja puede dar (prob. `FORGE_RARE` = 4 % por forja, reparto uniforme entre las raras de zonas desbloqueadas, `forgePick` en `forge/forge.js`). Ahora: Ruta 1 → Brotín (Bulb 1), Ruta 2 → Chispirro (Pika 1).
   24 zonas: 8 gimnasios, legendarios, liga, Cueva Origen.
