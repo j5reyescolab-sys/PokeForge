@@ -244,6 +244,10 @@
   **Ya no existen** los botones Equipar / Al PC / Liberar: para equipar, desde el PC.
   En Auto, una nueva que supera a tu mejor se guarda siempre (si hay hueco), sin ventana.
 
+## Filtros de PC y Dex
+- Tipo, rareza y buscador por nombre o n.º (sin tildes) en PC y Dex: `filterBox`/`bindFilterBox`/`filterOk`
+  en `ui/common.js`. El PC además ordena. En el Dex, con filtro activo solo salen las especies ya vistas.
+
 ## Modos de aventura (`js/battle/modes.js`, pestañas en Aventura)
 - 3 modos (`MODES`): **Normal** (todas las criaturas), **Difícil** (solo hasta la 2.ª etapa evolutiva),
   **Experto** (solo 1.ª etapa). Las que no valen salen atenuadas en el equipo (`.slot.off`) y no

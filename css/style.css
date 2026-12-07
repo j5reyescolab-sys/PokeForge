@@ -258,6 +258,7 @@ td.nu,td.nd{white-space:nowrap}
 .tabs button.on{background:#4a7bd0;border-color:#fff}
 .pcf{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
 .pcf select{flex:1 1 30%}
+.pcf .srch{flex:1 1 100%;min-width:0;padding:6px;border-radius:6px;background:var(--pn2);color:inherit;border:2px solid #000;font-family:inherit;font-size:14px}
 .pcf select{flex:1;min-width:0;padding:6px;border-radius:6px;background:var(--pn2);color:inherit;
   border:1px solid #000}
 @media(min-width:700px){.teamBox .grid{grid-template-columns:repeat(6,1fr)}}

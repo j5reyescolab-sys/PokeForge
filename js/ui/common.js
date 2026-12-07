@@ -42,6 +42,29 @@ function bindNav(list, cur, go) {
 }
 
 // Texto pequeño del botón de forja: coste, cuenta atrás de la mejora o máximo
+// Búsqueda por nombre (sin tildes ni mayúsculas) o por número de Dex
+const normTxt = t => String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+const nameMatch = (id, q) => !q || normTxt(SPECIES[id].n).includes(normTxt(q.trim())) || String(id) === q.trim();
+// Filtros tipo/rareza/nombre: f = {type, rar, q}; HTML con select de tipo, select de rareza y buscador
+function filterBox(f, pre) {
+  const ty = Object.keys(TYPES)
+    .map(t => `<option value="${t}" ${f.type === t ? 'selected' : ''}>${TYPE_ICON[t]} ${t}</option>`).join('');
+  const ra = [1, 2, 3, 4]
+    .map(r => `<option value="${r}" ${+f.rar === r ? 'selected' : ''}>${RARITY[r].n}</option>`).join('');
+  return `<select id="${pre}Type"><option value="">Todos los tipos</option>${ty}</select>
+    <select id="${pre}Rar"><option value="">Toda rareza</option>${ra}</select>
+    <input id="${pre}Q" class="srch" type="search" placeholder="🔍 Buscar por nombre o n.º" value="${f.q}">`;
+}
+// Engancha los filtros de filterBox; cb se llama al cambiar cualquiera
+function bindFilterBox(f, pre, cb) {
+  $('#' + pre + 'Type').onchange = e => { f.type = e.target.value; cb(); };
+  $('#' + pre + 'Rar').onchange = e => { f.rar = e.target.value; cb(); };
+  $('#' + pre + 'Q').oninput = e => { f.q = e.target.value; cb(); };
+}
+// ¿Cumple la especie id los filtros?
+const filterOk = (f, id) => (!f.type || SPECIES[id].t.includes(f.type))
+  && (!f.rar || SPECIES[id].r === +f.rar) && nameMatch(id, f.q);
+
 function renderForgeBtn() {
   $('#flv').textContent = S.forgeLv;
   $('#fsub').textContent = forgeMaxed() ? 'Nivel máx.' : S.forgeUp

@@ -1,5 +1,5 @@
 // Pantalla PC: arriba el equipo (azul), abajo la Pokédex de criaturas guardadas con filtros
-const PCF = { type: '', sort: 'dex', rar: '' }; // filtro por tipo y orden (se recuerdan al reabrir)
+const PCF = { type: '', sort: 'dex', rar: '', q: '' }; // filtro por tipo y orden (se recuerdan al reabrir)
 
 // Cada orden: [etiqueta, función de comparación]
 const PC_SORTS = {
@@ -18,8 +18,7 @@ function pcSlot(m) {
 
 function pcList() {
   return S.pc
-    .filter(m => !PCF.type || SPECIES[m.s].t.includes(PCF.type))
-    .filter(m => !PCF.rar || SPECIES[m.s].r === +PCF.rar)
+    .filter(m => filterOk(PCF, m.s))
     .sort(PC_SORTS[PCF.sort][1]);
 }
 
@@ -30,18 +29,10 @@ function pcGrid() {
 }
 
 function pcFilters() {
-  const ty = Object.keys(TYPES)
-    .map(t => `<option value="${t}" ${PCF.type === t ? 'selected' : ''}>${TYPE_ICON[t]} ${t}</option>`)
-    .join('');
   const so = Object.entries(PC_SORTS)
     .map(([k, v]) => `<option value="${k}" ${PCF.sort === k ? 'selected' : ''}>${v[0]}</option>`)
     .join('');
-  const ra = [1, 2, 3, 4]
-    .map(r => `<option value="${r}" ${+PCF.rar === r ? 'selected' : ''}>${RARITY[r].n}</option>`).join('');
-  return `<div class="pcf">
-    <select id="pcType"><option value="">Todos los tipos</option>${ty}</select>
-    <select id="pcRar"><option value="">Toda rareza</option>${ra}</select>
-    <select id="pcSort">${so}</select></div>`;
+  return `<div class="pcf">${filterBox(PCF, 'pc')}<select id="pcSort">${so}</select></div>`;
 }
 
 SCREENS.pc = {
@@ -57,8 +48,7 @@ SCREENS.pc = {
     bindSlots('#panel');
     bindTeamTabs('pc');
     const redraw = () => { $('#pcGrid').innerHTML = pcGrid(); bindSlots('#pcGrid'); };
-    $('#pcType').onchange = e => { PCF.type = e.target.value; redraw(); };
-    $('#pcRar').onchange = e => { PCF.rar = e.target.value; redraw(); };
+    bindFilterBox(PCF, 'pc', redraw);
     $('#pcSort').onchange = e => { PCF.sort = e.target.value; redraw(); };
   },
 };
