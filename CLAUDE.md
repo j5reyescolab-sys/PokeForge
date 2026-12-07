@@ -17,7 +17,9 @@ Monetización solo donación. Publicación: GitHub Pages (estático, sin build).
   el doc de `docs/` afectado (y este archivo solo si cambian reglas o el índice).
   Este archivo debe seguir corto: el detalle va en `docs/`.
 - **Subir cada cambio a `main` al terminarlo, sin preguntar** (autorizado por el usuario,
-  2026-12-07): ver `docs/publicar.md`. Nunca subir `Dibujos pixel art/` ni `prompts-gemini/`.
+  2026-12-07): ver `docs/publicar.md`. Vale también desde el móvil/nube
+  (confirmado 2026-12-07): empujar directo a `main` (`git push origin HEAD:main`), aunque la
+  sesión tenga su propia rama. Nunca subir `Dibujos pixel art/` ni `prompts-gemini/`.
 - Al añadir/renombrar JS: `<script>` en `index.html` + lista en `sw.js` + subir `APP_VERSION` en `js/data/version.js` (en cada cambio).
 
 ## Dónde mirar (leer solo lo necesario)
