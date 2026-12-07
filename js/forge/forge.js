@@ -62,6 +62,7 @@ function autoCapture(m) {
   keep(m, where);
   if (m.sh) showShiny(m, where);
   else if (!best) showNew(m, where);
+  else showCaught(m, where, cmp);
   const n = `${countSp(m.s)}/${maxSp(m.s)}`;
   logAuto(m, `capturado (${n}) → ${where === 'team' ? 'Equipo' : 'PC'} · ${cmp}`, 'ok');
   if (where === 'pc') teamTip();

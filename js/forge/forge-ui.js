@@ -44,6 +44,14 @@ function showNew(m, where) {
   $('#nw').onclick = closeModal;
 }
 
+// Forja normal con hueco en la línea: ficha con las estadísticas de lo capturado (siempre sale)
+function showCaught(m, where, cmp) {
+  modal(`<h3>⚒ Forjado</h3>${monCard(m)}
+    <div class="small">${cmp} · Va al ${where === 'team' ? 'Equipo' : 'PC'}</div>
+    <div class="row"><button id="cg">Vale</button></div>`, true);
+  $('#cg').onclick = closeModal;
+}
+
 // ¡¡SHINY!!: celebración a pantalla completa (siempre sale, sea cual sea la forja)
 function showShiny(m, where) {
   modal(`<h3 class="shinyT">✨ ¡¡SHINY!! ✨</h3>${monCard(m)}

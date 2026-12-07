@@ -111,7 +111,7 @@
 - Liberar (manual, auto, sustituir o desde el PC) da EXP al equipo (`releaseXp`): lo que darían
   `RELEASE_XP` (4) KOs de un rival de ese nivel/especie; el que pelea la recibe entera, el portador
   de la bolita roja también entera, el resto `BENCH_XP`. Ajustar en `config.js`.
-- **Fichas en pantalla al forjar solo desde `NOTIFY_IV` (80 %) de IVs** (⭐ mejor que tu mejor, y la de línea llena, que por debajo entra sola si mejora a la peor). Por debajo queda el
+- **Forja manual: ficha con stats (`showCaught`) SIEMPRE que captura; las demás fichas (comparación con la peor, línea llena) solo desde `NOTIFY_IV` (80 %) de IVs** (⭐ mejor que tu mejor, y la de línea llena, que por debajo entra sola si mejora a la peor). Por debajo queda el
   registro de abajo. **Especie nueva (¡NUEVO!) y shiny: siempre** ficha «✨ ¡¡SHINY!! ✨» con brillo (`showShiny`, `.shinyBox`).
 - Primera criatura de una especie (forja manual o auto): sale una ficha «🆕 ¡NUEVO!» con sus
   stats (`showNew` en `forge/forge-ui.js`); con Auto ON la forja espera a que pulses «Vale».
