@@ -13,8 +13,9 @@ function shinyIv() {
 function makeMon(s, lv, opt = {}) {
   const minIv = opt.minIv || 0;
   const sh = Math.random() < (opt.shiny ?? SHINY_BASE);
-  const iv = sh ? shinyIv() : [0, 0, 0, 0, 0, 0].map(() => rnd(minIv, 31));
-  return { u: S.uid++, s, lv, xp: lv ** 3, iv, ev: [0, 0, 0, 0, 0, 0], nat: rnd(0, 24), sh };
+  const nat = opt.smart ? rollNature(s) : rnd(0, 24); // smart = forja: naturaleza e IV según el rol
+  const iv = sh ? shinyIv() : opt.smart ? rollIv(s, nat, minIv) : [0, 0, 0, 0, 0, 0].map(() => rnd(minIv, 31));
+  return { u: S.uid++, s, lv, xp: lv ** 3, iv, ev: [0, 0, 0, 0, 0, 0], nat, sh };
 }
 
 // Naturaleza: sube un stat x1.1 y baja otro x0.9 (si coinciden, neutra). Cálculo en statcalc.js

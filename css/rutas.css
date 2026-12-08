@@ -31,3 +31,6 @@ details summary{cursor:pointer;margin:2px 0}
 .rinfo dt{color:var(--mut)}.rinfo dd{margin:0}
 .odds{display:flex;flex-wrap:wrap;gap:4px}.odds span{display:flex;flex-direction:column;
   align-items:center;font-size:10px}
+
+/* Fuera de Combate no se ve nada de la arena (VS, avisos, resultados) */
+body.away #vs,body.away .banner,body.away #autolog{display:none}

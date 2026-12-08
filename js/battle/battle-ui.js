@@ -124,10 +124,9 @@ function floatDmg(side, n, e, crit) {
   floatAt(side, txt, 'dmg' + (e > 1 ? ' sup' : e < 1 ? ' low' : ''), 0.3);
 }
 
-// Lo que pasa al usar un movimiento (r de useMove, attack.js): su nombre sobre el atacante,
+// Lo que pasa al usar un movimiento (r de useMove, attack.js): (sin mostrar su nombre)
 // el disparo, el daño o «Falla», las etapas que suben/bajan y las barras de vida
 function showMove(from, to, x, y, r) {
-  floatAt(from, r.mv.n, 'mvn', -0.05);
   if (r.miss) floatAt(to, 'Falla', 'dmg low', 0.3);
   else if (r.mv.c !== 's') { fireShot(from, to, r.t, r.e); floatDmg(to, r.dmg, r.e, r.crit); }
   r.fx.forEach(f => floatAt(f.who === 'a' ? from : to,

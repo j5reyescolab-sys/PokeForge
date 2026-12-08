@@ -1,8 +1,31 @@
-// Criaturas acumuladas (sin DOM): almacén de HOLD_MAX en S.hold, parte de la forja. Nunca
+// Criaturas acumuladas (sin DOM): almacén de capacidad holdCap() en S.hold, parte de la forja. Nunca
 // sustituye ni borra nada solo: si está lleno no entra nadie más. Lo que sale va a la colección
 // (respetando el máximo por línea), se bloquea o se descarta a propósito (las bloqueadas, nunca).
-const HOLD_MAX = 10;
-const holdFull = () => S.hold.length >= HOLD_MAX;
+// Capacidad progresiva (S.hcap = nivel 0-4): 1 → 3 → 5 → 10 → 20 (tope; no subir sin decisión del
+// diseñador). Cada mejora pide nivel de forja, medallas (rutas completadas) y oro; se pagan al
+// momento y no hay otra forma de subirla (ni AFK ni offline). Economía: el oro sigue a FORGE_COST
+const HOLD_CAPS = [1, 3, 5, 10, 20];
+const HOLD_UP = [
+  { forge: 2, medals: 1, gold: 400 }, { forge: 4, medals: 4, gold: 2500 },
+  { forge: 6, medals: 8, gold: 12000 }, { forge: 8, medals: 14, gold: 60000 },
+];
+const holdCap = () => HOLD_CAPS[Math.min(S.hcap || 0, HOLD_CAPS.length - 1)];
+const holdMedals = () => Math.max(...MODES.map((_, k) => medals(k)));
+// Requisitos pendientes de la siguiente mejora ([] = ya se puede comprar); null si está al máximo
+function holdReq() {
+  const u = HOLD_UP[S.hcap || 0];
+  if (!u) return null;
+  return [S.forgeLv < u.forge && `Forja Nv.${u.forge} (tienes ${S.forgeLv})`,
+    holdMedals() < u.medals && `${u.medals} medallas (tienes ${holdMedals()})`,
+    S.gold < u.gold && `${u.gold} 💰 (tienes ${S.gold})`].filter(Boolean);
+}
+function holdUpgrade() {
+  const r = holdReq();
+  if (!r || r.length) return false; // la comprobación se hace aquí, no solo en la interfaz
+  S.gold -= HOLD_UP[S.hcap || 0].gold; S.hcap = (S.hcap || 0) + 1;
+  save(); return true;
+}
+const holdFull = () => S.hold.length >= holdCap();
 let holdWarned = false; // un solo aviso de «lleno» mientras siga lleno
 
 // Entra al almacén. false = lleno o ya estaba (no se duplica)
@@ -29,12 +52,12 @@ function holdDiscard(m) {
 }
 
 // Cola de decisiones: con «Acumular» activo (por defecto), una forjada con la línea llena que
-// mejora a alguien NO abre el cuadro: se apila aquí (hasta HOLD_MAX) y la decides después con
+// mejora a alguien NO abre el cuadro: se apila aquí (hasta holdCap()) y la decides después con
 // «Quedarme el antiguo» / «Capturar al mejor» (holdKeepOld / holdSwap). Con 10 pendientes la
 // forja se detiene (forgeBlocked) hasta que decidas alguna
 const forgeBlocked = () => {
   if (!S.fg.queue || !holdFull()) { holdWarned = false; return false; }
-  if (!holdWarned) { holdWarned = true; toast(`📦 ${HOLD_MAX} pendientes: decide alguna para seguir forjando`, true); }
+  if (!holdWarned) { holdWarned = true; toast(`📦 ${holdCap()} pendientes: decide alguna para seguir forjando`, true); }
   return true;
 };
 
@@ -42,7 +65,7 @@ const forgeBlocked = () => {
 function holdWorst(m) {
   if (countSp(m.s) < maxSp(m.s)) return null;
   const w = worstOf(sameLine(m.s));
-  return w && (m.sh || ivScore(m) > ivScore(w)) ? w : null;
+  return w && (m.sh || ivScore(m) > ivScore(w) || smartCheck(m).cand) ? w : null;
 }
 
 // Con qué comparar m: su peor sustituible (línea llena) o, con hueco, su mejor. Aunque m no mejore

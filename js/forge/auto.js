@@ -24,24 +24,22 @@ function renderAutoLog() {
 
 function autoDecide(m) {
   const same = sameLine(m.s), p = ivPct(m);
-  const isNew = !same.length;
+  const isNew = !same.length, note = smartTxt(smartCheck(m)); // antes de guardar (compara con lo que ya hay)
   const best = [...same].sort((a, b) => ivScore(b) - ivScore(a))[0];
   const better = best && ivScore(m) > ivScore(best); // supera a tu mejor: se guarda siempre
   const canKeep = same.length < maxSp(m.s);
   if (canKeep && (isNew || m.sh || better || p >= S.autoMin)) {
     keep(m, isNew ? 'team' : 'pc');
-    logAuto(m, isNew ? 'nueva, al equipo' : 'guardada en el PC', 'ok');
+    logAuto(m, isNew ? 'nueva, al equipo' : `guardada en el PC ${note}`, 'ok');
     const where = S.team.includes(m) ? 'team' : 'pc';
-    if (m.sh) showShiny(m, where);
-    else if (isNew) showNew(m, where);
+    if (m.sh) toast(`✨ ¡¡SHINY!! ${SPECIES[m.s].n}`); // Auto: avisos sin cuadro, la forja sigue sola
     return; // con hueco: directo al PC, sin cuadro
   }
   const worst = worstOf(same);
-  if (worst && (m.sh || ivScore(m) > ivScore(worst))) {
-    if (!canKeep) return showForge(m); // línea llena: eliges tú (la forja auto espera a que decidas)
+  if (worst && (m.sh || ivScore(m) > ivScore(worst) || smartCheck(m).cand)) {
+    if (!canKeep) return showForge(m); // línea llena: a pendientes (si caben) o eliges tú
     replaceMon(worst, m);
-    if (m.sh) showShiny(m, S.team.includes(m) ? 'team' : 'pc');
-    else showReplaced(worst, m);
+    if (m.sh) toast(`✨ ¡¡SHINY!! ${SPECIES[m.s].n}`);
     return;
   }
   releaseOrHold(m); // con «Acumular» y hueco, al almacén (forge/hold.js); si no, se libera

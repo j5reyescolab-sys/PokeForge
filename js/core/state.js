@@ -22,8 +22,8 @@ function newState() {
     xsN: 0, xsPool: 0, // bolita roja: oleadas desde su último extra y reserva de EXP (battle/xpshare.js)
     tr: { xp: 0, look: {} }, pal: 0, // entrenador (EXP, avatar) y uid del compañero (trainer/)
     // forja avanzada: perfiles de búsqueda (forge/filters.js), el activo, opciones y el almacén
-    // de criaturas acumuladas (forge/hold.js, máx. HOLD_MAX)
-    fg: { prof: [], act: -1, lock: true, stop: false, queue: true }, hold: [],
+    // de criaturas acumuladas (forge/hold.js, capacidad progresiva S.hcap, forge/hold.js)
+    fg: { prof: [], act: -1, lock: true, stop: false, queue: true }, hold: [], hcap: 0,
   };
 }
 

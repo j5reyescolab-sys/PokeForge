@@ -26,7 +26,7 @@ function showFilters() {
   const p = FF.p;
   const profs = S.fg.prof.map((q, i) => `<button class="${i === FF.i ? '' : 'sec'}" data-i="${i}">
     ${i === S.fg.act ? '🎯 ' : ''}${q.n}</button>`).join('');
-  const rars = [1, 2, 3, 4].map(r => `<button class="ffrar ${p.rar.includes(r) ? '' : 'sec'}" data-r="${r}">
+  const rars = [1, 2, 3].map(r => `<button class="ffrar ${p.rar.includes(r) ? '' : 'sec'}" data-r="${r}">
     ${RARITY[r].n}</button>`).join('');
   modal(`<h3>🔎 Búsqueda de la forja</h3>
     <div class="row ffprof">${profs}${S.fg.prof.length < FG_MAX_PROF
@@ -50,7 +50,7 @@ function showFilters() {
   FF.i >= 0 && FF.i === S.fg.act ? '🎯 Búsqueda ON' : '🎯 Activar búsqueda'}</button></div>
     <div class="row"><button class="sec" id="ffclr">🧹 Limpiar</button>
       ${FF.i >= 0 ? '<button class="red" id="ffdel">🗑 Borrar</button>' : ''}
-      <button class="sec" id="ffhold2">📦 Pendientes ${S.hold.length}/${HOLD_MAX}</button>
+      <button class="sec" id="ffhold2">📦 Pendientes ${S.hold.length}/${holdCap()}</button>
       <button class="sec" id="ffx">Cerrar</button></div>`);
   $('#modal .box').classList.add('ficha', 'ffbox');
   bindFilters();

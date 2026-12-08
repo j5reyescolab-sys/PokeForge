@@ -22,8 +22,8 @@ function showHold() {
   const list = HV.only && p ? S.hold.filter(m => matchMon(m, p)) : S.hold;
   HV.sel = HV.sel.filter(u => S.hold.some(m => m.u === u));
   modal(`<h3>📦 Criaturas acumuladas</h3>
-    <div class="holdcnt ${n >= HOLD_MAX ? 'full' : ''}"><b>${n}/${HOLD_MAX}</b> almacenadas
-      ${n >= HOLD_MAX ? '· <span>¡Almacén completo!</span>' : ''}</div>
+    <div class="holdcnt ${n >= holdCap() ? 'full' : ''}"><b>${n}/${holdCap()}</b> almacenadas
+      ${n >= holdCap() ? '· <span>¡Almacén completo!</span>' : ''}</div>
     <div class="small">${p ? `🎯 Búsqueda: «${p.n}» · ${hits} cumplen` : 'Sin búsqueda activa.'}
       ${S.fg.queue ? 'Toca una para decidir: quedarte el antiguo o capturar al mejor.'
     : 'Apilar está apagado (🔎 Búsqueda).'}</div>

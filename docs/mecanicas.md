@@ -438,7 +438,7 @@
   (toast + línea dorada del registro), 🔒 bloqueo automático (opción), ⏹ parar la forja Auto
   (opción) y se guarda sin perderla: en su línea si cabe, si no en el almacén, y si todo está lleno
   un panel te deja elegir (sustituir al peor no bloqueado, gestionar o soltar con confirmación).
-- **Cola de decisiones / Criaturas acumuladas** (`S.hold`, `HOLD_MAX` = 10; «📦 Apilar», activo por
+- **Cola de decisiones / Criaturas acumuladas** (`S.hold`, capacidad `holdCap()` = 1/3/5/10/20 según `S.hcap`; «📦 Apilar», activo por
   defecto): al forjar con la línea llena, la que MEJORA a alguien no abre el cuadro: se apila y la
   forja sigue (forja manual y Auto). Chip «📦 n/10 por decidir» sobre el registro. En cada una:
   **Quedarme el antiguo** (la nueva se libera: oro + EXP) o **Capturar al mejor** (entra y sale la
@@ -474,3 +474,23 @@
   mejor tirada). No toca shiny, especie ni naturaleza, y respeta el IV mínimo de la forja. Con hueco en la
   línea no cambia nada. Probabilidad de superar a tu peor (simulación): peor 48 %: 54→90 %; 59 %: 22→53 %;
   70 %: 5→14 %; 81 %: 0→1 %. No garantiza nada: al final del juego sigue costando.
+## Forja inteligente, naturalezas/IV por rol, almacén progresivo y AFK (2026-12-08)
+- **Naturaleza e IV por rol** (`creatures/roles.js`: `rollNature`, `rollIv`; solo con `makeMon(..., {smart:true})`,
+  que usan la forja y el inicial; los rivales siguen al azar). El rol sale de `roleOf`; un atacante LENTO
+  (Vel base < 0,85 de su media) no prioriza Velocidad (`roleGood`). La naturaleza sube un stat del rol
+  (70 % el principal) y baja uno que el rol no necesita, al azar; mixto: sube Atq o AtE y nunca baja ninguno;
+  un 15 % sale libre pero siempre válida (`natFit ≥ 0`). Tanques/velocistas/equilibrados no suben ataque salvo
+  que su rol lo pida. IV 0-31: los stats del rol tiran 2 veces y cuenta la mejor (el 31 en todos es rarísimo).
+- **Selección** (`forge/smart.js`, `smartCheck`): una forjada solo ofrece captura si mejora los IV de rol
+  (suma de los stats relevantes; el mixto cuenta como físico y como especial) de tu mejor ejemplar, o
+  empata y tiene mejor naturaleza, o es el primer shiny de la línea. Especie nueva: vale salvo que haya perfil
+  activo y no cumpla. Si no, se libera sola (+oro/EXP) y la forja sigue. El aviso dice qué stats mejoran (▲ Atq, Vel).
+- **Captura continua**: en Auto ya no salen cuadros de «nuevo/shiny/sustituye» (solo registro y aviso); la forja
+  solo se detiene por pendientes llenos o por la opción «Parar la forja Auto».
+- **Almacén progresivo** (`forge/hold.js`, UI `ui/forgeup.js` dentro de «Forja Nv.»): capacidad 1→3→5→10→20 (tope).
+  `HOLD_UP`: mejora 1 = Forja Nv.2 + 1 medalla + 400💰; 2 = Nv.4 + 4 + 2500; 3 = Nv.6 + 8 + 12000; 4 = Nv.8 + 14 + 60000
+  (oro ≈ coste de forja de ese tramo). `holdUpgrade()` comprueba todo; nada se borra al ampliar. Sin filtro de legendarios.
+- **AFK** (`isAfk` en `battle/battle.js`: Auto ON, otra pestaña o juego oculto): repite las oleadas 1-9 (EXP, 💎, oro,
+  criaturas) y nunca combate al jefe: sin medallas, zonas ni desbloqueos. El jefe es manual. Offline solo da 💰/💎.
+- Fuera de Combate se oculta lo de la arena (VS, cartel, registro) y los avisos de «Has vencido» no salen; los
+  ataques ya no muestran su nombre flotante.

@@ -7,7 +7,7 @@ function chooseStarter() {
     ${typeTags(s)}</div>`).join('');
   modal(`<h3>Elige tu compañero</h3><div class="row">${opts}</div>`);
   $$('.st').forEach(e => e.onclick = () => {
-    const m = makeMon(+e.dataset.s, 5, { minIv: 10 });
+    const m = makeMon(+e.dataset.s, 5, { minIv: 10, smart: true });
     S.team.push(m);
     markDex(m);
     save(); closeModal(); renderTeam(); renderTop(); startWave();

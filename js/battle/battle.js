@@ -35,6 +35,7 @@ function keepHp() {
 
 // fresh = true: revive a todos (empieza de cero)
 function startWave(fresh) {
+  if (S.wave === 10 && isAfk()) S.wave = 1; // AFK nunca empieza el combate de jefe
   if (!FARMRUN && S.mode && !S.team.some(modeOk)) { // el equipo ya no vale para este modo
     S.mode = 0; toast('Ninguna criatura del equipo vale para ese modo: vuelves al Normal');
   }
@@ -146,6 +147,10 @@ function rewardKo(e) {
   if (!FARMRUN) { dropCandy(e); dropEvItem(); }
 }
 
+// Modo AFK = forja Auto en ON, otra pestaña o juego en segundo plano. Solo farmea (EXP, 💎, oro,
+// criaturas): nunca llega al jefe, así que no da medallas ni avanza zona. El jefe es manual
+const isAfk = () => !FARMRUN && (S.auto || document.hidden || document.body.classList.contains('away'));
+
 function endWave(win) {
   if (FARMRUN) { // fin del combate de granja: recompensa y vuelta a las oleadas normales
     const k = FARMRUN.k;
@@ -154,6 +159,10 @@ function endWave(win) {
     return farmEnd();
   }
   const boss = S.wave === 10;
+  if (boss && isAfk()) { // AFK no combate al jefe: vuelta a la oleada 1 sin recompensas de progresión
+    S.wave = 1; save(); renderTop(); renderTeam();
+    return startWave(true);
+  }
   if (win) {
     const xs = xsTick(); // la bolita roja cobra su extra cada XS_EVERY oleadas
     if (xs) logLine(`🔴 ${SPECIES[xs.m.s].n} (bolita roja): +${Math.round(xs.xp)} EXP extra`, 'up');
@@ -162,9 +171,15 @@ function endWave(win) {
       bossReward(perf).forEach(t => logLine(t, 'ok'));
       renderWho(); trAnim('cheer'); // el entrenador lo celebra (trainer-ui.js)
       bossBeaten(); S.wave = 1;
-    } else { healTeam(WAVE_HEAL * palMul('heal')); waveReward(); S.wave++; }
+    } else {
+      healTeam(WAVE_HEAL * palMul('heal')); waveReward(); S.wave++;
+      if (S.wave === 10 && isAfk()) { // en AFK se repiten las oleadas 1-9 (farmeo, sin jefe)
+        S.wave = 1;
+        logLine('🌾 AFK: farmeando oleadas (el jefe y las medallas son manuales)', 'up');
+      }
+    }
   } else {
-    if (boss) toast('El jefe te ha vencido. ¡Mejora tu equipo!');
+    if (boss && !document.body.classList.contains('away')) toast('El jefe te ha vencido. ¡Mejora tu equipo!');
     S.wave = 1;
   }
   save(); renderTop(); renderTeam();
@@ -177,7 +192,7 @@ function healTeam(p) {
 }
 
 function bossBeaten() {
-  toast(`¡Has vencido a ${ZONES[S.zone].boss.n}!`);
+  if (!document.body.classList.contains('away')) toast(`¡Has vencido a ${ZONES[S.zone].boss.n}!`);
   const last = ZONES.length - 1;
   if (S.zone === last && !S.done[S.mode]) {
     S.done[S.mode] = true;

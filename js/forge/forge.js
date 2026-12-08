@@ -43,11 +43,13 @@ function forge() {
   const s = forgePick();
   const minIv = forgeStats(S.forgeLv).minIv;
   const shiny = forgeStats(S.forgeLv).shiny / 100;
-  const m = makeMon(s, lv, { minIv, shiny });
+  const m = makeMon(s, lv, { minIv, shiny, smart: true });
   boostIv(m, minIv);
   markDex(m);
   renderTop();
   if (searchRoute(m)) { save(); return; } // búsqueda activa (forge/search.js)
+  const v = smartCheck(m); // forja inteligente (forge/smart.js): ¿mejora a tu mejor según su rol?
+  if (!v.cand) { releaseOrHold(m, 'no mejora tus IV de rol'); save(); return; } // sin captura; la forja sigue
   if (S.auto) autoDecide(m);
   else if (countSp(m.s) < maxSp(m.s)) autoCapture(m); // con hueco en la línea: se captura sola
   else showForge(m); // línea llena: hay que decidir
@@ -71,12 +73,13 @@ function boostIv(m, minIv) {
 // crecer su equipo); si no, va al PC hasta llegar al máximo (maxSp). Solo avisa
 function autoCapture(m) {
   const best = sameLine(m.s).sort((a, b) => ivScore(b) - ivScore(a))[0];
-  const cmp = !best ? '¡especie nueva!'
-    : ivScore(m) > ivScore(best) ? `▲ mejor que tu mejor (${ivPct(best)}%)`
-    : `▼ peor que tu mejor (${ivPct(best)}%)`;
+  const v = smartCheck(m);
+  const cmp = !best ? '¡especie nueva!' : v.cand ? `${smartTxt(v)} vs tu mejor (${ivPct(best)}%)`
+    : `▼ no mejora a tu mejor (${ivPct(best)}%)`;
   const where = !best && S.team.length < TEAM_MAX ? 'team' : 'pc';
   keep(m, where);
-  if (m.sh) showShiny(m, where);
+  if (S.auto) { if (m.sh) toast(`✨ ¡¡SHINY!! ${SPECIES[m.s].n}`); } // Auto: sin cuadros, la forja sigue
+  else if (m.sh) showShiny(m, where);
   else if (!best) showNew(m, where);
   // con hueco en la línea: directo al PC, sin cuadro (solo queda la línea del registro)
   const n = `${countSp(m.s)}/${maxSp(m.s)}`;

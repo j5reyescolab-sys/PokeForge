@@ -79,8 +79,8 @@ function renderForgeBtn() {
   $('#flv').textContent = S.forgeLv;
   const pd = $('#pend'), n = S.hold.length; // chip «📦 n/10 por decidir» (forge/hold.js)
   pd.hidden = !n;
-  pd.textContent = `📦 ${n}/${HOLD_MAX} por decidir`;
-  pd.classList.toggle('full', n >= HOLD_MAX);
+  pd.textContent = `📦 ${n}/${holdCap()} por decidir`;
+  pd.classList.toggle('full', n >= holdCap());
   pd.onclick = () => { if (canOpenPanel()) showHold(); };
   $('#fsub').textContent = forgeMaxed() ? 'Nivel máx.' : S.forgeUp
     ? '⏳ ' + fmtT((S.forgeUp.end - Date.now()) / 1000) : S.maxZone < forgeReq() ? '🔒 ' + ZONES[forgeReq()].n : `Aportar ${forgeCost()}💰 ${S.forgePaid}/${FORGE_PARTS}`;

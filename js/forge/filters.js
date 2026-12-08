@@ -15,7 +15,7 @@ function cleanProf(x) {
   p.nat = [...new Set((Array.isArray(x.nat) ? x.nat : []).map(Number))]
     .filter(n => Number.isInteger(n) && n >= 0 && n <= 24);
   p.rar = [...new Set((Array.isArray(x.rar) ? x.rar : []).map(Number))]
-    .filter(n => Number.isInteger(n) && n >= 1 && n <= 4);
+    .filter(n => Number.isInteger(n) && n >= 1 && n <= 3); // sin legendarios: ya no hay filtro (siguen en el juego)
   p.sh = x.sh ? 1 : 0;
   return p;
 }
@@ -40,7 +40,7 @@ const matches = p => (p && !profEmpty(p) ? allMons().filter(m => matchMon(m, p))
 
 // Rol: % de IV de los stats que ese rol necesita (PS siempre cuenta). No es el IV total
 function roleIvPct(m) {
-  const g = ROLES[roleOf(m.s)].good, idx = g.length ? [0, ...g] : [0, 1, 2, 3, 4, 5];
+  const g = roleGood(m.s), idx = g.length ? [0, ...g] : [0, 1, 2, 3, 4, 5];
   return Math.round(sum(idx.map(i => m.iv[i])) / (idx.length * IV_MAX) * 100);
 }
 

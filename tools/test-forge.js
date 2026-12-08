@@ -72,7 +72,7 @@ eq('IV fuera de rango: tope 100; los filtros viejos desaparecen', [bad.fg.prof[1
 eq('máx. 10 perfiles, act válido, queue respeta lo guardado', [bad.fg.prof.length, bad.fg.act, bad.fg.queue], [10, 9, false]);
 eq('partida antigua sin fg/hold', [G.migrate({ team: [], pc: [] }).fg.act, G.migrate({ team: [], pc: [] }).hold], [-1, []]);
 // Almacén: nunca más de 10, sin duplicar ni sustituir; el bloqueo persiste
-run('S = newState(); S.uid = 1000;');
+run('S = newState(); S.uid = 1000; S.hcap = 3;'); // capacidad 10 (mejora 3)
 const S = G.S;
 const made = Array.from({ length: 14 }, () => mk({ s: 1 + (uid % 100) }));
 made.forEach(m => G.holdAdd(m));
@@ -88,7 +88,7 @@ eq('bloqueo persiste tras guardar/cargar', keepBack.hold.find(m => m.u === made[
 eq('almacén guardado: mismos datos', keepBack.hold.map(m => [m.s, m.iv, m.nat, m.sh]),
   S.hold.map(m => [m.s, m.iv, m.nat, m.sh]));
 const big = G.migrate({ team: [], pc: [], hold: Array.from({ length: 30 }, (_, i) => ({ u: 5, s: 1, lv: 5, iv: [i % 32, 0, 0, 0, 0, 0] })) });
-eq('cargar: recorta a 10 y sin ids repetidos', [big.hold.length, new Set(big.hold.map(m => m.u)).size], [10, 10]);
+eq('cargar: recorta al tope (20) y sin ids repetidos', [big.hold.length, new Set(big.hold.map(m => m.u)).size], [20, 20]);
 
 // A la colección: respeta el máximo de su línea y no duplica
 const a = S.hold[1], line = G.maxSp(a.s);
@@ -145,7 +145,7 @@ eq('aceptar: aplica lo planeado y gasta las pesas', [got, e2.ev, G.S.farm.inv.pe
 G.S.farm.inv.pesa = 3;
 eq('sin pesas suficientes no se puede subir más', [G.evCanInc(e2, [3, 0, 0, 0, 0, 0], 4), G.evCanInc(e2, [1, 0, 0, 0, 0, 0], 4)], [false, true]);
 // Capturar a todos: entra donde hay hueco, sustituye a la peor si mejora, deja las que no mejoran
-run('S = newState(); S.uid = 9000;');
+run('S = newState(); S.uid = 9000; S.hcap = 3;');
 const FIS2 = G.SPECIES.findIndex((x, i) => x && i !== FIS && G.maxSp(i) === 2 && G.roleOf(i) === 'fis') || FIS;
 const A = G.maxSp(FIS), B2 = 40;
 G.S.pc = [mk({ s: FIS, iv: [3, 3, 3, 3, 3, 3] }), ...Array.from({ length: A - 1 }, () => mk({ s: FIS, iv: [20, 20, 20, 20, 20, 20] }))];
@@ -222,4 +222,52 @@ eq('el extra sube su EXP (no la de los demás)', [T[1].xp > 8000, T[0].xp, T[2].
 T[1].xs = false; for (let w = 1; w <= G.XS_EVERY; w++) { G.xsAdd(50); paid = G.xsTick(); }
 eq('sin portador: no paga y la reserva se descarta', [paid, G.S.xsPool, G.S.xsN], [null, 0, 0]);
 eq('partida antigua: xsN/xsPool a 0', [G.migrate({ team: [], pc: [] }).xsN, G.migrate({ team: [], pc: [], xsPool: -5, xsN: 'x' }).xsPool], [0, 0]);
+
+// ── Forja inteligente, naturalezas/IV por rol, capacidad progresiva, AFK ──
+const byRole = r => G.SPECIES.map((x, i) => i).filter(i => i > 0 && G.SPECIES[i] && G.roleOf(i) === r);
+const N = 400, gen = s => G.makeMon(s, 20, { smart: true, shiny: 0 });
+const sampleOf = r => byRole(r).slice(0, 12);
+const never = (r, pred) => sampleOf(r).every(s => Array.from({ length: N }, () => gen(s)).every(pred));
+eq('físico: nunca baja Ataque; casi siempre lo sube', [never('fis', m => G.natDn(m.nat) !== 1 || G.natNeutral(m.nat)),
+  sampleOf('fis').every(s => Array.from({ length: N }, () => gen(s)).filter(m => G.natUp(m.nat) === 1 && !G.natNeutral(m.nat)).length > N * 0.4)], [true, true]);
+eq('especial: nunca baja AtE', never('esp', m => G.natDn(m.nat) !== 3 || G.natNeutral(m.nat)), true);
+eq('mixto: nunca baja un ataque ni los dos; sube Atq o AtE casi siempre', [never('mix', m => ![1, 3].includes(G.natDn(m.nat)) || G.natNeutral(m.nat)),
+  sampleOf('mix').every(s => Array.from({ length: N }, () => gen(s)).filter(m => [1, 3].includes(G.natUp(m.nat))).length > N * 0.6)], [true, true]);
+eq('tanque físico: no sube el ataque como prioridad; no baja Def', never('tfis', m => G.natDn(m.nat) !== 2 || G.natNeutral(m.nat)), true);
+eq('naturaleza siempre canónica (0-24) y IV 0-31', never('fis', m => m.nat >= 0 && m.nat <= 24 && m.iv.every(v => v >= 0 && v <= 31)), true);
+const avg = (s, i) => sum6(Array.from({ length: 600 }, () => gen(s).iv[i]));
+const sum6 = a => a.reduce((x, y) => x + y, 0) / a.length;
+const sF = byRole('fis')[0];
+eq('IV físico: Ataque medio > Ataque Especial medio', avg(sF, 1) > avg(sF, 3) + 2, true);
+eq('IV: no todos perfectos', Array.from({ length: 300 }, () => gen(sF)).filter(m => m.iv.every(v => v === 31)).length < 3, true);
+// Comparación por rol, no por IV total
+run('S = newState(); S.uid = 5000;'); const S2 = G.S;
+const att = byRole('fis')[0], key = G.roleGood(att);
+S2.pc = [mk({ s: att, iv: [0, 20, 0, 0, 0, 20] })]; // poco total, bueno en rol
+const tot = mk({ s: att, iv: [31, 10, 31, 31, 31, 10] }); // más IV total, peor en rol
+const rol = mk({ s: att, iv: [0, 20, 0, 0, 0, 20], nat: 0 });
+const vTot = G.smartCheck(tot), vRol = G.smartCheck(mk({ s: att, iv: [31, 31, 31, 31, 31, 31] }));
+eq('más IV total pero peor en rol: no es candidata', [G.ivScore(tot) > G.ivScore(S2.pc[0]), vTot.cand], [true, false]);
+eq('mejora en rol: candidata y dice qué stats', [vRol.cand, vRol.gains.length > 0 || key.length === 0], [true, true]);
+eq('igual en rol y peor naturaleza: no candidata', G.smartCheck(rol).cand, false);
+eq('especie nueva sin perfil: candidata', G.smartCheck(mk({ s: byRole('esp')[0] })).cand, true);
+// Mixto: vale por cualquiera de sus dos roles
+const mx = byRole('mix')[0];
+S2.pc = [mk({ s: mx, iv: [31, 31, 31, 0, 31, 31] })];
+eq('mixto: mejor en el rol especial aunque no en el físico', G.smartCheck(mk({ s: mx, iv: [10, 10, 10, 31, 10, 31] })).cand, true);
+// Capacidad progresiva
+run('S = newState();'); const S3 = G.S;
+eq('capacidades 1,3,5,10,20', [0, 1, 2, 3, 4].map(k => { S3.hcap = k; return G.holdCap(); }), [1, 3, 5, 10, 20]);
+S3.hcap = 0; S3.gold = 1e9; S3.forgeLv = 1;
+eq('sin requisitos no se puede mejorar', [G.holdUpgrade(), S3.hcap], [false, 0]);
+S3.forgeLv = 10; S3.gold = 1e9;
+eq('sin medallas no se puede mejorar', [G.holdUpgrade(), S3.hcap], [false, 0]);
+S3.won = { '0:0': 1 }; run("S.won[rwKey(0, 0)] = 1;");
+eq('con requisitos: mejora y cobra oro', [G.holdUpgrade(), S3.hcap, S3.gold < 1e9], [true, 1, true]);
+S3.hcap = 4; eq('máximo 20: no hay más mejoras', [G.holdReq(), G.holdUpgrade(), G.holdCap()], [null, false, 20]);
+S3.hcap = 0; S3.hold = [mk(), mk()];
+eq('al ampliar se conservan las guardadas y lleno bloquea', [G.holdFull(), S3.hold.length], [true, 2]);
+eq('hcap se sanea al cargar', [G.migrate({ team: [], pc: [], hcap: 99 }).hcap, G.migrate({ team: [], pc: [], hcap: 'x' }).hcap], [4, 0]);
+// Legendarios: ya no hay filtro, pero siguen en el juego
+eq('perfil: rareza 4 se descarta; legendarios existen', [G.cleanProf({ rar: [3, 4] }).rar, G.SPECIES.some(x => x && x.r === 4)], [[3], true]);
 done('Forja avanzada');

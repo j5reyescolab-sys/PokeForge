@@ -33,12 +33,16 @@ function showUpgrade() {
   // La tabla con todos los niveles solo se enseña al pulsar «ℹ Información»
   modal(`<h3>${trDuoHtml('idle')} ⚒ Forja Nv.${lv}</h3>
     <div class="small">Ahora: IV mínimo ≥${forgeStats(lv).ivPct}%</div>
+    ${forgeUpHtml()}
     <div id="ftable" class="cmp up" style="text-align:left;font-weight:500;font-size:13px" hidden>${rows}</div>
     <div class="row">${act}<button class="sec" id="ui">ℹ Información</button>
       <button class="sec" id="uf">🔎 Búsqueda${activeProf() ? ' 🎯' : ''}</button>
-      <button class="sec" id="uh">📦 ${S.hold.length}/${HOLD_MAX}</button>
+      <button class="sec" id="uh">📦 ${S.hold.length}/${holdCap()}</button>
       <button class="sec" id="ux">Cerrar</button></div>`, true, pend);
   $('#ux').onclick = closeModal;
+  if ($('#hup')) $('#hup').onclick = () => {
+    if (holdUpgrade()) { toast(`📦 Almacén ampliado a ${holdCap()}`); renderTop(); closeModal(); showUpgrade(); }
+  };
   $('#uf').onclick = () => openFilters();
   $('#uh').onclick = () => showHold();
   $('#ui').onclick = () => { $('#ftable').hidden = !$('#ftable').hidden; dockModal(); };
@@ -93,7 +97,7 @@ function showBetter(best, m) {
 function worstToReplace(m) {
   if (countSp(m.s) < maxSp(m.s)) return null;
   const worst = worstOf(sameLine(m.s));
-  return worst && (m.sh || ivScore(m) > ivScore(worst)) ? worst : null;
+  return worst && (m.sh || ivScore(m) > ivScore(worst) || smartCheck(m).cand) ? worst : null;
 }
 
 // Con hueco en la línea: se captura sola (autoCapture). Con la línea llena (maxSp = etapas):
@@ -111,7 +115,7 @@ function showForge(m) {
     return;
   }
   if (S.fg.queue && holdAdd(m)) { // a la cola de decisiones (forge/hold.js): sin interrumpirte
-    logAuto(m, `📦 pendiente de decidir (${S.hold.length}/${HOLD_MAX})`, m.sh ? 'hit' : 'up');
+    logAuto(m, `📦 pendiente de decidir (${S.hold.length}/${holdCap()})`, m.sh ? 'hit' : 'up');
     if (m.sh) toast('✨ ¡Shiny! Está en tus pendientes');
     return;
   }
@@ -125,10 +129,10 @@ function showForge(m) {
       <button class="grn" id="kw">Capturar al mejor<br>
         <small>(libera el antiguo: +${sellPrice(worst)}💰 +${releaseXpAmt(worst)} EXP)</small></button>
       ${holdFull() ? '' : `<button class="sec" id="ka">📦 Acumular<br>
-        <small>(la guardas en el almacén ${S.hold.length}/${HOLD_MAX})</small></button>`}
+        <small>(la guardas en el almacén ${S.hold.length}/${holdCap()})</small></button>`}
     </div>`, true);
   if ($('#ka')) $('#ka').onclick = () => { // a Criaturas acumuladas, sin liberar nada
-    if (holdAdd(m)) logAuto(m, `acumulada (${S.hold.length}/${HOLD_MAX})`, 'up');
+    if (holdAdd(m)) logAuto(m, `acumulada (${S.hold.length}/${holdCap()})`, 'up');
     save(); closeModal();
   };
   if (m.sh) $('#modal .box').classList.add('shinyBox');

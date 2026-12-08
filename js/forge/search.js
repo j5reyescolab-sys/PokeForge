@@ -13,7 +13,7 @@ function searchRoute(m) {
   if (S.fg.stop && S.auto) { S.auto = false; renderAuto(); }
   if (countSp(m.s) < maxSp(m.s)) { autoCapture(m); return true; } // hay hueco en su línea
   if (holdAdd(m)) { // línea llena: al almacén (no se pisa nada)
-    logAuto(m, `🎯 acumulada (${S.hold.length}/${HOLD_MAX})`, 'hit');
+    logAuto(m, `🎯 acumulada (${S.hold.length}/${holdCap()})`, 'hit');
     return true;
   }
   showHitFull(m); // línea y almacén llenos: decides tú; la forja espera
@@ -31,7 +31,7 @@ function showHitFull(m) {
   const worst = worstOf(sameLine(m.s)), same = sameLine(m.s);
   modal(`<h3>🎯 ¡Coincidencia!</h3>${monCard(m)}
     <div class="small">Tienes ${same.length}/${maxSp(m.s)} de su línea y el almacén está lleno
-      (${HOLD_MAX}/${HOLD_MAX}). Está 🔒 protegida: elige qué hacer.</div>
+      (${holdCap()}/${holdCap()}). Está 🔒 protegida: elige qué hacer.</div>
     <div class="row">
       <button id="hs" ${worst ? '' : 'disabled'}>Sustituir al peor<br>
         <small>${worst ? `IV ${ivPct(worst)}% → sale (+${sellPrice(worst)}💰)` : 'no hay ninguno libre'}</small></button>

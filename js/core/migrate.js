@@ -75,7 +75,8 @@ function cleanMons(s) {
     return true;
   });
   s.team = fix(s.team); s.pc = fix(s.pc);
-  s.hold = fix(s.hold).slice(0, HOLD_MAX); // criaturas acumuladas (forge/hold.js)
+  s.hcap = intN(s.hcap, 0, HOLD_CAPS.length - 1, 0);
+  s.hold = fix(s.hold).slice(0, HOLD_CAPS[HOLD_CAPS.length - 1]); // criaturas acumuladas (forge/hold.js)
   s.uid = Math.max(intN(s.uid, 1, 1e12, 1), top + 1);
   s.team.concat(s.pc, s.hold).forEach(m => { if (!m.u) m.u = s.uid++; });
   if (s.team.length > TEAM_MAX) s.pc.push(...s.team.splice(TEAM_MAX));
