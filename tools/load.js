@@ -6,7 +6,7 @@ const FILES = ['data/config', 'data/types', 'data/species', 'data/moves', 'creat
   'creatures/statcalc', 'creatures/roles', 'creatures/learn', 'creatures/creature', 'battle/attack',
   'data/zones', 'map/mapdata', 'data/encounters', 'battle/bosses', 'battle/rewards',
   'trainer/trainer', 'core/util', 'core/state', 'core/migrate', 'forge/forge', 'forge/auto', 'forge/filters',
-  'forge/hold'];
+  'forge/hold', 'farm/candies', 'farm/evitems'];
 
 function loadGame() {
   const ctx = { console, Math };

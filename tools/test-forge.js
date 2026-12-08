@@ -25,6 +25,8 @@ eq('naturaleza (una o varias)', [ok(mk({ nat: 3 }), P({ nat: [3] })), ok(mk({ na
 const r0 = G.SPECIES[FIS].r;
 eq('rareza (una o varias)', [ok(mk(), P({ rar: [r0] })), ok(mk(), P({ rar: [r0 % 4 + 1] })),
   ok(mk(), P({ rar: [r0 % 4 + 1, r0] }))], [true, false, true]);
+eq('shiny: solo shiny', [ok(mk({ sh: true }), P({ sh: 1 })), ok(mk(), P({ sh: 1 })), ok(mk({ sh: true }), P({ sh: 0, pct: 99 }))], [true, false, false]);
+eq('shiny cuenta como filtro (perfil no vacío)', [G.profEmpty(P({ sh: 1 })), G.cleanProf({ sh: 5 }).sh], [false, 1]);
 eq('perfil vacío no coincide con nada', [ok(mk(), P({})), G.profEmpty(P({}))], [false, true]);
 
 // Combinados
@@ -66,7 +68,7 @@ const bad = G.migrate({ team: [], pc: [], fg: { prof: [{ n: '<b>x', pct: 55, nat
 eq('perfil roto: se sanea', [bad.fg.prof[0].pct, bad.fg.prof[0].nat, bad.fg.prof[0].rar, bad.fg.prof[0].n],
   [0, [3], [2], 'bx']);
 eq('IV fuera de rango: tope 100; los filtros viejos desaparecen', [bad.fg.prof[1].pct,
-  Object.keys(bad.fg.prof[2]).sort()], [100, ['n', 'nat', 'pct', 'rar']]);
+  Object.keys(bad.fg.prof[2]).sort()], [100, ['n', 'nat', 'pct', 'rar', 'sh']]);
 eq('máx. 10 perfiles, act válido, queue respeta lo guardado', [bad.fg.prof.length, bad.fg.act, bad.fg.queue], [10, 9, false]);
 eq('partida antigua sin fg/hold', [G.migrate({ team: [], pc: [] }).fg.act, G.migrate({ team: [], pc: [] }).hold], [-1, []]);
 // Almacén: nunca más de 10, sin duplicar ni sustituir; el bloqueo persiste
@@ -123,4 +125,23 @@ S.fg.queue = false; S.hold = made.slice(2, 12);
 eq('apilar apagado: nunca bloquea', G.forgeBlocked(), false);
 const g2 = S.gold;
 eq('lo que no mejora a nadie se libera siempre', [G.releaseOrHold(mk({ s: 41 })), S.hold.length, S.gold > g2], [false, 10, true]);
+// Reparto de EV con borrador: nada se gasta hasta aceptar; topes 252/stat y 510 total
+run('S = newState(); S.farm.inv.pesa = 100;');
+const e1 = mk({ s: FIS });
+const du0 = [0, 0, 0, 0, 0, 0];
+eq('borrador vacío: no entra nada ni gasta', [G.sum(G.evPlan(e1, du0)), G.evCanInc(e1, du0, 1)], [0, true]);
+eq('el borrador no toca al bicho ni a las pesas', [G.evPlan(e1, [3, 0, 0, 0, 0, 0]), e1.ev, G.S.farm.inv.pesa],
+  [[30, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 0], 100]);
+let du = [0, 0, 0, 0, 0, 0];
+while (G.evCanInc(e1, du, 1)) du[1]++;
+eq('máx en un stat: tope 252 (26 pesas, la última parcial)', [du[1], G.evPlan(e1, du)[1]], [26, 252]);
+while (G.evCanInc(e1, du, 5)) du[5]++;
+while (G.evCanInc(e1, du, 3)) du[3]++;
+eq('con tres stats: tope total 510', [G.sum(G.evPlan(e1, du)), G.sum(du) <= 100], [510, true]);
+eq('quitar del borrador libera sitio (cambiarlo como se quiera)', (() => { du[1] = 10; return G.evCanInc(e1, du, 3); })(), true);
+const e2 = mk({ s: FIS }), du2 = [2, 0, 0, 0, 5, 0], pesas = G.S.farm.inv.pesa;
+const got = G.evAccept(e2, du2);
+eq('aceptar: aplica lo planeado y gasta las pesas', [got, e2.ev, G.S.farm.inv.pesa], [70, [20, 0, 0, 0, 50, 0], pesas - 7]);
+G.S.farm.inv.pesa = 3;
+eq('sin pesas suficientes no se puede subir más', [G.evCanInc(e2, [3, 0, 0, 0, 0, 0], 4), G.evCanInc(e2, [1, 0, 0, 0, 0, 0], 4)], [false, true]);
 done('Forja avanzada');

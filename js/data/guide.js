@@ -15,13 +15,13 @@ const GUIDE = [
     'Ficha → 📊 Stats: base, IV, EV y final de cada stat (la barra muestra qué aporta cada parte).',
     'Cada bicho tiene un rol (atacante, tanque, velocista…): elige naturaleza con ★ para su rol.',
     'EV (máx. 252 por stat, 510 en total): los da combatir. En 🏋 Entrenar eliges a qué stat van,',
-    'usas pesas 🏋 (+10 donde quieras) o una esponja 🧽 para empezar de cero.'] },
+    'repartes pesas 🏋 (+10 donde quieras) viendo el resultado y solo al «Aceptar reparto» se gastan;','una esponja 🧽 pone todo a cero.'] },
   { t: '💥 Movimientos', l: [
     'Cada bicho aprende movimientos al subir de nivel y lleva 4. En cada turno usa el que más daña.',
     'Ficha → 🧬 Info → «Elegir movimientos» para escoger los 4 (o déjalos en automático).',
     'Los de su tipo pegan ×1,5. Algunos suben tus stats o bajan los del rival durante la oleada.'] },
   { t: '🔎 Búsqueda y acumuladas', l: [
-    'Forja Nv. → 🔎 Búsqueda: pide rareza, IV mínimo (80-100 %) y naturalezas, y guárdala como perfil.',
+    'Forja Nv. → 🔎 Búsqueda: pide rareza, IV mínimo (80-100 %), naturalezas y shiny, y guárdala como perfil.',
     '🎯 Activar búsqueda: cada criatura forjada se comprueba; si cumple, aviso dorado y se 🔒 bloquea.',
     '📦 Al forjar con la línea llena, las que mejoran a alguna tuya se apilan solas (máx. 10).',
     'Toca el chip «📦 n/10 por decidir»: en cada una eliges quedarte el antiguo o capturar al mejor.',

@@ -42,3 +42,7 @@
 .cmpn td{padding:2px 3px;border-top:1px solid #fff1}
 .cmpn .spr{width:36px;height:36px}.cmpn td.best{color:var(--grn);font-weight:700}
 @media (prefers-reduced-motion:reduce){.rc.hit{animation:none}}
+/* Reparto de EV con borrador (ui/ficha-train.js) */
+.fev .sb i.evd{background:#4ade80;opacity:.85}
+.evg{color:#4ade80}.evs{font-size:11px;color:var(--mut);white-space:nowrap}.evs b{color:#4ade80}
+.fev .evb{padding:1px 6px;min-width:0}

@@ -33,3 +33,26 @@ function resetEv(m) {
   save();
   return true;
 }
+
+// Borrador de reparto (ficha → Entrenar): du[i] = pesas puestas en el stat i. Se puede cambiar como
+// se quiera ANTES de aceptar; solo al aceptar se gastan las pesas. evPlan = lo que entra de verdad
+// por stat (tope 252 por stat y 510 en total, aplicando los stats en orden como usePesas)
+function evPlan(m, du) {
+  let room = EV_MAX_TOTAL - evTotal(m);
+  return du.map((n, i) => {
+    const g = Math.max(0, Math.min(n * PESA_EV, EV_MAX_STAT - m.ev[i], room));
+    room -= g;
+    return g;
+  });
+}
+// ¿Una pesa más en el stat i aporta EV y alcanzan las pesas?
+function evCanInc(m, du, i) {
+  const up = du.map((n, k) => (k === i ? n + 1 : n));
+  return sum(du) < invN('pesa') && sum(evPlan(m, up)) > sum(evPlan(m, du));
+}
+// Acepta el borrador: gasta las pesas y aplica los EV. Devuelve los EV que entraron
+function evAccept(m, du) {
+  const got = sum(evPlan(m, du));
+  du.forEach((n, i) => { if (n) usePesas(m, i, n); });
+  return got;
+}

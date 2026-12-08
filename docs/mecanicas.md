@@ -427,10 +427,10 @@
 - La generación NO cambia: `forge()` sigue creando con `makeMon` (IV, naturaleza y shiny salen de ahí).
   Todo lo nuevo solo LEE la criatura ya creada. (El juego es estático: no hay servidor que valide;
   al cargar, `migrate.js` sanea IV 0-31, naturalezas 0-24, perfiles y almacén.)
-- **Perfiles de búsqueda** (`S.fg.prof`, máx. 10; `{n, pct, nat[], rar[]}`): solo TRES filtros, porque
+- **Perfiles de búsqueda** (`S.fg.prof`, máx. 10; `{n, pct, nat[], rar[], sh}`): solo CUATRO filtros, porque
   el farmeo se hace en la ruta que te interesa y ya sabes qué especies salen: **IV mínimo en %**
   (80-100, el mismo `ivPct` que enseña el juego; sin mínimo = deslizador al 79), **rareza** (una o
-  varias) y **naturalezas** (una o varias, cuadrícula 5×5 con ▲/▼ de cada una). `checkMon` da
+  varias) **naturalezas** (una o varias, cuadrícula 5×5 con ▲/▼ de cada una) y **✨ solo shiny**. `checkMon` da
   criterio a criterio true/false/null (no pedido). Se abre en Forja Nv. → 🔎 Búsqueda; contador en
   vivo de cuántas tuyas cumplen. Los perfiles de la versión anterior pierden los filtros quitados.- **Búsqueda automática** (`S.fg.act`): cada forjada se comprueba (`searchRoute`). Si cumple: aviso
   (toast + línea dorada del registro), 🔒 bloqueo automático (opción), ⏹ parar la forja Auto
@@ -447,3 +447,9 @@
 - **Comparar** 2-4 acumuladas: IV y stats reales por stat, naturaleza, rol, % de perfección, IV de su
   rol (`roleIvPct`) y aptitud para atacante físico / especial / tanque (`fitScore`, pesos por stat
   con los stats reales): no decide solo por el IV total.
+
+- **Reparto de EV con borrador** (ficha → Entrenar; `evPlan`/`evCanInc`/`evAccept` en `farm/evitems.js`,
+  UI en `ui/ficha-train.js`): −/+10/Máx por stat editan un borrador (`EVD`) con la barra verde y el
+  stat resultante (`antes → después`); NADA se gasta ni cambia hasta **✔ Aceptar reparto** (↺ Deshacer
+  lo borra). Se puede poner y quitar lo que quieras antes de aceptar; topes 252 por stat y 510 total,
+  1 🏋 por cada +10. Lo ya repartido solo se baja con la esponja 🧽.

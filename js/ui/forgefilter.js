@@ -37,7 +37,8 @@ function showFilters() {
       <div class="ffiv"><span>IV total</span><input type="range" id="ffpct" min="${FG_PCT_MIN - 1}" max="100"
         value="${p.pct || FG_PCT_MIN - 1}"><b id="ffpctv">${ffPctTxt(p.pct)}</b></div></details>
     <details open><summary>✨ Rareza</summary><div class="row ffrars">${rars}</div>
-      <div class="small">Elige una o varias. Sin ninguna = cualquiera.</div></details>
+      <div class="small">Elige una o varias. Sin ninguna = cualquiera.</div>
+      <div class="row"><button id="ffsh" class="${p.sh ? '' : 'sec'}">✨ Solo shiny</button></div></details>
     <details><summary>🧬 Naturalezas (<span id="ffnn">${p.nat.length}</span>)</summary>${ffNatGrid(p)}
       <div class="small">▲ sube un 10 % ese stat · ▼ lo baja. Elige una o varias.</div></details>
     <div class="ffopt">
@@ -78,6 +79,9 @@ function bindFilters() {
     const v = +e.target.value;
     p.pct = v >= FG_PCT_MIN ? v : 0;
     $('#ffpctv').textContent = ffPctTxt(v); ffCount();
+  };
+  $('#ffsh').onclick = e => {
+    p.sh = p.sh ? 0 : 1; e.target.classList.toggle('sec', !p.sh); ffCount();
   };
   $$('.ffrar').forEach(b => b.onclick = () => {
     const r = +b.dataset.r;
