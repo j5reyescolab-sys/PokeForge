@@ -10,7 +10,7 @@ const $$ = q => document.querySelectorAll(q);
 const rnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 const sum = arr => arr.reduce((a, b) => a + b, 0);
 
-function toast(t) {
+function toast(t, up = false) { // up = un poco más arriba (no tapa la info bajo el equipo)
   const d = document.createElement('div');
   d.className = 'toast';
   d.textContent = t;
@@ -18,7 +18,7 @@ function toast(t) {
   const md = $('#modal'), ficha = !md.hidden && !md.classList.contains('top'); // ficha/panel central
   // con una ficha abierta el aviso sube a la cabecera (arriba del todo) para no taparla
   if (ficha) $('#toasts').style.top = '6px';
-  else if (p && p.offsetHeight) $('#toasts').style.top = p.getBoundingClientRect().bottom + 4 + 'px';
+  else if (p && p.offsetHeight) $('#toasts').style.top = (up ? p.getBoundingClientRect().top - 30 : p.getBoundingClientRect().bottom + 4) + 'px';
   $('#toasts').replaceChildren(d); // un solo aviso a la vez: el nuevo sustituye al anterior (no se apilan)
   clearTimeout(toast.t);
   toast.t = setTimeout(() => d.remove(), 2600);

@@ -144,6 +144,27 @@ const got = G.evAccept(e2, du2);
 eq('aceptar: aplica lo planeado y gasta las pesas', [got, e2.ev, G.S.farm.inv.pesa], [70, [20, 0, 0, 0, 50, 0], pesas - 7]);
 G.S.farm.inv.pesa = 3;
 eq('sin pesas suficientes no se puede subir más', [G.evCanInc(e2, [3, 0, 0, 0, 0, 0], 4), G.evCanInc(e2, [1, 0, 0, 0, 0, 0], 4)], [false, true]);
+// Capturar a todos: entra donde hay hueco, sustituye a la peor si mejora, deja las que no mejoran
+run('S = newState(); S.uid = 9000;');
+const FIS2 = G.SPECIES.findIndex((x, i) => x && i !== FIS && G.maxSp(i) === 2 && G.roleOf(i) === 'fis') || FIS;
+const A = G.maxSp(FIS), B2 = 40;
+G.S.pc = [mk({ s: FIS, iv: [3, 3, 3, 3, 3, 3] }), ...Array.from({ length: A - 1 }, () => mk({ s: FIS, iv: [20, 20, 20, 20, 20, 20] }))];
+G.S.team = []; G.S.hold = [];
+const nw = mk({ s: FIS, iv: [30, 30, 30, 30, 30, 30] }), meh = mk({ s: FIS, iv: [1, 1, 1, 1, 1, 1] });
+const free = mk({ s: B2, iv: [9, 9, 9, 9, 9, 9] });
+[meh, nw, free].forEach(m => G.holdAdd(m));
+const r = G.holdCaptureAll();
+eq('capturar a todos: 1 entra, 1 sustituye, 1 se queda', [r.took, r.swapped, r.left], [1, 1, 1]);
+eq('la sustituida sale y la nueva entra una sola vez', [G.S.pc.includes(nw), G.S.pc.filter(m => m === nw).length, G.S.pc.length],
+  [true, 1, A + 1]);
+eq('la que no mejora sigue pendiente', [G.S.hold.length, G.S.hold[0] === meh], [1, true]);
+eq('sin duplicados tras capturar', (() => { const u = [...G.S.pc, ...G.S.hold].map(m => m.u); return u.length === new Set(u).size; })(), true);
+const locked = G.S.pc.filter(m => G.SPECIES[m.s] && m.s === FIS).map(m => { m.lk = true; return m; });
+G.holdAdd(mk({ s: FIS, iv: [31, 31, 31, 31, 31, 31] }));
+const before = G.S.pc.length, r2 = G.holdCaptureAll();
+eq('con todas las de la línea 🔒: no sustituye a ninguna', [r2.swapped, r2.took, G.S.pc.length, locked.every(m => G.S.pc.includes(m))],
+  [0, 0, before, true]);
+
 // Reparto de EXP: todos suben, el que mata más, la bolita roja cobra cada XS_EVERY oleadas
 run('S = newState(); S.uid = 5000;');
 const T = [mk({ s: FIS, lv: 20, xp: 8000 }), mk({ s: FIS, lv: 20, xp: 8000, xs: true }), mk({ s: TNK, lv: 20, xp: 8000 })];

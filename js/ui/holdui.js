@@ -30,6 +30,7 @@ function showHold() {
     <div class="row"><button class="sec" id="hvf">🔎 Búsqueda</button>
       <button class="sec" id="hvo" ${p ? '' : 'disabled'}>${HV.only ? 'Ver todas' : 'Solo coincidencias'}</button>
       <button id="hvc" ${HV.sel.length >= 2 ? '' : 'disabled'}>⚖ Comparar (${HV.sel.length})</button></div>
+    <div class="row"><button class="grn" id="hva" ${n ? '' : 'disabled'}>⬇ Capturar a todos (${n})</button></div>
     <div class="rcgrid">${list.map(m => resultCardHtml(m, p)).join('')
     || '<div class="small">Vacío. Al forjar con la línea llena, las que mejoran a alguna tuya se apilan aquí (hasta 10) para decidir.</div>'}</div>
     <div class="row"><button class="sec" id="hvx">Cerrar</button></div>`);
@@ -38,6 +39,15 @@ function showHold() {
   $('#hvf').onclick = () => openFilters();
   $('#hvo').onclick = () => { HV.only = !HV.only; showHold(); };
   $('#hvc').onclick = () => showHoldCompare(S.hold.filter(m => HV.sel.includes(m.u)));
+  $('#hva').onclick = () => confirmSteps([{ t: '¿Capturar a todos?', ok: `Sí, capturar ${n}`,
+    d: `Cada una entra a tu colección si hay hueco en su línea, o sustituye a la peor de su línea
+      («Capturar al mejor»: la sustituida se libera y da oro y EXP). Tus 🔒 bloqueadas no se tocan.
+      Las que no mejoran a nadie se quedan pendientes.` }], () => {
+    const r = holdCaptureAll();
+    save(); renderTop(); renderTeam();
+    toast(`⬇ ${r.took + r.swapped} capturadas (${r.swapped} sustituyen) · ${r.left} siguen pendientes`);
+    showHold();
+  });
   $$('.rcsel').forEach(b => b.onclick = e => {
     e.stopPropagation();
     const u = +b.dataset.u;

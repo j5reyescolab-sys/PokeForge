@@ -25,7 +25,7 @@ const GUIDE = [
     '🎯 Activar búsqueda: cada criatura forjada se comprueba; si cumple, aviso dorado y se 🔒 bloquea.',
     '📦 Al forjar con la línea llena, las que mejoran a alguna tuya se apilan solas (máx. 10).',
     'Toca el chip «📦 n/10 por decidir»: en cada una eliges quedarte el antiguo o capturar al mejor.',
-    'Con 10 pendientes la forja espera. También: comparar 2-4, bloquear o pasar a la colección.'] },
+    '«Capturar a todos» las mete de golpe (mejor IV primero). Con 10 pendientes la forja espera.'] },
   { t: '♻ Líneas llenas', l: [
     'Máx. por línea evolutiva = sus etapas: 1, 2 o 3 (equipo + PC).',
     'Con hueco, lo forjado entra solo al PC.',

@@ -34,7 +34,7 @@ function holdDiscard(m) {
 // forja se detiene (forgeBlocked) hasta que decidas alguna
 const forgeBlocked = () => {
   if (!S.fg.queue || !holdFull()) { holdWarned = false; return false; }
-  if (!holdWarned) { holdWarned = true; toast(`📦 ${HOLD_MAX} pendientes: decide alguna para seguir forjando`); }
+  if (!holdWarned) { holdWarned = true; toast(`📦 ${HOLD_MAX} pendientes: decide alguna para seguir forjando`, true); }
   return true;
 };
 
@@ -52,6 +52,19 @@ function holdSwap(m) {
   S.hold = S.hold.filter(x => x !== m);
   replaceMon(w, m);
   return true;
+}
+
+// «Capturar a todos»: de la mejor IV a la peor, cada pendiente entra a la colección si hay hueco en
+// su línea o sustituye a la peor no bloqueada (holdSwap = «Capturar al mejor»). Las que no mejoran a
+// nadie se quedan pendientes (decides tú). Devuelve {took, swapped, left}
+function holdCaptureAll() {
+  const r = { took: 0, swapped: 0, left: 0 };
+  [...S.hold].sort((a, b) => ivScore(b) - ivScore(a)).forEach(m => {
+    if (holdTake(m)) r.took++;
+    else if (holdSwap(m)) r.swapped++;
+    else r.left++;
+  });
+  return r;
 }
 
 // «Quedarme el antiguo»: la nueva se libera (oro + EXP). Una bloqueada no

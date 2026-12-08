@@ -458,3 +458,8 @@
 - **Rareza en la forja**: no se escribe «Común» / «Raro»…; la tarjeta (comparación `.cc`, criatura
   `.card` y almacén `.rc`) usa de fondo el color de su rareza igual que las casillas del PC
   (`.r1`-`.r4`, `css/forja.css`). El veredicto MEJOR/PEOR va por el borde y la etiqueta.
+- **⬇ Capturar a todos** (almacén, `holdCaptureAll` en `forge/hold.js`; pide confirmación): de la
+  mejor IV a la peor, cada pendiente entra a la colección si hay hueco en su línea o sustituye a la
+  peor no bloqueada (como «Capturar al mejor»); las 🔒 de tu colección no se tocan y las que no
+  mejoran a nadie siguen pendientes. El chip «📦 n/10 por decidir» va sobre el registro (`#pend`,
+  bottom 88px) y el aviso de «10 pendientes» sale más arriba (`toast(t, true)`) para no tapar la info.
