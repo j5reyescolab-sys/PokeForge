@@ -26,12 +26,13 @@ function showHold() {
     <div class="holdcnt ${n >= HOLD_MAX ? 'full' : ''}"><b>${n}/${HOLD_MAX}</b> almacenadas
       ${n >= HOLD_MAX ? '· <span>¡Almacén completo!</span>' : ''}</div>
     <div class="small">${p ? `🎯 Búsqueda: «${p.n}» · ${hits} cumplen` : 'Sin búsqueda activa.'}
-      ${S.fg.hold ? '' : 'Acumular está apagado (🔎 Búsqueda).'}</div>
+      ${S.fg.queue ? 'Toca una para decidir: quedarte el antiguo o capturar al mejor.'
+    : 'Apilar está apagado (🔎 Búsqueda).'}</div>
     <div class="row"><button class="sec" id="hvf">🔎 Búsqueda</button>
       <button class="sec" id="hvo" ${p ? '' : 'disabled'}>${HV.only ? 'Ver todas' : 'Solo coincidencias'}</button>
       <button id="hvc" ${HV.sel.length >= 2 ? '' : 'disabled'}>⚖ Comparar (${HV.sel.length})</button></div>
     <div class="rcgrid">${list.map(m => resultCardHtml(m, p)).join('')
-    || '<div class="small">Vacío. Activa «Acumular» y las criaturas que se iban a liberar (o que cumplan la búsqueda) llegarán aquí.</div>'}</div>
+    || '<div class="small">Vacío. Al forjar con la línea llena, las que mejoran a alguna tuya se apilan aquí (hasta 10) para decidir.</div>'}</div>
     <div class="row"><button class="sec" id="hvx">Cerrar</button></div>`);
   $('#modal .box').classList.add('ficha', 'ffbox');
   $('#hvx').onclick = closeModal;
@@ -53,8 +54,14 @@ function showHold() {
 // por línea y descartar no vale con una bloqueada
 function showHoldMon(m) {
   if (!m) return showHold();
-  const full = countSp(m.s) >= maxSp(m.s);
-  modal(`<h3>📦 ${m.sh ? '✨ ' : ''}${SPECIES[m.s].n}</h3>${monCard(m)}
+  const full = countSp(m.s) >= maxSp(m.s), w = holdWorst(m);
+  // Pendiente de decidir (línea llena y mejora a alguien): comparación y las dos salidas de siempre
+  const dec = w ? `${cmpPair(w, m, 'Tu antiguo')}<div class="row">
+      <button class="red" id="hko" ${m.lk ? 'disabled' : ''}>Quedarme el antiguo<br>
+        <small>(libera la nueva: +${sellPrice(m)}💰 +${releaseXpAmt(m)} EXP)</small></button>
+      <button class="grn" id="hsw">Capturar al mejor<br>
+        <small>(libera el antiguo: +${sellPrice(w)}💰 +${releaseXpAmt(w)} EXP)</small></button></div>` : '';
+  modal(`<h3>📦 ${m.sh ? '✨ ' : ''}${SPECIES[m.s].n}</h3>${w ? '' : monCard(m)}${dec}
     <div class="small">${ROLES[roleOf(m.s)].ico} ${ROLES[roleOf(m.s)].n} · IV de su rol
       ${roleIvPct(m)} % · en tu colección tienes ${countSp(m.s)}/${maxSp(m.s)} de su línea</div>
     <div class="row"><button id="hmt" ${full ? 'disabled' : ''}>⬇ A la colección</button>
@@ -64,6 +71,17 @@ function showHoldMon(m) {
     ${full ? '<div class="small">Su línea está llena: libera uno antes de pasarla a la colección.</div>' : ''}`);
   $('#modal .box').classList.add('ficha');
   $('#hmx').onclick = showHold;
+  if (w) {
+    $('#hsw').onclick = () => { // entra la nueva, sale la peor (oro y EXP)
+      if (holdSwap(m)) { save(); renderTop(); renderTeam(); toast(`${SPECIES[m.s].n} capturada`); }
+      showHold();
+    };
+    $('#hko').onclick = () => {
+      const xp = holdKeepOld(m);
+      if (xp !== false) { save(); renderTop(); toast(`Te quedas el antiguo: +${sellPrice(m)}💰 +${xp} EXP`); }
+      showHold();
+    };
+  }
   $('#hml').onclick = () => { m.lk = !m.lk; save(); showHoldMon(m); };
   $('#hmt').onclick = () => {
     if (holdTake(m)) { save(); renderTeam(); toast(`${SPECIES[m.s].n} pasa a tu colección`); }

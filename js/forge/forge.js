@@ -33,6 +33,7 @@ function forgeLevel() {
 function forge() {
   if (!$('#modal').hidden) return; // hay una criatura pendiente de decidir
   if (FARMRUN) return; // modo granja: la forja (también la automática) está en OFF
+  if (forgeBlocked()) return; // 10 pendientes de decidir (forge/hold.js)
   if (S.cry < 1) {
     if (!S.auto) logLine('Sin cristales 💎: gana combates para conseguir más', 'no');
     return;

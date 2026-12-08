@@ -56,7 +56,7 @@ function showFilters() {
     <div class="ffopt">
       <label><input type="checkbox" id="fflock" ${S.fg.lock ? 'checked' : ''}> 🔒 Bloquear al cumplir</label>
       <label><input type="checkbox" id="ffstop" ${S.fg.stop ? 'checked' : ''}> ⏹ Parar la forja Auto</label>
-      <label><input type="checkbox" id="ffhold" ${S.fg.hold ? 'checked' : ''}> 📦 Acumular en vez de liberar</label></div>
+      <label><input type="checkbox" id="ffhold" ${S.fg.queue ? 'checked' : ''}> 📦 Apilar las que hay que decidir (máx. 10)</label></div>
     <div class="row"><button id="ffsave">💾 Guardar</button>
       <button id="ffon" class="${FF.i === S.fg.act ? 'grn' : ''}">${
   FF.i >= 0 && FF.i === S.fg.act ? '🎯 Búsqueda ON' : '🎯 Activar búsqueda'}</button></div>
@@ -99,7 +99,7 @@ function bindFilters() {
   });
   [['ffsp', 'sp', Number], ['ffty', 'ty', String], ['ffrar', 'rar', Number], ['ffrole', 'role', String],
     ['ffsh', 'sh', Number]].forEach(([id, k, f]) => { $('#' + id).onchange = chg(t => { p[k] = f(t.value); }); });
-  [['fflock', 'lock'], ['ffstop', 'stop'], ['ffhold', 'hold']].forEach(([id, k]) => {
+  [['fflock', 'lock'], ['ffstop', 'stop'], ['ffhold', 'queue']].forEach(([id, k]) => {
     $('#' + id).onchange = e => { S.fg[k] = e.target.checked; save(); };
   });
   $('#ffsave').onclick = () => { ffSave(); toast(`Búsqueda «${p.n}» guardada`); showFilters(); };

@@ -22,7 +22,7 @@ function newState() {
     tr: { xp: 0, look: {} }, pal: 0, // entrenador (EXP, avatar) y uid del compañero (trainer/)
     // forja avanzada: perfiles de búsqueda (forge/filters.js), el activo, opciones y el almacén
     // de criaturas acumuladas (forge/hold.js, máx. HOLD_MAX)
-    fg: { prof: [], act: -1, lock: true, stop: false, hold: false }, hold: [],
+    fg: { prof: [], act: -1, lock: true, stop: false, queue: true }, hold: [],
   };
 }
 

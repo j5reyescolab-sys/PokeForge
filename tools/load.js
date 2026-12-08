@@ -5,7 +5,7 @@ const root = path.join(__dirname, '..');
 const FILES = ['data/config', 'data/types', 'data/species', 'data/moves', 'creatures/sprites',
   'creatures/statcalc', 'creatures/roles', 'creatures/learn', 'creatures/creature', 'battle/attack',
   'data/zones', 'map/mapdata', 'data/encounters', 'battle/bosses', 'battle/rewards',
-  'trainer/trainer', 'core/util', 'core/state', 'core/migrate', 'forge/forge', 'forge/filters',
+  'trainer/trainer', 'core/util', 'core/state', 'core/migrate', 'forge/forge', 'forge/auto', 'forge/filters',
   'forge/hold'];
 
 function loadGame() {

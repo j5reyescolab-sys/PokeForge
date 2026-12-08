@@ -45,7 +45,7 @@ function migrate(d) {
   const fg = isObj(d.fg) ? d.fg : {};
   const prof = (Array.isArray(fg.prof) ? fg.prof : []).filter(isObj).slice(0, FG_MAX_PROF).map(cleanProf);
   s.fg = { prof, act: intN(fg.act, -1, prof.length - 1, -1), lock: fg.lock !== false,
-    stop: !!fg.stop, hold: !!fg.hold };
+    stop: !!fg.stop, queue: fg.queue !== false };
   s.mz = nums(s.mz, 3, 0, ZONES.length - 1);
   s.done = [0, 1, 2].map(i => !!(Array.isArray(d.done) && d.done[i]));
   Object.assign(s, {

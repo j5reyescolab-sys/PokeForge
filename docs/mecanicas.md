@@ -435,12 +435,13 @@
   (toast + línea dorada del registro), 🔒 bloqueo automático (opción), ⏹ parar la forja Auto
   (opción) y se guarda sin perderla: en su línea si cabe, si no en el almacén, y si todo está lleno
   un panel te deja elegir (sustituir al peor no bloqueado, gestionar o soltar con confirmación).
-- **Criaturas acumuladas** (`S.hold`, `HOLD_MAX` = 10): con «📦 Acumular» activo, lo que la forja
-  iba a liberar (y las coincidencias con la línea llena) va al almacén; también el botón
-  «📦 Acumular» del panel de forja llena. Con 10/10 no entra nada más (aviso una vez) y nada se
-  sustituye. Acciones: ⬇ a la colección (respeta `maxSp`), 🔒/🔓, descartar (da oro/EXP; una
-  bloqueada no se descarta). Guardado con la partida, con `lk` y sus IV/naturaleza/shiny.
-- **Resumen de cada resultado**: imagen, nombre, naturaleza, rol, rareza, IV total, 6 IV (en verde
+- **Cola de decisiones / Criaturas acumuladas** (`S.hold`, `HOLD_MAX` = 10; «📦 Apilar», activo por
+  defecto): al forjar con la línea llena, la que MEJORA a alguien no abre el cuadro: se apila y la
+  forja sigue (forja manual y Auto). Chip «📦 n/10 por decidir» sobre el registro. En cada una:
+  **Quedarme el antiguo** (la nueva se libera: oro + EXP) o **Capturar al mejor** (entra y sale la
+  peor no bloqueada) con la misma comparación de siempre; también ⬇ a la colección (si hay hueco),
+  🔒/🔓 y descartar (bloqueada: no). Con 10/10 la forja se detiene (`forgeBlocked`, sin gastar 💎) y
+  nada se sustituye solo. Lo que no mejora a nadie se libera como siempre. Se guarda con la partida.- **Resumen de cada resultado**: imagen, nombre, naturaleza, rol, rareza, IV total, 6 IV (en verde
   los que cumplen la búsqueda activa) y 🔒. «Solo coincidencias» filtra el almacén.
 - **Comparar** 2-4 acumuladas: IV y stats reales por stat, naturaleza, rol, % de perfección, IV de su
   rol (`roleIvPct`) y aptitud para atacante físico / especial / tanque (`fitScore`, pesos por stat

@@ -101,13 +101,30 @@ eq('a la colección con hueco: sale una sola vez', [G.holdTake(a), S.hold.includ
 eq('ninguna criatura duplicada (ids únicos)', (() => { const u = [...S.team, ...S.pc, ...S.hold].map(m => m.u);
   return u.length === new Set(u).size; })(), true);
 
-// Liberar o acumular
-S.fg.hold = true; S.hold = made.slice(2, 12);
-const g0 = S.gold, extra = mk({ s: 40 });
-eq('lleno + acumular: se libera como siempre, sin tocar el almacén', [G.releaseOrHold(extra), S.hold.length, S.gold > g0],
-  [false, 10, true]);
-S.hold = made.slice(2, 5); const g1 = S.gold;
-eq('acumular con hueco: entra y no da oro', [G.releaseOrHold(extra), S.hold.length, S.gold === g1], [true, 4, true]);
-S.fg.hold = false; S.hold = [];
-eq('acumular apagado: se libera', [G.releaseOrHold(mk({ s: 41 })), S.hold.length], [false, 0]);
+
+// Cola de decisiones: con la línea llena, lo que mejora a alguien se apila y se decide después
+S.fg.queue = true; S.hold = []; S.team = []; S.gold = 0;
+const base = mk({ s: FIS, iv: [5, 5, 5, 5, 5, 5], lv: 10 });
+S.pc = Array.from({ length: G.maxSp(FIS) - 1 }, () => mk({ s: FIS, iv: [20, 20, 20, 20, 20, 20] })).concat(base);
+const better = mk({ s: FIS, iv: [25, 25, 25, 25, 25, 25] }), worse = mk({ s: FIS, iv: [1, 1, 1, 1, 1, 1] });
+eq('línea llena: la mejor sustituiría a la peor', [G.holdWorst(better) === base, G.holdWorst(worse)], [true, null]);
+eq('no bloqueado: la peor no se sustituye si está 🔒', (() => { base.lk = true; const w = G.holdWorst(better);
+  base.lk = false; return w !== base; })(), true);
+G.holdAdd(better);
+eq('capturar al mejor: entra una vez, sale la peor, no queda pendiente', [G.holdSwap(better), S.pc.includes(better),
+  S.pc.includes(base), S.hold.includes(better), S.pc.length], [true, true, false, false, G.maxSp(FIS)]);
+const again = mk({ s: FIS, iv: [31, 31, 31, 31, 31, 31] }); G.holdAdd(again);
+eq('quedarme el antiguo: la nueva se libera y la colección no cambia', [typeof G.holdKeepOld(again),
+  S.hold.includes(again), S.pc.includes(again), S.gold > 0], ['number', false, false, true]);
+const lockd = mk({ s: FIS, iv: [31, 31, 31, 31, 31, 31], lk: true }); G.holdAdd(lockd);
+eq('una bloqueada no se libera al «quedarme el antiguo»', [G.holdKeepOld(lockd), S.hold.includes(lockd)], [false, true]);
+eq('sin hueco ni mejora: no hay swap', G.holdSwap(mk({ s: FIS })), false);
+// Forja bloqueada con 10 pendientes (no gasta 💎 ni sustituye nada)
+S.hold = made.slice(2, 12);
+eq('10 pendientes: la forja se detiene', G.forgeBlocked(), true);
+S.hold = made.slice(2, 8); eq('con hueco sigue', G.forgeBlocked(), false);
+S.fg.queue = false; S.hold = made.slice(2, 12);
+eq('apilar apagado: nunca bloquea', G.forgeBlocked(), false);
+const g2 = S.gold;
+eq('lo que no mejora a nadie se libera siempre', [G.releaseOrHold(mk({ s: 41 })), S.hold.length, S.gold > g2], [false, 10, true]);
 done('Forja avanzada');

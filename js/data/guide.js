@@ -23,8 +23,9 @@ const GUIDE = [
   { t: '🔎 Búsqueda y acumuladas', l: [
     'Forja Nv. → 🔎 Búsqueda: pide IV mínimos, naturalezas, rol, shiny… y guárdala como perfil.',
     '🎯 Activar búsqueda: cada criatura forjada se comprueba; si cumple, aviso dorado y se 🔒 bloquea.',
-    '📦 Acumular: en vez de liberar, guarda hasta 10 en «Criaturas acumuladas» (nada se sustituye).',
-    'Desde ahí: ver, comparar 2-4 (IV, stats y rol), pasar a la colección, bloquear o descartar.'] },
+    '📦 Al forjar con la línea llena, las que mejoran a alguna tuya se apilan solas (máx. 10).',
+    'Toca el chip «📦 n/10 por decidir»: en cada una eliges quedarte el antiguo o capturar al mejor.',
+    'Con 10 pendientes la forja espera. También: comparar 2-4, bloquear o pasar a la colección.'] },
   { t: '♻ Líneas llenas', l: [
     'Máx. por línea evolutiva = sus etapas: 1, 2 o 3 (equipo + PC).',
     'Con hueco, lo forjado entra solo al PC.',

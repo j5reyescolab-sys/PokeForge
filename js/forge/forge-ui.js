@@ -110,6 +110,11 @@ function showForge(m) {
     save();
     return;
   }
+  if (S.fg.queue && holdAdd(m)) { // a la cola de decisiones (forge/hold.js): sin interrumpirte
+    logAuto(m, `📦 pendiente de decidir (${S.hold.length}/${HOLD_MAX})`, m.sh ? 'hit' : 'up');
+    if (m.sh) toast('✨ ¡Shiny! Está en tus pendientes');
+    return;
+  }
   modal(`<h3 class="${m.sh ? 'shinyT' : ''}">${trDuoHtml(m.sh ? 'cheer' : 'pop')}
     ${m.sh ? '✨ ¡¡SHINY!! ✨' : '⚒ Forjado'}</h3>
     ${cmpPair(worst, m, 'Tu antiguo')}
