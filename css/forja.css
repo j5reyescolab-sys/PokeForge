@@ -23,6 +23,8 @@
 .rcsel{position:absolute;right:2px;top:2px;padding:0 4px;font-size:14px;background:none}
 .rcr{margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .rct.ok b{color:var(--grn)}
+.rcnat.ok,.rcrar.ok{outline:2px solid var(--grn);border-radius:6px;padding:0 2px}
+.ffrars{flex-wrap:wrap}.ffrars button{padding:4px 10px;font-size:12px}
 .rciv{display:grid;grid-template-columns:repeat(6,1fr);gap:2px;margin-top:3px;text-align:center}
 .rciv i{font-style:normal;background:#ffffff10;border-radius:4px;padding:1px 0;font-size:11px}
 .rciv i small{display:block;font-size:8px;color:var(--mut)}

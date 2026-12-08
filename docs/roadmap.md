@@ -70,7 +70,6 @@ Detalle y criterios de aceptación de las fases en `auditoria.md`. ❓ = necesit
 - [ ] Respetar `prefers-reduced-motion`; sonido.
 
 **Forja avanzada**
-- [ ] Filtro de Habilidad (no hay habilidades todavía; sale con el sistema de habilidades).
 - [ ] Validación en servidor de IV/naturaleza y del límite de 10 (hace falta la Fase 6: el juego es
   estático; ahora solo se sanea al cargar/importar).
 - [ ] Forja múltiple (varias posiciones): hoy la forja crea de una en una; si se añade, cada

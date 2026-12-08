@@ -427,11 +427,12 @@
 - La generación NO cambia: `forge()` sigue creando con `makeMon` (IV, naturaleza y shiny salen de ahí).
   Todo lo nuevo solo LEE la criatura ya creada. (El juego es estático: no hay servidor que valide;
   al cargar, `migrate.js` sanea IV 0-31, naturalezas 0-24, perfiles y almacén.)
-- **Perfiles de búsqueda** (`S.fg.prof`, máx. 10): IV total (0-186) y por stat (0-31), naturalezas
-  (una o varias, cuadrícula 5×5 con ▲/▼ de cada una), especie vista, tipo, rareza, shiny, rol y
-  nivel mínimo. `checkMon` da criterio a criterio true/false/null (no pedido). Habilidad: no existe.
-  Se abre en Forja Nv. → 🔎 Búsqueda; contador en vivo de cuántas tuyas cumplen.
-- **Búsqueda automática** (`S.fg.act`): cada forjada se comprueba (`searchRoute`). Si cumple: aviso
+- **Perfiles de búsqueda** (`S.fg.prof`, máx. 10; `{n, pct, nat[], rar[]}`): solo TRES filtros, porque
+  el farmeo se hace en la ruta que te interesa y ya sabes qué especies salen: **IV mínimo en %**
+  (80-100, el mismo `ivPct` que enseña el juego; sin mínimo = deslizador al 79), **rareza** (una o
+  varias) y **naturalezas** (una o varias, cuadrícula 5×5 con ▲/▼ de cada una). `checkMon` da
+  criterio a criterio true/false/null (no pedido). Se abre en Forja Nv. → 🔎 Búsqueda; contador en
+  vivo de cuántas tuyas cumplen. Los perfiles de la versión anterior pierden los filtros quitados.- **Búsqueda automática** (`S.fg.act`): cada forjada se comprueba (`searchRoute`). Si cumple: aviso
   (toast + línea dorada del registro), 🔒 bloqueo automático (opción), ⏹ parar la forja Auto
   (opción) y se guarda sin perderla: en su línea si cabe, si no en el almacén, y si todo está lleno
   un panel te deja elegir (sustituir al peor no bloqueado, gestionar o soltar con confirmación).
@@ -441,7 +442,7 @@
   **Quedarme el antiguo** (la nueva se libera: oro + EXP) o **Capturar al mejor** (entra y sale la
   peor no bloqueada) con la misma comparación de siempre; también ⬇ a la colección (si hay hueco),
   🔒/🔓 y descartar (bloqueada: no). Con 10/10 la forja se detiene (`forgeBlocked`, sin gastar 💎) y
-  nada se sustituye solo. Lo que no mejora a nadie se libera como siempre. Se guarda con la partida.- **Resumen de cada resultado**: imagen, nombre, naturaleza, rol, rareza, IV total, 6 IV (en verde
+  nada se sustituye solo. Lo que no mejora a nadie se libera como siempre. Se guarda con la partida.- **Resumen de cada resultado**: imagen, nombre, naturaleza, rol, rareza, IV % y total, 6 IV (en verde la naturaleza, la rareza o el IV que
   los que cumplen la búsqueda activa) y 🔒. «Solo coincidencias» filtra el almacén.
 - **Comparar** 2-4 acumuladas: IV y stats reales por stat, naturaleza, rol, % de perfección, IV de su
   rol (`roleIvPct`) y aptitud para atacante físico / especial / tanque (`fitScore`, pesos por stat

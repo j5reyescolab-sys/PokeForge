@@ -9,7 +9,7 @@
   uid, teamNo (1-5), teams{n: [ids]}, farm{inv{candy, mint, c1-c4, pesa, evr}, tier{jefe:n}, used{jefe:n}, day},
   auto, autoMin, last, name, won{'modo:zona': 1} (ruta completada), perf{'modo:zona': 1} (ruta
   perfecta), dayWin ('AAAA-MM-DD' de la última 1.ª victoria del día; ver `battle/rewards.js`),
-  tr{xp, look{skin, hair, hcol, top, hat, acc}} (entrenador), pal (uid del compañero; 0 = líder), fg{prof[{n, tot, iv[6], nat[], sp, ty, rar, sh, role, lv}], act, lock, stop, queue} (búsquedas de la forja), hold[] (criaturas acumuladas, máx. 10, mismo formato que team/pc).
+  tr{xp, look{skin, hair, hcol, top, hat, acc}} (entrenador), pal (uid del compañero; 0 = líder), fg{prof[{n, pct (0|80-100), nat[], rar[]}], act, lock, stop, queue} (búsquedas de la forja), hold[] (criaturas acumuladas, máx. 10, mismo formato que team/pc).
 
 ## Comprobar y migrar (`core/migrate.js`)
 - Toda partida que entra (al cargar y al importar) pasa por `parseSave(json)` → `migrate(d)`:

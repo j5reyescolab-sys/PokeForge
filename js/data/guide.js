@@ -1,4 +1,4 @@
-﻿// Guía resumida (Ajustes → Tutorial → Leer la guía). Cada tema: título + lista de ideas cortas.
+// Guía resumida (Ajustes → Tutorial → Leer la guía). Cada tema: título + lista de ideas cortas.
 const GUIDE = [
   { t: '⚔ Cómo se juega', l: [
     'Tu equipo (6 bichos) pelea solo por oleadas: 10 por zona, la 10ª es el jefe.',
@@ -21,7 +21,7 @@ const GUIDE = [
     'Ficha → 🧬 Info → «Elegir movimientos» para escoger los 4 (o déjalos en automático).',
     'Los de su tipo pegan ×1,5. Algunos suben tus stats o bajan los del rival durante la oleada.'] },
   { t: '🔎 Búsqueda y acumuladas', l: [
-    'Forja Nv. → 🔎 Búsqueda: pide IV mínimos, naturalezas, rol, shiny… y guárdala como perfil.',
+    'Forja Nv. → 🔎 Búsqueda: pide rareza, IV mínimo (80-100 %) y naturalezas, y guárdala como perfil.',
     '🎯 Activar búsqueda: cada criatura forjada se comprueba; si cumple, aviso dorado y se 🔒 bloquea.',
     '📦 Al forjar con la línea llena, las que mejoran a alguna tuya se apilan solas (máx. 10).',
     'Toca el chip «📦 n/10 por decidir»: en cada una eliges quedarte el antiguo o capturar al mejor.',

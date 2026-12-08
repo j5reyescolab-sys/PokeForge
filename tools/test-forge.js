@@ -13,36 +13,30 @@ const mk = (o = {}) => Object.assign({ u: uid++, s: FIS, lv: 30, xp: 27000, iv: 
 const P = o => Object.assign(G.newProfile('t'), o);
 const ok = (m, p) => G.matchMon(m, p);
 
-// Cada criterio por separado
-eq('IV total', [ok(mk({ iv: [20, 20, 20, 20, 20, 20] }), P({ tot: 120 })), ok(mk(), P({ tot: 120 }))], [true, false]);
-for (let i = 0; i < 6; i++) {
-  const iv = [0, 0, 0, 0, 0, 0]; iv[i] = 25;
-  const need = [0, 0, 0, 0, 0, 0]; need[i] = 25;
-  eq('IV mínimo del stat ' + i, [ok(mk({ iv }), P({ iv: need })), ok(mk(), P({ iv: need }))], [true, false]);
-}
-eq('IV 0 = no se pide', ok(mk({ iv: [0, 0, 0, 0, 0, 0] }), P({ tot: 0 })), false); // perfil vacío no coincide
+
+// Cada criterio por separado (IV en %, el mismo que enseña el juego: ivPct)
+const pctMon = pc => mk({ iv: Array(6).fill(Math.ceil(pc * 31 / 100)) });
+eq('IV 80-100 %', [80, 90, 100].map(v => [ok(pctMon(v), P({ pct: v })), ok(pctMon(v - 5), P({ pct: v }))]),
+  [[true, false], [true, false], [true, false]]);
+eq('IV: justo en el límite', [G.ivPct(mk({ iv: [25, 25, 25, 25, 25, 25] })), ok(mk({ iv: [25, 25, 25, 25, 25, 25] }), P({ pct: 81 })),
+  ok(mk({ iv: [25, 25, 25, 25, 25, 25] }), P({ pct: 82 }))], [81, true, false]);
 eq('naturaleza (una o varias)', [ok(mk({ nat: 3 }), P({ nat: [3] })), ok(mk({ nat: 3 }), P({ nat: [1, 3, 9] })),
   ok(mk({ nat: 4 }), P({ nat: [1, 3] }))], [true, true, false]);
-eq('especie', [ok(mk(), P({ sp: FIS })), ok(mk(), P({ sp: TNK }))], [true, false]);
-const ty = G.SPECIES[FIS].t[0];
-eq('tipo', [ok(mk(), P({ ty })), ok(mk(), P({ ty: Object.keys(G.TYPES).find(t => !G.SPECIES[FIS].t.includes(t)) }))], [true, false]);
-eq('rareza', [ok(mk(), P({ rar: G.SPECIES[FIS].r })), ok(mk(), P({ rar: G.SPECIES[FIS].r % 4 + 1 }))], [true, false]);
-eq('shiny', [ok(mk({ sh: true }), P({ sh: 1 })), ok(mk(), P({ sh: 1 }))], [true, false]);
-eq('rol', [ok(mk(), P({ role: 'fis' })), ok(mk(), P({ role: 'tfis' }))], [true, false]);
-eq('nivel mínimo', [ok(mk({ lv: 40 }), P({ lv: 40 })), ok(mk({ lv: 39 }), P({ lv: 40 }))], [true, false]);
+const r0 = G.SPECIES[FIS].r;
+eq('rareza (una o varias)', [ok(mk(), P({ rar: [r0] })), ok(mk(), P({ rar: [r0 % 4 + 1] })),
+  ok(mk(), P({ rar: [r0 % 4 + 1, r0] }))], [true, false, true]);
+eq('perfil vacío no coincide con nada', [ok(mk(), P({})), G.profEmpty(P({}))], [false, true]);
 
-// Combinados (el ejemplo del encargo: Atq ≥25, Vel ≥25, AtE 0, total ≥120)
-const ex = P({ iv: [0, 25, 0, 0, 0, 25], tot: 120 });
-eq('combinado: cumple todo', ok(mk({ iv: [20, 28, 20, 5, 20, 27] }), ex), true);
-eq('combinado: falla un stat', ok(mk({ iv: [31, 28, 31, 31, 31, 24] }), ex), false);
-eq('combinado: falla el total', ok(mk({ iv: [0, 25, 0, 0, 0, 25] }), ex), false);
-eq('combinado + naturaleza + shiny', [
-  ok(mk({ iv: [20, 28, 20, 5, 20, 27], nat: 21, sh: true }), Object.assign(P({ ...ex }), { nat: [21], sh: 1 })),
-  ok(mk({ iv: [20, 28, 20, 5, 20, 27], nat: 21 }), Object.assign(P({ ...ex }), { nat: [21], sh: 1 })),
-], [true, false]);
-const ch = G.checkMon(mk({ iv: [20, 28, 20, 5, 20, 23] }), ex);
-eq('checkMon: qué cumple y qué no', [ch.c.iv[1], ch.c.iv[5], ch.c.iv[3], ch.req, ch.met], [true, false, null, 3, 1]);
-
+// Combinados
+const ex = P({ pct: 85, nat: [21], rar: [r0] });
+const good = { iv: [28, 28, 28, 28, 28, 28], nat: 21 };
+eq('combinado: cumple todo', ok(mk(good), ex), true);
+eq('combinado: falla el IV', ok(mk({ ...good, iv: [20, 20, 20, 20, 20, 20] }), ex), false);
+eq('combinado: falla la naturaleza', ok(mk({ ...good, nat: 2 }), ex), false);
+eq('combinado: falla la rareza', ok(mk(good), P({ pct: 85, nat: [21], rar: [r0 % 4 + 1] })), false);
+const ch = G.checkMon(mk({ ...good, nat: 2 }), ex);
+eq('checkMon: qué cumple y qué no', [ch.c.pct, ch.c.nat, ch.c.rar, ch.req, ch.met], [true, false, true, 3, 2]);
+eq('checkMon: lo que no se pide es null', G.checkMon(mk(), P({ nat: [0] })).c.pct, null);
 // Las 25 naturalezas: nombres únicos y cada pareja (sube, baja) exactamente una vez
 eq('25 naturalezas con nombre', [G.NATURES.length, new Set(G.NATURES).size], [25, 25]);
 const pairs = new Set(G.NATURES.map((_, n) => 1 + Math.floor(n / 5) + ',' + (1 + n % 5)));
@@ -59,20 +53,22 @@ const tank = mk({ iv: [31, 5, 31, 5, 31, 5] }), glass = mk({ iv: [5, 31, 5, 31, 
 eq('misma especie: los IV de tanque ganan de tanque y los de ataque de atacante', [G.fitScore(tank, 'tank') > G.fitScore(glass, 'tank'),
   G.fitScore(glass, 'fis') > G.fitScore(tank, 'fis')], [true, true]);
 
+
 // Perfiles y guardado: se mantienen y se sanean al cargar
 const sv = G.newState();
-sv.fg.prof = [P({ n: 'A', iv: [0, 28, 0, 0, 0, 28], nat: [21, 22], sh: 1 }), P({ n: 'B', tot: 150 })];
+sv.fg.prof = [P({ n: 'A', pct: 90, nat: [21, 22], rar: [2, 3] }), P({ n: 'B', pct: 80 })];
 sv.fg.act = 1; sv.fg.stop = true;
 const back = G.migrate(JSON.parse(JSON.stringify(sv)));
-eq('perfiles guardados persisten', [back.fg.prof, back.fg.act, back.fg.stop, back.fg.lock],
-  [sv.fg.prof, 1, true, true]);
-const bad = G.migrate({ team: [], pc: [], fg: { prof: [{ n: '<b>x', iv: [99, -4], nat: [3, 3, 99, 'a'], tot: 999, ty: 'zz' },
-  ...Array(15).fill({})], act: 99 } });
-eq('perfil roto: se sanea', [bad.fg.prof[0].iv[0], bad.fg.prof[0].iv[1], bad.fg.prof[0].nat, bad.fg.prof[0].tot,
-  bad.fg.prof[0].ty, bad.fg.prof[0].n], [31, 0, [3], 186, '', 'bx']);
-eq('máx. 10 perfiles y act válido', [bad.fg.prof.length, bad.fg.act], [10, 9]);
+eq('perfiles guardados persisten', [back.fg.prof, back.fg.act, back.fg.stop, back.fg.lock, back.fg.queue],
+  [sv.fg.prof, 1, true, true, true]);
+const bad = G.migrate({ team: [], pc: [], fg: { prof: [{ n: '<b>x', pct: 55, nat: [3, 3, 99, 'a'], rar: [0, 2, 9, 2] },
+  { pct: 150 }, { sp: 5, iv: [31], tot: 50, ty: 'fuego' }, ...Array(12).fill({})], act: 99, queue: false } });
+eq('perfil roto: se sanea', [bad.fg.prof[0].pct, bad.fg.prof[0].nat, bad.fg.prof[0].rar, bad.fg.prof[0].n],
+  [0, [3], [2], 'bx']);
+eq('IV fuera de rango: tope 100; los filtros viejos desaparecen', [bad.fg.prof[1].pct,
+  Object.keys(bad.fg.prof[2]).sort()], [100, ['n', 'nat', 'pct', 'rar']]);
+eq('máx. 10 perfiles, act válido, queue respeta lo guardado', [bad.fg.prof.length, bad.fg.act, bad.fg.queue], [10, 9, false]);
 eq('partida antigua sin fg/hold', [G.migrate({ team: [], pc: [] }).fg.act, G.migrate({ team: [], pc: [] }).hold], [-1, []]);
-
 // Almacén: nunca más de 10, sin duplicar ni sustituir; el bloqueo persiste
 run('S = newState(); S.uid = 1000;');
 const S = G.S;
