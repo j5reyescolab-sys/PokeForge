@@ -21,7 +21,7 @@ const TUT_AUTO = [
     m: 'Toca un aliado y abre su ficha (2 clics rápidos = que pelee): stats, Líder, Intercambiar, 🔒 Bloquear y Liberar.',
     when: () => S.team.length >= 2 },
   { id: 'bolita', hl: '#team .xs', t: '🔴 Bolita roja',
-    m: 'Reparte EXP a ese bicho aunque no pelee. Solo una a la vez.',
+    m: 'Ese bicho cobra un extra de EXP cada 5 oleadas, aunque no pelee. Solo una a la vez.',
     when: () => S.team.length >= 2 },
   { id: 'llena', t: 'Línea llena',
     m: 'Máx. por línea = sus etapas (1, 2 o 3). Con la línea llena y uno mejor, eliges: quedarte el antiguo o capturar al mejor.',

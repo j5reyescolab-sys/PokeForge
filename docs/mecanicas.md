@@ -260,13 +260,15 @@
   sigue permitiendo elegir a mano hasta el siguiente rival. En granja pelean todos a la vez.
 
 ## Ritmo (Nv.1 → 100) — constantes en `js/data/config.js`
-- EXP por KO = `sum(base)·nivelRival/28 · XP_RATE` (0.06). **Todo el equipo gana EXP**: quien
-  pelea y quien lleve la **bolita roja** (`m.xs`; **solo una a la vez**: `toggleShare` en
-  `ui/team.js`; botón en la esquina de su casilla; también afecta a `releaseXp`) 100 %; el resto
-  del equipo `BENCH_XP` (50 %), o `SAME_XP` (50 %) si es de la misma familia evolutiva (`lineRoot`) que el rival.
-  **Los caídos también ganan EXP** (con las mismas reglas; los EVs solo los vivos) y los de la
-  misma familia **guardados en el PC** ganan `SAME_XP` (`rewardKo` en `battle.js`; respeta el tope de zona).
-- Niveles de zonas y jefes van de 3 a 100 (Ruta 1: 3-7 … Cueva Origen: 94-100).
+- EXP por KO = `sum(base)·nivelRival/28 · XP_RATE` (0.06). **Reparto** (`battle/xpshare.js`; `rewardKo`
+  en `battle.js`): **los 6 del equipo suben con cada KO** (también los caídos; los EV solo los vivos),
+  poco a poco: el que da el **golpe final** (`e.lastBy`, no solo «el que está peleando») gana
+  `KILL_XP` (100 %) y el resto `BENCH_XP` (50 %), o `SAME_XP` (50 %) si es de la misma familia
+  evolutiva (`lineRoot`) que el rival. Los de la misma familia **guardados en el PC** ganan `SAME_XP`.
+  Respeta el tope de zona. **Bolita roja** (`m.xs`, solo una: `toggleShare` en `ui/team.js`): ya NO da
+  100 % por cada KO; cada KO engorda una reserva (`S.xsPool`) y **cada `XS_EVERY` (5) oleadas ganadas**
+  (`S.xsN`, `xsTick` en `endWave`) el que la lleva cobra un extra = `XS_BONUS` (60 %) de la EXP base de
+  esos KO («🔴 … +N EXP extra» en el registro). Si nadie la lleva, la reserva se descarta.- Niveles de zonas y jefes van de 3 a 100 (Ruta 1: 3-7 … Cueva Origen: 94-100).
 - Como lo forjado nace al nivel del equipo, el nivel solo sube peleando: si vas flojo
   contra el jefe, pierdes y vuelves a entrenar.
 - Simulación (bot que forja siempre y juega sin parar, 6-12-2026): Nv.10 ≈ 8 min, 20 ≈ 50 min,
@@ -453,3 +455,6 @@
   stat resultante (`antes → después`); NADA se gasta ni cambia hasta **✔ Aceptar reparto** (↺ Deshacer
   lo borra). Se puede poner y quitar lo que quieras antes de aceptar; topes 252 por stat y 510 total,
   1 🏋 por cada +10. Lo ya repartido solo se baja con la esponja 🧽.
+- **Rareza en la forja**: no se escribe «Común» / «Raro»…; la tarjeta (comparación `.cc`, criatura
+  `.card` y almacén `.rc`) usa de fondo el color de su rareza igual que las casillas del PC
+  (`.r1`-`.r4`, `css/forja.css`). El veredicto MEJOR/PEOR va por el borde y la etiqueta.

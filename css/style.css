@@ -270,8 +270,8 @@ td.nu,td.nd{white-space:nowrap}
   line-height:1.15}
 .cc .tag br{display:none}.cc .small{font-size:10px;margin:0}
 .cc b{font-size:13px}
-.cc.good{border-color:#4c4;background:#17301a}
-.cc.bad{border-color:#d44;background:#331a1a}
+.cc.good{border-color:#4c4}
+.cc.bad{border-color:#d44}
 .cc .tag{font-size:12px;font-weight:700}
 .cc.good .tag{color:#6f6}.cc.bad .tag{color:#f77}
 .cc .spr{width:40px;height:40px;max-width:none;object-fit:contain}

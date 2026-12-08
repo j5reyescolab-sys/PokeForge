@@ -33,7 +33,8 @@ const GUIDE = [
     'Liberar da oro y EXP. Si la nueva no mejora a nadie, se libera sola.'] },
   { t: '👥 Equipo', l: [
     'Barra de arriba: 1 clic = ficha; 2 clics rápidos = pelea. «+» = hueco libre.',
-    '🔴 Bolita roja: ese bicho gana EXP aunque no pelee (solo uno).',
+    '🔴 Bolita roja: ese bicho cobra un extra de EXP cada 5 oleadas ganadas (solo uno).',
+    'Cada KO da EXP a los 6: el que da el golpe final, 100 %; el resto, 50 %.',
     'Los caídos también ganan EXP; la vida se arrastra hasta el jefe.'] },
   { t: '💻 PC', l: [
     'Guarda todos tus bichos. Filtra por tipo, rareza o nombre y ordena por IV, nivel…',

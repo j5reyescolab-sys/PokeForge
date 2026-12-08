@@ -8,7 +8,7 @@
   forgeUp{end ms}|null, mode (0-2), mz[3], done[3], hp{uid: vida}, repeat, tipTeam, tut, speed (1|3),
   uid, teamNo (1-5), teams{n: [ids]}, farm{inv{candy, mint, c1-c4, pesa, evr}, tier{jefe:n}, used{jefe:n}, day},
   auto, autoMin, last, name, won{'modo:zona': 1} (ruta completada), perf{'modo:zona': 1} (ruta
-  perfecta), dayWin ('AAAA-MM-DD' de la última 1.ª victoria del día; ver `battle/rewards.js`),
+  perfecta), xsN/xsPool (bolita roja), dayWin ('AAAA-MM-DD' de la última 1.ª victoria del día; ver `battle/rewards.js`),
   tr{xp, look{skin, hair, hcol, top, hat, acc}} (entrenador), pal (uid del compañero; 0 = líder), fg{prof[{n, pct (0|80-100), nat[], rar[], sh (0|1)}], act, lock, stop, queue} (búsquedas de la forja), hold[] (criaturas acumuladas, máx. 10, mismo formato que team/pc).
 
 ## Comprobar y migrar (`core/migrate.js`)

@@ -144,4 +144,19 @@ const got = G.evAccept(e2, du2);
 eq('aceptar: aplica lo planeado y gasta las pesas', [got, e2.ev, G.S.farm.inv.pesa], [70, [20, 0, 0, 0, 50, 0], pesas - 7]);
 G.S.farm.inv.pesa = 3;
 eq('sin pesas suficientes no se puede subir más', [G.evCanInc(e2, [3, 0, 0, 0, 0, 0], 4), G.evCanInc(e2, [1, 0, 0, 0, 0, 0], 4)], [false, true]);
+// Reparto de EXP: todos suben, el que mata más, la bolita roja cobra cada XS_EVERY oleadas
+run('S = newState(); S.uid = 5000;');
+const T = [mk({ s: FIS, lv: 20, xp: 8000 }), mk({ s: FIS, lv: 20, xp: 8000, xs: true }), mk({ s: TNK, lv: 20, xp: 8000 })];
+G.S.team = T;
+eq('el que mata gana más que el resto', [G.xpMul(true, false), G.xpMul(false, false)], [G.KILL_XP, G.BENCH_XP]);
+eq('todos suben (nunca 0) y la misma familia no baja de BENCH', [G.xpMul(false, false) > 0, G.xpMul(false, true) >= G.BENCH_XP], [true, true]);
+eq('el que mata > el resto', G.KILL_XP > G.BENCH_XP, true);
+let paid = null;
+for (let w = 1; w <= G.XS_EVERY; w++) { G.xsAdd(100); paid = G.xsTick(); if (w < G.XS_EVERY) eq('bolita: aún no toca (oleada ' + w + ')', paid, null); }
+eq('bolita: paga a los XS_EVERY al que la lleva', [paid && paid.m === T[1], paid && paid.xp], [true, 100 * G.XS_EVERY * G.XS_BONUS]);
+eq('bolita: reserva y contador a cero tras pagar', [G.S.xsN, G.S.xsPool], [0, 0]);
+eq('el extra sube su EXP (no la de los demás)', [T[1].xp > 8000, T[0].xp, T[2].xp], [true, 8000, 8000]);
+T[1].xs = false; for (let w = 1; w <= G.XS_EVERY; w++) { G.xsAdd(50); paid = G.xsTick(); }
+eq('sin portador: no paga y la reserva se descarta', [paid, G.S.xsPool, G.S.xsN], [null, 0, 0]);
+eq('partida antigua: xsN/xsPool a 0', [G.migrate({ team: [], pc: [] }).xsN, G.migrate({ team: [], pc: [], xsPool: -5, xsN: 'x' }).xsPool], [0, 0]);
 done('Forja avanzada');

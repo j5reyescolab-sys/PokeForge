@@ -42,6 +42,7 @@ function migrate(d) {
   s.tr = { xp: clampN(tr.xp, 0, 1e9, 0), look: {} };
   Object.keys(lk).forEach(k => { s.tr.look[k] = intN(lk[k], 0, 9, 0); });
   s.pal = intN(d.pal, 0, 1e9, 0);
+  s.xsN = intN(d.xsN, 0, 1000, 0); s.xsPool = clampN(d.xsPool, 0, 1e12, 0);
   const fg = isObj(d.fg) ? d.fg : {};
   const prof = (Array.isArray(fg.prof) ? fg.prof : []).filter(isObj).slice(0, FG_MAX_PROF).map(cleanProf);
   s.fg = { prof, act: intN(fg.act, -1, prof.length - 1, -1), lock: fg.lock !== false,

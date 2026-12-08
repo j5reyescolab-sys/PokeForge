@@ -13,9 +13,9 @@ function cmpCard(m, other, label, verdict) {
       <td>IV ${m.iv[i]}</td><td>${mark}</td></tr>`;
   }).join('');
   const tag = verdict > 0 ? '✅ MEJOR' : verdict < 0 ? '❌ PEOR' : '＝ IGUAL';
-  return `<div class="cc ${verdict > 0 ? 'good' : verdict < 0 ? 'bad' : ''}">
+  return `<div class="cc r${SPECIES[m.s].r} ${verdict > 0 ? 'good' : verdict < 0 ? 'bad' : ''}">
     <div class="tag">${label}<br>${tag}</div>${img(m)}
-    <b>${m.sh ? '✨' : ''}${SPECIES[m.s].n}</b> ${rarTag(m.s)}
+    <b>${m.sh ? '✨' : ''}${SPECIES[m.s].n}</b>
     <div class="small"><b>IV ${ivPct(m)}% (${ivScore(m)}/186)</b><br>Nv.${m.lv} · Poder ${power(m)}
       <br>${natLabel(m)}</div>
     <table>${rows}</table></div>`;

@@ -3,7 +3,7 @@
 const TUTORIAL = [
   { go: 'game', t: '⚔ Combate', m: 'Tu equipo pelea solo por oleadas: 10 por zona, la 10ª es el jefe.', hl: '#pips' },
   { t: 'Tu equipo', m: '1 clic: abre su ficha. 2 clics rápidos: ese aliado pelea.', hl: '#team' },
-  { t: '🔴 Bolita roja', m: 'Reparte EXP a ese bicho aunque no pelee. Solo una a la vez.', hl: '#team .xs' },
+  { t: '🔴 Bolita roja', m: 'Ese bicho cobra un extra de EXP cada pocas oleadas, aunque no pelee. Solo una a la vez.', hl: '#team .xs' },
   { t: '＋ Hueco libre', m: 'Pulsa un «+» para meter un bicho del PC en el equipo.', hl: '#team .slot.add' },
   { t: '⚒ FORJAR', m: 'Gasta 1 💎 y crea un bicho nuevo. Los 💎 salen de ganar combates.', hl: '#forge' },
   { t: 'Forja Nv.', m: 'Pulsa para verla. Súbela con oro: más IV mínimo, más raras y más shinies.', hl: '#up' },

@@ -19,6 +19,7 @@ function newState() {
     // recompensas únicas (battle/rewards.js): {'modo:zona': 1} ruta completada / ruta perfecta;
     // dayWin = día de la última «primera victoria del día»
     won: {}, perf: {}, dayWin: '',
+    xsN: 0, xsPool: 0, // bolita roja: oleadas desde su último extra y reserva de EXP (battle/xpshare.js)
     tr: { xp: 0, look: {} }, pal: 0, // entrenador (EXP, avatar) y uid del compañero (trainer/)
     // forja avanzada: perfiles de búsqueda (forge/filters.js), el activo, opciones y el almacén
     // de criaturas acumuladas (forge/hold.js, máx. HOLD_MAX)

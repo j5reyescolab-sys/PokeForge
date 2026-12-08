@@ -76,6 +76,7 @@ function tick() {
   const hit = ([x, y, target]) => {
     if (B !== bb || x.hp <= 0 || y.hp <= 0) return;
     const from = target === 'en' ? 'al' : 'en';
+    if (target === 'en') y.lastBy = x; // quién golpeó último al rival (EXP del que mata)
     showMove(from, target, x, y, useMove(x, y)); // battle-ui.js
     bossReact(y).forEach(k => bossShout(target, y, k)); // rasgos del jefe (bosses.js / vs.js)
   };
@@ -127,16 +128,16 @@ function rewardKo(e) {
   const sp = SPECIES[e.m.s];
   const xp = sum(sp.b) * e.m.lv / 28 * XP_RATE * palMul('xp'); // bonos del compañero: trainer.js
   const root = lineRoot(e.m.s);
-  B.al.forEach((f, i) => {
-    // todo el equipo gana: luchador y portador de la bolita roja 100 %; el resto BENCH_XP
-    // (o SAME_XP si es de la misma familia que el rival caído, lo que sea mayor)
-    const same = lineRoot(f.m.s) === root;
-    const k = i === B.ai || f.m.xs ? 1 : Math.max(BENCH_XP, same ? SAME_XP : 0);
+  // quién dio el golpe final (e.lastBy, ver tick); si no consta, el que está peleando
+  const kill = B.al.indexOf(e.lastBy) >= 0 ? B.al.indexOf(e.lastBy) : B.ai;
+  B.al.forEach((f, i) => { // reparto: battle/xpshare.js (todos suben; el que mata, más)
     if (f.off) return;
+    const k = xpMul(i === kill, lineRoot(f.m.s) === root);
     gainXp(f.m, xp * k);
-    if (i === B.ai) floatXp(xp * k);
+    if (i === kill) floatXp(xp * k);
     if (f.hp > 0) gainEv(f.m, sp.ev);
   });
+  if (!FARMRUN) xsAdd(xp); // reserva de la bolita roja
   // los guardados en el PC de la misma familia también suben
   S.pc.forEach(m => { if (lineRoot(m.s) === root) gainXp(m, xp * SAME_XP); });
   S.gold += Math.round((2 + e.m.lv) * palMul('gold'));
@@ -154,6 +155,8 @@ function endWave(win) {
   }
   const boss = S.wave === 10;
   if (win) {
+    const xs = xsTick(); // la bolita roja cobra su extra cada XS_EVERY oleadas
+    if (xs) logLine(`🔴 ${SPECIES[xs.m.s].n} (bolita roja): +${Math.round(xs.xp)} EXP extra`, 'up');
     if (boss) { // recompensas en battle/rewards.js; perfecta = nadie del equipo ha caído
       const perf = B.al.every(f => f.off || f.hp > 0);
       bossReward(perf).forEach(t => logLine(t, 'ok'));

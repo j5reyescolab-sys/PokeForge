@@ -33,7 +33,10 @@ const FORGE_IV = [0, 25, 45, 62, 70, 76, 82, 88, 93, 97];
 const FORGE_TIME = [30, 60, 300, 600, 1200, 2400, 3600, 7200, 14400];
 const SHINY_FORGE_MAX = 4; // al nivel máximo de forja el shiny es x4 (late game); antes, base fija
 const SHINY_MIN_IV = 0.95; // un shiny nace con al menos este % de IVs
-const BENCH_XP = 0.5;     // los que no están peleando ganan este % de la EXP
+const BENCH_XP = 0.5;     // los que no dan el golpe final ganan este % de la EXP (todos suben)
+const KILL_XP = 1;        // el que da el golpe final gana este % de la EXP del KO
+const XS_EVERY = 5;       // la bolita roja paga su extra cada tantas oleadas ganadas
+const XS_BONUS = 0.6;     // extra de la bolita = este % de la EXP base de los KO de ese tramo
 const FORGE_LV = [0.6, 0.9]; // nivel forjado = nivel medio del equipo x este rango
 // Stats: [PS, Ataque, Defensa, AtEsp, DefEsp, Velocidad]
 const STAT_NAMES = ['PS','Atq','Def','AtE','DfE','Vel'];

@@ -46,3 +46,12 @@
 .fev .sb i.evd{background:#4ade80;opacity:.85}
 .evg{color:#4ade80}.evs{font-size:11px;color:var(--mut);white-space:nowrap}.evs b{color:#4ade80}
 .fev .evb{padding:1px 6px;min-width:0}
+/* Rareza = color de fondo (igual que las casillas del PC), sin texto «Común» / «Raro»…
+   Las tarjetas de la forja (.cc), de criatura (.card) y del almacén (.rc) */
+.cc.r1,.card.r1,.rc.r1{background:#3a404d}
+.cc.r2,.card.r2,.rc.r2{background:#1f3a66}
+.cc.r3,.card.r3,.rc.r3{background:#432b6b}
+.cc.r4,.card.r4,.rc.r4{background:#5a4208;box-shadow:0 0 8px #ffb81f77}
+.card[class*=" r"]{padding:6px 8px;border-radius:10px}
+.rc.rok{box-shadow:inset 0 0 0 2px var(--grn)}
+.cc.good .tag{color:#6f6}.cc.bad .tag{color:#f77}

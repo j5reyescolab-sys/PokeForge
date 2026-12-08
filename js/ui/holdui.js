@@ -7,12 +7,11 @@ let HV = { sel: [], only: false };
 function resultCardHtml(m, p) {
   const ch = p && !profEmpty(p) ? checkMon(m, p) : null, g = v => (v === true ? 'ok' : '');
   const ivs = STAT_NAMES.map((n, i) => `<i><small>${n}</small>${m.iv[i]}</i>`).join('');
-  return `<div class="rc ${ch && ch.ok ? 'hit' : ''} ${HV.sel.includes(m.u) ? 'sel' : ''}" data-u="${m.u}">
+  return `<div class="rc r${SPECIES[m.s].r} ${ch && g(ch.c.rar) ? 'rok' : ''} ${ch && ch.ok ? 'hit' : ''} ${HV.sel.includes(m.u) ? 'sel' : ''}" data-u="${m.u}">
     <button class="rcsel" data-u="${m.u}" title="Comparar">${HV.sel.includes(m.u) ? '☑' : '☐'}</button>
     <div class="rch">${img(m)}<div class="rcn"><b>${m.sh ? '✨' : ''}${SPECIES[m.s].n}</b>
       ${m.lk ? '🔒' : ''}<br><span class="${ch ? g(ch.c.nat) : ''} rcnat">${natLabel(m)}</span></div></div>
-    <div class="rcr">${ROLES[roleOf(m.s)].ico} ${ROLES[roleOf(m.s)].n} ·
-      <span class="${ch ? g(ch.c.rar) : ''} rcrar">${rarTag(m.s)}</span></div>
+    <div class="rcr">${ROLES[roleOf(m.s)].ico} ${ROLES[roleOf(m.s)].n}</div>
     <div class="rct ${ch ? g(ch.c.pct) : ''}">IV <b>${ivPct(m)} %</b> (${ivScore(m)}/186) · Nv.${m.lv}</div>
     <div class="rciv">${ivs}</div></div>`;
 }
