@@ -45,9 +45,19 @@ function holdWorst(m) {
   return w && (m.sh || ivScore(m) > ivScore(w)) ? w : null;
 }
 
-// «Capturar al mejor»: entra m y sale la peor de su línea (replaceMon da oro y EXP)
-function holdSwap(m) {
-  const w = holdWorst(m);
+// Con qué comparar m: su peor sustituible (línea llena) o, con hueco, su mejor. Aunque m no mejore
+// a nadie. null si no tienes de su línea
+function holdRef(m) {
+  const line = sameLine(m.s);
+  if (!line.length) return null;
+  if (countSp(m.s) < maxSp(m.s)) return [...line].sort((a, b) => ivScore(b) - ivScore(a))[0];
+  return worstOf(line) || [...line].sort((a, b) => ivScore(a) - ivScore(b))[0]; // todo 🔒/shiny: la más floja
+}
+
+// «Capturar al mejor»: entra m y sale la peor de su línea (replaceMon da oro y EXP).
+// force = aunque no la mejore (por su naturaleza, etc.): «Sustituir igualmente»
+function holdSwap(m, force = false) {
+  const w = force && countSp(m.s) >= maxSp(m.s) ? worstOf(sameLine(m.s)) : holdWorst(m);
   if (!w || !S.hold.includes(m)) return false;
   S.hold = S.hold.filter(x => x !== m);
   replaceMon(w, m);

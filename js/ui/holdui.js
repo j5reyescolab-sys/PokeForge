@@ -63,26 +63,28 @@ function showHold() {
 // por línea y descartar no vale con una bloqueada
 function showHoldMon(m) {
   if (!m) return showHold();
-  const full = countSp(m.s) >= maxSp(m.s), w = holdWorst(m);
-  // Pendiente de decidir (línea llena y mejora a alguien): comparación y las dos salidas de siempre
-  const dec = w ? `${cmpPair(w, m, 'Tu antiguo')}<div class="row">
+  const full = countSp(m.s) >= maxSp(m.s), w = holdWorst(m), ref = holdRef(m);
+  // Siempre se compara con lo que tienes de su línea (aunque no la mejore): con la línea llena van las
+  // dos salidas de siempre; si no mejora, además «Sustituir igualmente» (por naturaleza, etc.)
+  const lab = w ? 'Tu antiguo' : full ? 'Tu peor' : 'Tu mejor', rep = w || (full && !ref.lk && !ref.sh ? ref : null);
+  const cmp = ref ? `${cmpPair(ref, m, lab)}${w || !full ? '' : '<div class="small">⚠ No mejora el IV de tu peor.</div>'}` : '';
+  const dec = full && ref ? `<div class="row">
       <button class="red" id="hko" ${m.lk ? 'disabled' : ''}>Quedarme el antiguo<br>
         <small>(libera la nueva: +${sellPrice(m)}💰 +${releaseXpAmt(m)} EXP)</small></button>
-      <button class="grn" id="hsw">Capturar al mejor<br>
-        <small>(libera el antiguo: +${sellPrice(w)}💰 +${releaseXpAmt(w)} EXP)</small></button></div>` : '';
-  modal(`<h3>📦 ${m.sh ? '✨ ' : ''}${SPECIES[m.s].n}</h3>${w ? '' : monCard(m)}${dec}
+      <button class="${w ? 'grn' : 'sec'}" id="hsw" ${rep ? '' : 'disabled'}>${w ? 'Capturar al mejor' : 'Sustituir igualmente'}<br>
+        <small>${rep ? `(libera el antiguo: +${sellPrice(rep)}💰 +${releaseXpAmt(rep)} EXP)` : '(los de tu línea están 🔒 o son ✨)'}</small></button></div>` : '';
+  modal(`<h3>📦 ${m.sh ? '✨ ' : ''}${SPECIES[m.s].n}</h3>${ref ? cmp : monCard(m)}${dec}
     <div class="small">${ROLES[roleOf(m.s)].ico} ${ROLES[roleOf(m.s)].n} · IV de su rol
       ${roleIvPct(m)} % · en tu colección tienes ${countSp(m.s)}/${maxSp(m.s)} de su línea</div>
     <div class="row"><button id="hmt" ${full ? 'disabled' : ''}>⬇ A la colección</button>
       <button class="sec" id="hml">${m.lk ? '🔓 Desbloquear' : '🔒 Bloquear'}</button>
       <button class="red" id="hmd">${m.lk ? '🔒 Descartar' : 'Descartar'}</button>
       <button class="sec" id="hmx">Volver</button></div>
-    ${full ? '<div class="small">Su línea está llena: libera uno antes de pasarla a la colección.</div>' : ''}`);
-  $('#modal .box').classList.add('ficha');
+    ${full ? '<div class="small">Su línea está llena: libera uno antes de pasarla a la colección.</div>' : ''}`);  $('#modal .box').classList.add('ficha');
   $('#hmx').onclick = showHold;
-  if (w) {
+  if (full && ref) {
     $('#hsw').onclick = () => { // entra la nueva, sale la peor (oro y EXP)
-      if (holdSwap(m)) { save(); renderTop(); renderTeam(); toast(`${SPECIES[m.s].n} capturada`); }
+      if (holdSwap(m, !w)) { save(); renderTop(); renderTeam(); toast(`${SPECIES[m.s].n} capturada`); }
       showHold();
     };
     $('#hko').onclick = () => {

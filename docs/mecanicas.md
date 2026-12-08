@@ -463,3 +463,8 @@
   peor no bloqueada (como «Capturar al mejor»); las 🔒 de tu colección no se tocan y las que no
   mejoran a nadie siguen pendientes. El chip «📦 n/10 por decidir» va sobre el registro (`#pend`,
   bottom 88px) y el aviso de «10 pendientes» sale más arriba (`toast(t, true)`) para no tapar la info.
+- **Pendiente que no mejora a nadie** (p. ej. porque ya decidiste otras de su línea): ahora SIEMPRE se
+  compara (`holdRef` en `forge/hold.js`): con la línea llena, contra tu peor sustituible («Tu peor», con
+  el aviso «No mejora el IV de tu peor»); con hueco, contra tu mejor. Salidas: «Quedarme el antiguo»,
+  «Sustituir igualmente» (`holdSwap(m, true)`, por naturaleza u otro motivo; no si toda su línea está
+  🔒/✨) y descartar. Antes solo salía «Descartar».

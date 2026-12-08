@@ -165,6 +165,23 @@ const before = G.S.pc.length, r2 = G.holdCaptureAll();
 eq('con todas las de la línea 🔒: no sustituye a ninguna', [r2.swapped, r2.took, G.S.pc.length, locked.every(m => G.S.pc.includes(m))],
   [0, 0, before, true]);
 
+// Pendiente que no mejora: siempre hay con qué compararla y se puede sustituir igualmente
+run('S = newState(); S.uid = 9500;');
+const L = G.maxSp(FIS);
+G.S.pc = Array.from({ length: L }, (_, i) => mk({ s: FIS, iv: Array(6).fill(20 + i) })); G.S.team = []; G.S.hold = [];
+const low = mk({ s: FIS, iv: [2, 2, 2, 2, 2, 2] }); G.holdAdd(low);
+const worstNow = G.worstOf(G.sameLine(FIS));
+eq('no mejora: se compara con tu peor (no hay hueco vacío)', [G.holdRef(low) === worstNow, G.holdWorst(low)], [true, null]);
+eq('no mejora: «capturar al mejor» no sustituye', [G.holdSwap(low), G.S.hold.includes(low)], [false, true]);
+eq('«sustituir igualmente» sí, una sola vez', [G.holdSwap(low, true), G.S.pc.includes(low), G.S.pc.includes(worstNow), G.S.hold.length],
+  [true, true, false, 0]);
+const l2 = mk({ s: FIS, iv: [2, 2, 2, 2, 2, 2] }); G.holdAdd(l2); G.S.pc.forEach(m => { m.lk = true; });
+eq('toda la línea 🔒: se compara con la más floja pero no se sustituye', [G.holdRef(l2) !== null, G.holdSwap(l2, true)], [true, false]);
+G.S.pc = G.S.pc.slice(0, L - 1);
+eq('con hueco se compara con tu mejor', [G.holdRef(l2).iv[0] === Math.max(...G.S.pc.map(m => m.iv[0]))], [true]);
+G.S.pc = [];
+eq('sin ninguno de su línea: no hay referencia', G.holdRef(l2), null);
+
 // Reparto de EXP: todos suben, el que mata más, la bolita roja cobra cada XS_EVERY oleadas
 run('S = newState(); S.uid = 5000;');
 const T = [mk({ s: FIS, lv: 20, xp: 8000 }), mk({ s: FIS, lv: 20, xp: 8000, xs: true }), mk({ s: TNK, lv: 20, xp: 8000 })];
