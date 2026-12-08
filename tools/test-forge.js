@@ -182,6 +182,31 @@ eq('con hueco se compara con tu mejor', [G.holdRef(l2).iv[0] === Math.max(...G.S
 G.S.pc = [];
 eq('sin ninguno de su línea: no hay referencia', G.holdRef(l2), null);
 
+// Equilibrio de la forja: con la línea llena los IV no bajan de la tirada y suelen superar a tu peor
+run('S = newState(); S.uid = 9800;');
+const LN = G.maxSp(FIS);
+G.S.pc = Array.from({ length: LN }, () => mk({ s: FIS, iv: Array(6).fill(18) })); G.S.team = [];
+const worst0 = G.ivScore(G.S.pc[0]);
+let plain = 0, boosted = 0, mono = true;
+for (let i = 0; i < 4000; i++) {
+  const a = mk({ s: FIS, iv: Array.from({ length: 6 }, () => G.rnd(0, 31)) });
+  const b = { ...a, iv: [...a.iv] };
+  G.boostIv(b, 0);
+  if (G.ivScore(b) < G.ivScore(a)) mono = false;
+  plain += G.ivScore(a) > worst0; boosted += G.ivScore(b) > worst0;
+}
+eq('boostIv nunca empeora la tirada', mono, true);
+eq('con la línea llena sale más a menudo uno que supera a tu peor', boosted > plain * 1.15, true);
+eq('equilibrado: no la garantiza (sigue habiendo malas)', boosted < 4000 * 0.95, true);
+const sh = mk({ s: FIS, sh: true, iv: [0, 0, 0, 0, 0, 0] }); G.boostIv(sh, 0);
+eq('un shiny no se toca', G.ivScore(sh), 0);
+G.S.pc.pop();
+const hueco = mk({ s: FIS, iv: [0, 0, 0, 0, 0, 0] }); G.boostIv(hueco, 0);
+eq('con hueco en la línea no se toca', G.ivScore(hueco), 0);
+const mn = mk({ s: FIS, iv: [0, 0, 0, 0, 0, 0] }); G.S.pc.push(mk({ s: FIS, iv: Array(6).fill(30) }));
+G.boostIv(mn, 25);
+eq('respeta el mínimo de la forja', G.S.pc.length === LN && mn.iv.every(v => v === 0 || v >= 25), true);
+
 // Reparto de EXP: todos suben, el que mata más, la bolita roja cobra cada XS_EVERY oleadas
 run('S = newState(); S.uid = 5000;');
 const T = [mk({ s: FIS, lv: 20, xp: 8000 }), mk({ s: FIS, lv: 20, xp: 8000, xs: true }), mk({ s: TNK, lv: 20, xp: 8000 })];

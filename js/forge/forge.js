@@ -44,6 +44,7 @@ function forge() {
   const minIv = forgeStats(S.forgeLv).minIv;
   const shiny = forgeStats(S.forgeLv).shiny / 100;
   const m = makeMon(s, lv, { minIv, shiny });
+  boostIv(m, minIv);
   markDex(m);
   renderTop();
   if (searchRoute(m)) { save(); return; } // búsqueda activa (forge/search.js)
@@ -51,6 +52,19 @@ function forge() {
   else if (countSp(m.s) < maxSp(m.s)) autoCapture(m); // con hueco en la línea: se captura sola
   else showForge(m); // línea llena: hay que decidir
   save();
+}
+
+// Equilibrio: con la línea YA llena, una forjada con menos IV que tu peor no sirve para nada. En ese
+// caso se tiran sus IV hasta FORGE_TRIES veces (se para en cuanto supera a tu peor y, si ninguna
+// lo logra, se queda la mejor tirada). No toca shiny, especie ni naturaleza, ni el mínimo de la forja
+function boostIv(m, minIv) {
+  if (m.sh || countSp(m.s) < maxSp(m.s)) return;
+  const w = worstOf(sameLine(m.s));
+  if (!w) return;
+  for (let i = 1; i < FORGE_TRIES && ivScore(m) <= ivScore(w); i++) {
+    const iv = m.iv.map(() => rnd(minIv, IV_MAX));
+    if (sum(iv) > ivScore(m)) m.iv = iv;
+  }
 }
 
 // Línea con hueco: una especie NUEVA entra sola al equipo si hay hueco (así el jugador nuevo ve

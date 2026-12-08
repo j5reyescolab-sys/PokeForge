@@ -9,6 +9,7 @@ const STAB = 1.5;           // daño x1.5 si el movimiento es de un tipo de la c
 const CRIT = [1 / 16, 1 / 4]; // prob. de crítico (normal / movimientos con crit); hace x1.5
 const RELEASE_XP = 4;        // liberar un bicho da la EXP de este nº de KOs a su nivel
 const SAME_XP = 0.5;       // el del equipo de la misma familia que el rival caído gana este %
+const FORGE_TRIES = 3;     // con la línea llena, el IV forjado se tira hasta 3 veces si no supera a tu peor
 const FORGE_RARE = 0.04;   // prob. por forja de sacar una especie rara de las zonas desbloqueadas
 const CANDY_DROP = 0.05;  // prob. de que un rival suelte un caramelo raro (js/farm/candies.js)
 const CANDY_BOSS = 0.35;  // ídem en la oleada del jefe

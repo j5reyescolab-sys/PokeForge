@@ -468,3 +468,9 @@
   el aviso «No mejora el IV de tu peor»); con hueco, contra tu mejor. Salidas: «Quedarme el antiguo»,
   «Sustituir igualmente» (`holdSwap(m, true)`, por naturaleza u otro motivo; no si toda su línea está
   🔒/✨) y descartar. Antes solo salía «Descartar».
+- **Equilibrio de IV en la forja** (`boostIv` en `forge/forge.js`, `FORGE_TRIES` = 3): si la línea de lo
+  forjado YA está llena, un IV total por debajo de tu peor (no bloqueada ni shiny) no sirve de nada, así
+  que sus IV se tiran hasta 3 veces (se para al superar a tu peor; si ninguna lo logra, se queda la
+  mejor tirada). No toca shiny, especie ni naturaleza, y respeta el IV mínimo de la forja. Con hueco en la
+  línea no cambia nada. Probabilidad de superar a tu peor (simulación): peor 48 %: 54→90 %; 59 %: 22→53 %;
+  70 %: 5→14 %; 81 %: 0→1 %. No garantiza nada: al final del juego sigue costando.
